@@ -120,6 +120,27 @@ public class HyruleBiped extends HyruleMob {
     private boolean dualBow() { return species == Species.YIGA_FOOTSOLDIER || species == Species.YIGA_BLADEMASTER || species == Species.MASTER_KOHGA; }
     private void swapWeapons() { ItemStack m = getMainHandItem(); setItemSlot(EquipmentSlot.MAINHAND, altWeapon); altWeapon = m; }
     private boolean enraged;
+    private int phase, phaseLock;
+    /** Boss phase changes: at 50% it roars, shockwaves everyone nearby and speeds up; at 20% it goes all-out with a second burst. */
+    private void enterPhase(int p) {
+        phase = p; enraged = true; phaseLock = 40;
+        entityData.set(ATK, -1);
+        var spd = getAttribute(Attributes.MOVEMENT_SPEED); spd.setBaseValue(spd.getBaseValue() * (p == 1 ? 1.3 : 1.15));
+        var dmg = getAttribute(Attributes.ATTACK_DAMAGE); dmg.setBaseValue(dmg.getBaseValue() * (p == 1 ? 1.25 : 1.2));
+        playSound(SoundEvents.ENDER_DRAGON_GROWL, 2.5f, p == 1 ? 0.8f : 0.6f);
+        if (bar != null) bar.setColor(p == 1 ? net.minecraft.world.BossEvent.BossBarColor.PURPLE : net.minecraft.world.BossEvent.BossBarColor.WHITE);
+        if (!(level() instanceof ServerLevel sl)) return;
+        double r = 7 + p * 2;
+        for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(r), HyruleMob::isFoe)) {
+            e.hurt(damageSources().mobAttack(this), (float) getAttributeValue(Attributes.ATTACK_DAMAGE) * 0.5f);
+            e.knockback(2.0, getX() - e.getX(), getZ() - e.getZ()); e.hurtMarked = true;
+        }
+        sl.sendParticles(ParticleTypes.EXPLOSION_EMITTER, getX(), getY() + 0.5, getZ(), 1, 0, 0, 0, 0);
+        sl.sendParticles(ParticleTypes.ANGRY_VILLAGER, getX(), getY() + getBbHeight(), getZ(), 24, 1.2, 0.6, 1.2, 0);
+        sl.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, getX(), getY() + 0.3, getZ(), 60, r * 0.4, 0.2, r * 0.4, 0.15);
+    }
+    @Override public boolean canStartAttack() { return phaseLock <= 0 && super.canStartAttack(); }
+
     @Override public void aiStep() {
         if (species == Species.FROX && !level().isClientSide) tickVortex();
         if (minions > 0 && tickCount % 400 == 0) minions--;
@@ -133,12 +154,10 @@ public class HyruleBiped extends HyruleMob {
         }
         if (!level().isClientSide && tickCount % 5 == 0 && level() instanceof ServerLevel asl && auraParticle() != null)
             asl.sendParticles(auraParticle(), getX(), getY() + getBbHeight() * 0.6, getZ(), 2, getBbWidth() * 0.4, getBbHeight() * 0.3, getBbWidth() * 0.4, 0.01);
-        if (!level().isClientSide && !enraged && getMaxHealth() >= 300 && getHealth() < getMaxHealth() * 0.5f) { // boss phase 2
-            enraged = true;
-            getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(getAttribute(Attributes.MOVEMENT_SPEED).getBaseValue() * 1.3);
-            getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() * 1.25);
-            playSound(SoundEvents.ENDER_DRAGON_GROWL, 2f, 0.8f);
-            if (level() instanceof ServerLevel sl) sl.sendParticles(ParticleTypes.ANGRY_VILLAGER, getX(), getY() + getBbHeight(), getZ(), 20, 1, 0.5, 1, 0);
+        if (!level().isClientSide && getMaxHealth() >= 300) {
+            if (phaseLock > 0) { phaseLock--; getNavigation().stop(); }
+            int want = getHealth() < getMaxHealth() * 0.2f ? 2 : getHealth() < getMaxHealth() * 0.5f ? 1 : 0;
+            if (want > phase) enterPhase(want);
         }
         if (!level().isClientSide && species.isStal() && headless() && tickCount % 20 == 0 && head() == null) setAux(aux() & ~1); // head lost: grow back
     }
@@ -317,6 +336,7 @@ public class HyruleBiped extends HyruleMob {
     }
 
     @Override public boolean hurt(net.minecraft.world.damagesource.DamageSource src, float a) {
+        if (phaseLock > 0 && !src.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) return false; // mid-roar
         if ((species == Species.SKULLTULA || species == Species.WALL_SKULLTULA) && !level().isClientSide && src.getEntity() != null // hard back: only the front takes damage
                 && getViewVector(1).dot(src.getEntity().position().subtract(position()).normalize()) < 0.2) { playSound(SoundEvents.ANVIL_LAND, 0.6f, 1.6f); return false; }
         if (species.isStal() && !level().isClientSide && !src.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) {
@@ -408,7 +428,7 @@ public class HyruleBiped extends HyruleMob {
     }
     // ---- Lynel: fast, mounted-combat style combos
     @Override protected int atkSpeed() { return species == Species.LYNEL ? 2 : 1; }
-    @Override protected int cooldownBase() { return species == Species.LYNEL ? 8 : 20; }
+    @Override protected int cooldownBase() { return species == Species.LYNEL ? 8 : phase >= 1 ? 12 : 20; }
     @Override protected AttackKind comboNext(AttackKind a, int c, LivingEntity tg) {
         if (species == Species.LYNEL && c >= 3 && random.nextFloat() < 0.3f) { slump(50); return null; } // tires out after a long combo (mountable in the games)
         if (species != Species.LYNEL || tg == null || !tg.isAlive() || c >= 4 || distanceTo(tg) > reach() + 2.5) return null;
