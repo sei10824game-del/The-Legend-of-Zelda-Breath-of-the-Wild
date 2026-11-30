@@ -7,17 +7,17 @@ public enum Species {
         {"dragonbone_boko_club", "dragonbone_boko_spear", "dragonbone_boko_bow"},
         {"dragonbone_boko_bow", "dragonbone_boko_spear", "knights_broadsword", "knights_bow"},
         {"royal_bow", "royal_broadsword", "royal_halberd"}}),
-    MOBLIN("moblin", 2.21f, 4.5f, 50, 4, 0.24, 1.6, 3.4, 1.8f, AttackKind.SMASH, 0.25f, false, new String[][]{{"moblin_club"}, {"spiked_moblin_club"}, {"dragonbone_moblin_club", "stone_smasher"}, {"dragonbone_moblin_club", "iron_sledgehammer"}, {"savage_lynel_crusher", "boulder_breaker"}}),
+    MOBLIN("moblin", 2.21f, 4.5f, 60, 6, 0.24, 1.6, 3.4, 1.8f, AttackKind.SMASH, 0.25f, false, new String[][]{{"moblin_club"}, {"spiked_moblin_club"}, {"dragonbone_moblin_club", "stone_smasher"}, {"dragonbone_moblin_club", "iron_sledgehammer"}, {"savage_lynel_crusher", "boulder_breaker"}}),
     LIZALFOS("lizalfos", 1.89f, 3.13f, 24, 3, 0.33, 0.5, 3.0, 1.51f, AttackKind.SLASH, 0f, false, new String[][]{
         {"lizal_boomerang"}, {"lizal_forked_boomerang"}, {"lizal_tri_boomerang"}, {"lizal_tri_boomerang"}, {"lizal_tri_boomerang"}}),
     KEESE("keese", 3.71f, 1.3f, 6, 2, 0.5, 0.1, 2.0, 1.48f, AttackKind.BITE, 0f, true, new String[][]{{}, {}, {}, {}, {}}),
-    HINOX("hinox", 5.45f, 9.09f, 120, 8, 0.2, 2.5, 6.5, 4.28f, AttackKind.SMASH, 0.2f, false, new String[][]{
+    HINOX("hinox", 5.45f, 9.09f, 220, 14, 0.2, 2.5, 6.5, 4.28f, AttackKind.SMASH, 0.2f, false, new String[][]{
         {"moblin_club"}, {"spiked_moblin_club"}, {"dragonbone_moblin_club"}, {"lynel_crusher"}, {"savage_lynel_crusher"}}),
-    TALUS("talus", 2.69f, 4.49f, 80, 7, 0.18, 2.0, 4.5, 2.88f, AttackKind.SMASH, 0.15f, false, new String[][]{{}, {}, {}, {}, {}}),
+    TALUS("talus", 2.69f, 4.49f, 160, 16, 0.18, 2.0, 4.5, 2.88f, AttackKind.SMASH, 0.15f, false, new String[][]{{}, {}, {}, {}, {}}),
     GIBDO("gibdo", 1.1f, 3.12f, 30, 3, 0.25, 0.3, 2.6, 1.42f, AttackKind.SLASH, 0f, false, new String[][]{{}, {}, {}, {}, {}}),
     OCTOROK("octorok", 1.48f, 2.47f, 16, 3, 0.24, 0.2, 14.0, 1.52f, AttackKind.SHOOT, 0f, false, new String[][]{{}, {}, {}, {}, {}}),
     WIZZROBE("wizzrobe", 2.0f, 3.64f, 24, 4, 0.2, 0.1, 14.0, 1.66f, AttackKind.SHOOT, 0f, true, new String[][]{{"fire_rod"}, {"ice_rod"}, {"lightning_rod"}, {"fire_rod"}, {"fire_rod"}}),
-    LYNEL("lynel", 2.6f, 5.0f, 120, 8, 0.3, 2.5, 3.8, 1.7f, AttackKind.SLASH, 0f, false, new String[][]{
+    LYNEL("lynel", 2.6f, 5.0f, 200, 12, 0.3, 2.5, 3.8, 1.7f, AttackKind.SLASH, 0f, false, new String[][]{
         {"lynel_sword", "lynel_spear", "lynel_crusher", "lynel_bow"}, {"mighty_lynel_sword", "mighty_lynel_spear", "mighty_lynel_crusher", "mighty_lynel_bow"},
         {"savage_lynel_sword", "savage_lynel_spear", "savage_lynel_crusher", "savage_lynel_bow"},
         {"savage_lynel_sword", "savage_lynel_spear", "savage_lynel_crusher", "savage_lynel_bow"},
@@ -48,7 +48,7 @@ public enum Species {
         {"soldiers_broadsword"}, {"knights_broadsword"}, {"royal_broadsword"}, {"royal_guards_sword"}, {"royal_guards_sword"}}),
     CAPTAIN_CONSTRUCT("captain_construct", 3.84f, 6.76f, 160, 11, 0.22, 2.0, 6.0, 3.49f, AttackKind.SMASH, 0.2f, false, new String[][]{
         {"soldiers_claymore"}, {"knights_claymore"}, {"royal_claymore"}, {"royal_claymore"}, {"royal_claymore"}}),
-    FROX("frox", 3.0f, 5.0f, 200, 12, 0.18, 3.0, 5.8, 3.2f, AttackKind.SMASH, 0.2f, false, new String[][]{{}, {}, {}, {}, {}}),
+    FROX("frox", 3.0f, 5.0f, 220, 14, 0.18, 3.0, 5.8, 3.2f, AttackKind.SMASH, 0.2f, false, new String[][]{{}, {}, {}, {}, {}}),
     PHANTOM_GANON("phantom_ganon", 1.55f, 4.0f, 150, 9, 0.3, 1.5, 4.0, 1.94f, AttackKind.SLASH, 0f, true, new String[][]{
         {"royal_guards_sword"}, {"royal_guards_sword"}, {"royal_claymore"}, {"royal_guards_sword"}, {"royal_claymore"}}),
     GLEEOK("gleeok", 5.85f, 9.75f, 300, 10, 0.25, 2.0, 16.0, 3.63f, AttackKind.SHOOT, 0f, true, new String[][]{{}, {}, {}, {}, {}}),
@@ -130,7 +130,7 @@ public enum Species {
     QUEEN_GIBDO("queen_gibdo", 1.2f, 3.4f, 800, 12, 0.28, 1.5, 2.8, 1.8f, AttackKind.SLASH, 0.0f, true, new String[][]{{}, {}, {}, {}, {}}),
     FLUX_CONSTRUCT("flux_construct", 2.0f, 4.4f, 500, 14, 0.2, 2.5, 3.6, 2.4f, AttackKind.SMASH, 0.2f, false, new String[][]{{}, {}, {}, {}, {}}),
     SEIZED_CONSTRUCT("seized_construct", 1.2f, 3.4f, 220, 12, 0.24, 1.5, 3.0, 1.8f, AttackKind.SLASH, 0.0f, false, new String[][]{{"royal_broadsword"}, {"royal_broadsword"}, {"royal_broadsword"}, {"royal_broadsword"}, {"royal_broadsword"}}),
-    BOSS_BOKOBLIN("boss_bokoblin", 1.9f, 4.2f, 250, 10, 0.26, 1.8, 3.6, 2.3f, AttackKind.SMASH, 0.2f, false, new String[][]{{"boss_bokoblin_club"}, {"boss_bokoblin_club"}, {"boss_bokoblin_club"}, {"boss_bokoblin_club"}, {"boss_bokoblin_club"}}),
+    BOSS_BOKOBLIN("boss_bokoblin", 1.9f, 4.2f, 250, 16, 0.26, 1.8, 3.6, 2.3f, AttackKind.SMASH, 0.2f, false, new String[][]{{"boss_bokoblin_club"}, {"boss_bokoblin_club"}, {"boss_bokoblin_club"}, {"boss_bokoblin_club"}, {"boss_bokoblin_club"}}),
     HORRIBLIN("horriblin", 1.79f, 2.99f, 30, 3, 0.3, 0.4, 2.7, 1.44f, AttackKind.SLASH, 0f, false, new String[][]{
         {"boko_club", "boko_spear"}, {"spiked_boko_club", "spiked_boko_spear"}, {"dragonbone_boko_club"}, {"dragonbone_boko_spear"}, {"dragonbone_boko_club"}});
 
