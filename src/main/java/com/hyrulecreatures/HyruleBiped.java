@@ -430,6 +430,26 @@ public class HyruleBiped extends HyruleMob {
         setDeltaMovement(v.x, getDeltaMovement().y, v.z); hurtMarked = true;
     }
 
+    /** Wind-up cues so the player can read the move: red eyes on a diving Keese, pawing hooves before a Lynel charge, a red warning ring for area slams. */
+    private void telegraph(ServerLevel sl, AttackKind a, int t) {
+        var red = new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(1f, 0.1f, 0.1f), 1.2f);
+        if (t > a.windup) return;
+        if (a == AttackKind.BITE && (species == Species.KEESE || species == Species.KEESE_FIRE || species == Species.KEESE_ICE || species == Species.KEESE_ELEC || species == Species.KEESE_DARK) && t % 2 == 0) {
+            Vec3 f = Vec3.directionFromRotation(0, getYRot()).scale(0.3);
+            sl.sendParticles(red, getX() + f.x, getY() + getBbHeight() * 0.65, getZ() + f.z, 2, 0.12, 0.05, 0.12, 0);
+        }
+        if (species == Species.LYNEL && a == AttackKind.CHARGE && t % 3 == 0) { // paw the ground
+            Vec3 f = Vec3.directionFromRotation(0, getYRot()).scale(1.2);
+            var bs = level().getBlockState(BlockPos.containing(getX() + f.x, getY() - 0.5, getZ() + f.z));
+            if (!bs.isAir()) sl.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, bs), getX() + f.x, getY() + 0.1, getZ() + f.z, 6, 0.3, 0.05, 0.3, 0.05);
+            playSound(SoundEvents.HORSE_STEP, 1f, 0.6f);
+        }
+        if ((a == AttackKind.STOMP || a == AttackKind.LEAP) && (isGiant() || species == Species.LYNEL) && t % 4 == 0) { // area warning ring
+            double rad = a == AttackKind.STOMP ? 5.5 : 4.5;
+            for (int i = 0; i < 24; i++) { double ang = i * Math.PI / 12; sl.sendParticles(red, getX() + Math.cos(ang) * rad, getY() + 0.15, getZ() + Math.sin(ang) * rad, 1, 0, 0, 0, 0); }
+        }
+    }
+
     /** Per-species hit behaviour layered on the generic attack kinds. */
     private void speciesMoves(AttackKind a, int t, LivingEntity tg) {
         if (!(level() instanceof ServerLevel sl)) return;
@@ -437,6 +457,7 @@ public class HyruleBiped extends HyruleMob {
             playSound(net.minecraft.sounds.SoundEvents.RAVAGER_ROAR, 1.2f, Math.max(0.5f, 1.6f - getBbHeight() * 0.15f));
             sl.sendParticles(net.minecraft.core.particles.ParticleTypes.ANGRY_VILLAGER, getX(), getY() + getBbHeight() * 0.9, getZ(), 4, 0.3, 0.2, 0.3, 0);
         }
+        telegraph(sl, a, t);
         if (species == Species.LYNEL) mountedStrafe(a, t, tg);
         if (species == Species.LYNEL && a == AttackKind.CHARGE && t >= a.windup && t < a.windup + 20) { // trample everything on the path
             for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(0.6), HyruleMob::isFoe)) if (e.invulnerableTime <= 0) {
