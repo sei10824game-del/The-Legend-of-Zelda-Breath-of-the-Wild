@@ -166,7 +166,8 @@ public class CreatureModel extends EntityModel<HyruleBiped> implements ArmedMode
         if (k != null) {
             float t = e.atkTick() + pt, raw = t;
             boolean melee = k.hits.length == 1 && k != AttackKind.SHOOT && k != AttackKind.BEAM && k != AttackKind.AREA && k != AttackKind.CHARGE && k != AttackKind.LEAP && k != AttackKind.BITE;
-            if (melee && t > k.hit) { // hit-stop: freeze on impact for 2 ticks, then run the recovery a touch faster so it still ends on time
+            boolean stopOk = melee || k == AttackKind.BITE || k == AttackKind.LEAP;
+            if (stopOk && t > k.hit) { // hit-stop: freeze on impact for 2 ticks, then run the recovery a touch faster so it still ends on time
                 float d = t - k.hit, span = k.total - k.hit;
                 t = d < 2 ? k.hit : k.hit + (d - 2) * span / Math.max(1, span - 2);
             }
