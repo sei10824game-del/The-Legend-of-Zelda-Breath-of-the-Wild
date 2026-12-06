@@ -1,1 +1,1 @@
-{"type": "minecraft:crafting_shapeless", "category": "equipment", "ingredients": [{"item": "minecraft:bow"}, {"item": "minecraft:iron_ingot"}], "result": {"item": "hyrulecreatures:bulblin_bow", "count": 1}}
+{"type": "minecraft:crafting_shapeless", "category": "equipment", "ingredients": [{"item": "minecraft:bow"}, {"item": "minecraft:iron_ingot"}, {"item": "hyrulecreatures:bulblin_fang"}], "result": {"item": "hyrulecreatures:bulblin_bow", "count": 1}}

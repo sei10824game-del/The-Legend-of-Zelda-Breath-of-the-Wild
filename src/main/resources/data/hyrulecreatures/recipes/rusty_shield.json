@@ -1,1 +1,1 @@
-{"type": "minecraft:crafting_shapeless", "category": "equipment", "ingredients": [{"item": "minecraft:shield"}, {"item": "minecraft:iron_ingot"}], "result": {"item": "hyrulecreatures:rusty_shield", "count": 1}}
+{"type": "minecraft:crafting_shapeless", "category": "equipment", "ingredients": [{"item": "minecraft:shield"}, {"item": "minecraft:iron_ingot"}, {"item": "hyrulecreatures:stalfos_guts"}], "result": {"item": "hyrulecreatures:rusty_shield", "count": 1}}

@@ -1798,6 +1798,14 @@ def gen_recipes():
     for (i, en, ja, kind, dmg, dur, c1, c2, *_el) in W:
         mat = "iron_ingot" if dmg <= 5 else "diamond" if dmg <= 12 else "netherite_ingot" if dmg <= 19 else "nether_star"
         ing = [{"item": f"minecraft:{base[kind]}"}, {"item": f"minecraft:{mat}"}]
+        # monster part: longest species-id prefix, else keyword fallback
+        sp = next((x for x in sorted(SPECIES, key=len, reverse=True) if i.startswith(x + "_")), None)
+        sp = sp or next((v for k, v in (("boko", "bokoblin"), ("lynel", "lynel"), ("yiga", "yiga_footsoldier"), ("lizal", "lizalfos"),
+                                        ("ganon", "calamity_ganon"), ("zonai", "guardian"), ("rusty", "stalfos"), ("flame", "fire_wizzrobe"),
+                                        ("frost", "blizzrobe"), ("thunder", "thunder_wizzrobe"), ("fire_", "fire_wizzrobe"), ("ice_", "blizzrobe"),
+                                        ("lightning", "thunder_wizzrobe"), ("shock", "thunder_wizzrobe")) if k in i), None)
+        if sp in SPECIES:
+            ing.append({"item": f"{MOD}:{sp}_{'horn' if dmg > 8 else 'fang' if dmg > 4 else 'guts'}"})
         json.dump({"type": "minecraft:crafting_shapeless", "category": "equipment", "ingredients": ing,
                    "result": {"item": f"{MOD}:{i}", "count": 4 if kind == "arrow" else 1}}, open(f"{rd}/{i}.json", "w"))
 

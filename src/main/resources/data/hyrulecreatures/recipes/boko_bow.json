@@ -1,1 +1,1 @@
-{"type": "minecraft:crafting_shapeless", "category": "equipment", "ingredients": [{"item": "minecraft:bow"}, {"item": "minecraft:iron_ingot"}], "result": {"item": "hyrulecreatures:boko_bow", "count": 1}}
+{"type": "minecraft:crafting_shapeless", "category": "equipment", "ingredients": [{"item": "minecraft:bow"}, {"item": "minecraft:iron_ingot"}, {"item": "hyrulecreatures:bokoblin_guts"}], "result": {"item": "hyrulecreatures:boko_bow", "count": 1}}

@@ -1,1 +1,1 @@
-{"type": "minecraft:crafting_shapeless", "category": "equipment", "ingredients": [{"item": "minecraft:iron_axe"}, {"item": "minecraft:diamond"}], "result": {"item": "hyrulecreatures:lizal_forked_boomerang", "count": 1}}
+{"type": "minecraft:crafting_shapeless", "category": "equipment", "ingredients": [{"item": "minecraft:iron_axe"}, {"item": "minecraft:diamond"}, {"item": "hyrulecreatures:lizalfos_fang"}], "result": {"item": "hyrulecreatures:lizal_forked_boomerang", "count": 1}}

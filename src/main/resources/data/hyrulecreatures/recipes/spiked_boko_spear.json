@@ -1,1 +1,1 @@
-{"type": "minecraft:crafting_shapeless", "category": "equipment", "ingredients": [{"item": "minecraft:iron_sword"}, {"item": "minecraft:iron_ingot"}], "result": {"item": "hyrulecreatures:spiked_boko_spear", "count": 1}}
+{"type": "minecraft:crafting_shapeless", "category": "equipment", "ingredients": [{"item": "minecraft:iron_sword"}, {"item": "minecraft:iron_ingot"}, {"item": "hyrulecreatures:bokoblin_fang"}], "result": {"item": "hyrulecreatures:spiked_boko_spear", "count": 1}}

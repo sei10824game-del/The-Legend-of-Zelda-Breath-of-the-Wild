@@ -1,1 +1,1 @@
-{"type": "minecraft:crafting_shapeless", "category": "equipment", "ingredients": [{"item": "minecraft:iron_sword"}, {"item": "minecraft:diamond"}], "result": {"item": "hyrulecreatures:rusty_halberd", "count": 1}}
+{"type": "minecraft:crafting_shapeless", "category": "equipment", "ingredients": [{"item": "minecraft:iron_sword"}, {"item": "minecraft:diamond"}, {"item": "hyrulecreatures:stalfos_fang"}], "result": {"item": "hyrulecreatures:rusty_halberd", "count": 1}}

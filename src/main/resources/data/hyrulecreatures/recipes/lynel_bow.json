@@ -1,1 +1,1 @@
-{"type": "minecraft:crafting_shapeless", "category": "equipment", "ingredients": [{"item": "minecraft:bow"}, {"item": "minecraft:diamond"}], "result": {"item": "hyrulecreatures:lynel_bow", "count": 1}}
+{"type": "minecraft:crafting_shapeless", "category": "equipment", "ingredients": [{"item": "minecraft:bow"}, {"item": "minecraft:diamond"}, {"item": "hyrulecreatures:lynel_horn"}], "result": {"item": "hyrulecreatures:lynel_bow", "count": 1}}

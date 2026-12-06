@@ -1,1 +1,1 @@
-{"type": "minecraft:crafting_shapeless", "category": "equipment", "ingredients": [{"item": "minecraft:iron_sword"}, {"item": "minecraft:nether_star"}], "result": {"item": "hyrulecreatures:savage_lynel_sword", "count": 1}}
+{"type": "minecraft:crafting_shapeless", "category": "equipment", "ingredients": [{"item": "minecraft:iron_sword"}, {"item": "minecraft:nether_star"}, {"item": "hyrulecreatures:lynel_horn"}], "result": {"item": "hyrulecreatures:savage_lynel_sword", "count": 1}}

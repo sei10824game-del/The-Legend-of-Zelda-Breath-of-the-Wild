@@ -1,1 +1,1 @@
-{"type": "minecraft:crafting_shapeless", "category": "equipment", "ingredients": [{"item": "minecraft:iron_axe"}, {"item": "minecraft:diamond"}], "result": {"item": "hyrulecreatures:dragonbone_boko_club", "count": 1}}
+{"type": "minecraft:crafting_shapeless", "category": "equipment", "ingredients": [{"item": "minecraft:iron_axe"}, {"item": "minecraft:diamond"}, {"item": "hyrulecreatures:bokoblin_fang"}], "result": {"item": "hyrulecreatures:dragonbone_boko_club", "count": 1}}

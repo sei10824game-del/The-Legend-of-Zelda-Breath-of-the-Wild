@@ -1,1 +1,1 @@
-{"type": "minecraft:crafting_shapeless", "category": "equipment", "ingredients": [{"item": "minecraft:shield"}, {"item": "minecraft:iron_ingot"}], "result": {"item": "hyrulecreatures:guardian_shield", "count": 1}}
+{"type": "minecraft:crafting_shapeless", "category": "equipment", "ingredients": [{"item": "minecraft:shield"}, {"item": "minecraft:iron_ingot"}, {"item": "hyrulecreatures:guardian_guts"}], "result": {"item": "hyrulecreatures:guardian_shield", "count": 1}}
