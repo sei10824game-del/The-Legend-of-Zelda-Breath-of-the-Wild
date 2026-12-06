@@ -1791,6 +1791,17 @@ def gen_parts():
         json.dump({"type": "minecraft:entity", "pools": pools}, open(f"{ld}/{sid}.json", "w"))
 
 
+def gen_recipes():
+    rd = os.path.join(RES, "data", MOD, "recipes"); os.makedirs(rd, exist_ok=True)
+    base = dict(sword="iron_sword", claymore="iron_sword", spear="iron_sword", halberd="iron_sword", club="iron_axe", hammer="iron_axe",
+                axe="iron_axe", bow="bow", shield="shield", rod="blaze_rod", boomerang="iron_axe", arrow="arrow")
+    for (i, en, ja, kind, dmg, dur, c1, c2, *_el) in W:
+        mat = "iron_ingot" if dmg <= 5 else "diamond" if dmg <= 12 else "netherite_ingot" if dmg <= 19 else "nether_star"
+        ing = [{"item": f"minecraft:{base[kind]}"}, {"item": f"minecraft:{mat}"}]
+        json.dump({"type": "minecraft:crafting_shapeless", "category": "equipment", "ingredients": ing,
+                   "result": {"item": f"{MOD}:{i}", "count": 4 if kind == "arrow" else 1}}, open(f"{rd}/{i}.json", "w"))
+
+
 def gen_eggs():
     from PIL import Image as I
     import json as J
@@ -1845,5 +1856,5 @@ def gen_data():
 
 
 if __name__ == "__main__":
-    gen_species(); gen_weapons(); gen_shots(); gen_parts(); gen_lang(); gen_eggs(); gen_data()
+    gen_species(); gen_weapons(); gen_shots(); gen_parts(); gen_recipes(); gen_lang(); gen_eggs(); gen_data()
     print("ok", len(W), "weapons")
