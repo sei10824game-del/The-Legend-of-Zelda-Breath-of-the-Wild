@@ -1821,8 +1821,25 @@ def gen_data():
     os.makedirs(d, exist_ok=True)
     for f in os.listdir(d): os.remove(os.path.join(d, f))  # bosses (gleeok, phantom ganon, captain construct) are spawn-egg/command only
     spawns = {"stalhorse": (6, 1, 2), "bokoblin": (40, 2, 4), "moblin": (20, 1, 2), "lizalfos": (25, 1, 3), "keese": (30, 2, 4), "hinox": (4, 1, 1), "talus": (8, 1, 1), "gibdo": (14, 1, 3), "horriblin": (14, 2, 3), "octorok": (12, 1, 2), "wizzrobe": (6, 1, 1), "blizzrobe": (3, 1, 1), "thunder_wizzrobe": (3, 1, 1), "lynel": (3, 1, 1), "chuchu": (30, 2, 4), "guardian": (3, 1, 1), "decayed_guardian": (4, 1, 1), "stalkoblin": (10, 2, 3), "stalmoblin": (5, 1, 2), "stalizalfos": (6, 1, 2), "yiga_footsoldier": (6, 1, 3), "yiga_blademaster": (2, 1, 1), "soldier_construct": (4, 1, 2), "frox": (2, 1, 1), "stalfos": (6, 1, 2), "dark_lizalfos": (3, 1, 2), "molduga": (1, 1, 1), "like_like": (3, 1, 1), "gloom_hands": (2, 1, 1), "flux_construct": (1, 1, 1), "bulblin": (8, 2, 4), "stalhound": (5, 1, 3), "redead": (4, 1, 2), "poe": (4, 1, 2), "tektite": (6, 1, 3), "peahat": (4, 1, 2), "bubble_fire": (3, 1, 2), "bubble_ice": (3, 1, 2), "bubble_dark": (3, 1, 2), "dodongo": (2, 1, 1), "helmasaur": (3, 1, 1), "dark_nut": (1, 1, 1), "aeralfos": (2, 1, 1), "dinolfos": (3, 1, 2), "kargarok": (3, 1, 2), "shadow_beast": (2, 1, 1), "techno_bokoblin": (3, 1, 2), "quadro_baba": (3, 1, 2), "keese_dark": (4, 1, 3), "wall_skulltula": (6, 2, 4), "petit_moldorm": (6, 3, 6), "shakomite": (3, 1, 2), "frog_magma": (3, 1, 1), "frog_elec": (3, 1, 1), "frog_dark": (3, 1, 1), "frog_water": (3, 1, 1), "armos": (2, 1, 1), "skulltula": (8, 1, 3), "deku_baba": (6, 1, 2), "cursed_bokoblin": (4, 1, 2), "lizalfos_fire": (4, 1, 2), "lizalfos_ice": (4, 1, 2), "lizalfos_elec": (4, 1, 2), "keese_fire": (6, 2, 3), "keese_ice": (6, 2, 3), "keese_elec": (6, 2, 3)}
+    # themed biome tags (data/<mod>/tags/worldgen/biome/*.json); anything not listed spawns across the overworld
+    TAGS = {
+        "hot": ["#minecraft:is_badlands", "#forge:is_desert", "#minecraft:is_savanna"],
+        "cold": ["#forge:is_snowy", "#minecraft:is_taiga", "#minecraft:is_mountain"],
+        "desert": ["#forge:is_desert", "#minecraft:is_badlands"],
+        "highland": ["#minecraft:is_mountain", "#minecraft:is_hill", "#minecraft:is_badlands"],
+        "wet": ["#minecraft:is_river", "#minecraft:is_ocean", "#minecraft:is_beach", "#forge:is_swamp"],
+        "wild": ["#minecraft:is_forest", "#minecraft:is_jungle", "#forge:is_swamp"],
+        "grass": ["#minecraft:is_savanna", "#minecraft:is_hill", "#minecraft:is_mountain", "#minecraft:is_forest"],
+    }
+    td = os.path.join(RES, "data", MOD, "tags", "worldgen", "biome"); os.makedirs(td, exist_ok=True)
+    for k, v in TAGS.items(): json.dump({"replace": False, "values": v}, open(f"{td}/{k}.json", "w"))
+    THEME = {"molduga": "desert", "gibdo": "desert", "redead": "desert", "dodongo": "hot", "keese_fire": "hot", "lizalfos_fire": "hot", "bubble_fire": "hot", "frog_magma": "hot",
+             "keese_ice": "cold", "blizzrobe": "cold", "lizalfos_ice": "cold", "bubble_ice": "cold", "stalhound": "cold",
+             "keese_elec": "highland", "lizalfos_elec": "highland", "frog_elec": "highland", "thunder_wizzrobe": "highland", "talus": "highland", "hinox": "highland", "armos": "highland",
+             "octorok": "wet", "frog_water": "wet", "petit_moldorm": "wet", "like_like": "wet",
+             "skulltula": "wild", "wall_skulltula": "wild", "deku_baba": "wild", "quadro_baba": "wild", "peahat": "wild", "bulblin": "grass", "lynel": "grass", "stalhorse": "grass"}
     for sid, (wt, lo, hi) in spawns.items():
-        json.dump({"type": "forge:add_spawns", "biomes": "#minecraft:is_overworld",
+        json.dump({"type": "forge:add_spawns", "biomes": f"#{MOD}:{THEME[sid]}" if sid in THEME else "#minecraft:is_overworld",
                    "spawners": {"type": f"{MOD}:{sid}", "weight": wt, "minCount": lo, "maxCount": hi}},
                   open(f"{d}/{sid}.json", "w"))
 
