@@ -410,7 +410,14 @@ public class HyruleBiped extends HyruleMob {
 
     @Override protected boolean weakPoint(net.minecraft.world.damagesource.DamageSource src) { // Hinox: a projectile in the eye knocks it down
         var d = src.getDirectEntity();
-        return species == Species.HINOX && d instanceof net.minecraft.world.entity.projectile.Projectile && d.getY() > getY() + getBbHeight() * 0.72;
+        boolean proj = d instanceof net.minecraft.world.entity.projectile.Projectile;
+        if (species == Species.HINOX) return proj && d.getY() > getY() + getBbHeight() * 0.72;
+        if (species == Species.TALUS) return proj && d.getY() > getY() + getBbHeight() * 0.6; // ore deposit on its back/top
+        // Gibdo turns brittle and Like Like falls over, exposing its tongue, when hit with fire or lightning (IGN tips)
+        return (species == Species.GIBDO || species == Species.LIKE_LIKE)
+            && (src.is(net.minecraft.tags.DamageTypeTags.IS_FIRE) || src.is(net.minecraft.tags.DamageTypeTags.IS_LIGHTNING)
+                || src.is(net.minecraft.world.damagesource.DamageTypes.LIGHTNING_BOLT)
+                || d instanceof net.minecraft.world.entity.projectile.AbstractArrow a && a.isOnFire());
     }
     // ---- Frox inhale vortex: pulls you toward its mouth, swallows and chews
     private int vortex, minions;
