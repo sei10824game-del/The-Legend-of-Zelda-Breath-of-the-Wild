@@ -75,7 +75,7 @@ public abstract class HyruleMob extends Monster {
     }
 
     @Override protected Component getTypeName() {
-        return Component.translatable("rank." + HyruleCreatures.ID + "." + Species.RANKS[rank()]).append(" ").append(super.getTypeName());
+        return Component.translatable("rank." + HyruleCreatures.ID + "." + (getType().toString().endsWith(".talus") ? "talus_" : "") + Species.RANKS[rank()]).append(" ").append(super.getTypeName());
     }
 
     @Override protected void registerGoals() {

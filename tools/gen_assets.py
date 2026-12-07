@@ -1752,6 +1752,8 @@ def gen_lang():
         L["itemGroup." + MOD + ".variants"] = "Hyrule Creatures: Variants" if idx == 0 else "ハイラルの魔物:色違い"
         for i, r in enumerate(RANKS):
             L[f"rank.{MOD}.{r}"] = RANK_EN[i] if idx == 0 else RANK_JA[i]
+        for i, (en, ja) in enumerate((("Luminous Stone", "光る石の"), ("Stone", "石の"), ("Frost", "氷の"), ("Igneo", "火の"), ("Rare Frost", "希少な氷の"))):
+            L[f"rank.{MOD}.talus_{RANKS[i]}"] = (en, ja)[idx]
         for sid, n in NAMES.items():
             for suf, en, ja in (("horn", "Horn", "角"), ("fang", "Fang", "牙"), ("guts", "Guts", "内臓")):
                 L[f"item.{MOD}.{sid}_{suf}"] = f"{n[0]} {en}" if idx == 0 else f"{n[1]}の{ja}"
@@ -1765,6 +1767,7 @@ def gen_lang():
             for r, rn in enumerate(RANKS):
                 if sid not in RANKED: continue
                 L[f"item.{MOD}.{sid}_{rn}_spawn_egg"] = (f"{RANK_EN[r]} {n[0]} Spawn Egg" if idx == 0 else f"{RANK_JA[r]}の{n[1]}のスポーンエッグ")
+                if sid == "talus": L[f"item.{MOD}.{sid}_{rn}_spawn_egg"] = L[f"rank.{MOD}.talus_{rn}"] + (f" {n[0]} Spawn Egg" if idx == 0 else f"{n[1]}のスポーンエッグ")
         for w in W:
             L[f"item.{MOD}.{w[0]}"] = w[1 + idx]
         json.dump(L, open(f"{A}/lang/{code}.json", "w"), ensure_ascii=False, indent=1)
