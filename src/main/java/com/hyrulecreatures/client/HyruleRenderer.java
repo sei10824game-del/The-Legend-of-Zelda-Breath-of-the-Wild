@@ -53,6 +53,7 @@ public class HyruleRenderer extends MobRenderer<HyruleBiped, CreatureModel> {
 
     @Override protected void setupRotations(HyruleBiped e, PoseStack ps, float age, float yaw, float pt) {
         super.setupRotations(e, ps, age, yaw, pt);
+        if (e.isClinging()) { ps.translate(0, e.getBbHeight() + 0.1, 0); ps.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(180)); } // hanging from the ceiling
         int dl = e.downLeft();
         if (dl > 0) { // fall onto back, stay, get up
             float left = dl - pt;

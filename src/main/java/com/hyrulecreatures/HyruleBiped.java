@@ -44,6 +44,28 @@ public class HyruleBiped extends HyruleMob {
             Species.ZANT, new String[]{"zant_sword", "zant_sword", "zant_sword", "zant_sword", "zant_sword"}); // dual scimitars
     private static final int[] RANK_WEIGHT = {50, 28, 14, 7, 1};
 
+    static final net.minecraft.network.syncher.EntityDataAccessor<Boolean> CLING = net.minecraft.network.syncher.SynchedEntityData.defineId(HyruleBiped.class, net.minecraft.network.syncher.EntityDataSerializers.BOOLEAN);
+    @Override protected void defineSynchedData() { super.defineSynchedData(); entityData.define(CLING, false); }
+    public boolean isClinging() { return entityData.get(CLING); }
+    /** Horriblin ambush: hangs from a cave ceiling until a foe comes close or it is hit, then drops. */
+    private void cling() {
+        BlockPos p = blockPosition(); int up = 0;
+        while (up < 8 && level().getBlockState(p.above(up + 2)).isAir()) up++;
+        if (up >= 8 || level().getBlockState(p.above(up + 2)).isAir()) return;
+        setPos(getX(), p.getY() + up + 2 - getBbHeight(), getZ());
+        entityData.set(CLING, true); setNoGravity(true); setNoAi(true);
+    }
+    private void drop(@Nullable LivingEntity foe) {
+        entityData.set(CLING, false); setNoGravity(false); setNoAi(false);
+        if (foe != null) setTarget(foe);
+        playSound(SoundEvents.GENERIC_BIG_FALL, 1f, 0.8f);
+    }
+    private void tickCling() {
+        setDeltaMovement(Vec3.ZERO);
+        if (tickCount % 5 != 0) return;
+        for (LivingEntity e : level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(6, 9, 6), HyruleMob::isFoe))
+            if (e.isAlive() && !e.isInvisible()) { drop(e); return; }
+    }
     public HyruleBiped(EntityType<? extends HyruleBiped> t, Level l, Species s) { super(t, l); species = s; }
 
     public static AttributeSupplier.Builder attributes(Species s) {
@@ -142,6 +164,7 @@ public class HyruleBiped extends HyruleMob {
     @Override public boolean canStartAttack() { return phaseLock <= 0 && super.canStartAttack(); }
 
     @Override public void aiStep() {
+        if (!level().isClientSide && isClinging()) tickCling();
         if (species == Species.FROX && !level().isClientSide) tickVortex();
         if (minions > 0 && tickCount % 400 == 0) minions--;
         super.aiStep();
@@ -336,6 +359,7 @@ public class HyruleBiped extends HyruleMob {
     }
 
     @Override public boolean hurt(net.minecraft.world.damagesource.DamageSource src, float a) {
+        if (!level().isClientSide && isClinging()) { drop(src.getEntity() instanceof LivingEntity le ? le : null); a *= 1.5f; } // arrow/parry knocks it off the ceiling
         if (phaseLock > 0 && !src.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) return false; // mid-roar
         if ((species == Species.SKULLTULA || species == Species.WALL_SKULLTULA) && !level().isClientSide && src.getEntity() != null // hard back: only the front takes damage
                 && getViewVector(1).dot(src.getEntity().position().subtract(position()).normalize()) < 0.2) { playSound(SoundEvents.ANVIL_LAND, 0.6f, 1.6f); return false; }
@@ -349,8 +373,8 @@ public class HyruleBiped extends HyruleMob {
             for (int i = 0; i < 8; i++) if (randomTeleport(getX() + (random.nextDouble() - .5) * 16, getY() + random.nextInt(3), getZ() + (random.nextDouble() - .5) * 16, true)) break;
         return r;
     }
-    @Override public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag t) { super.addAdditionalSaveData(t); if (!altWeapon.isEmpty()) t.put("Alt", altWeapon.save(new net.minecraft.nbt.CompoundTag())); }
-    @Override public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag t) { super.readAdditionalSaveData(t); if (t.contains("Alt")) altWeapon = ItemStack.of(t.getCompound("Alt")); }
+    @Override public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag t) { super.addAdditionalSaveData(t); if (!altWeapon.isEmpty()) t.put("Alt", altWeapon.save(new net.minecraft.nbt.CompoundTag())); t.putBoolean("Cling", isClinging()); }
+    @Override public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag t) { super.readAdditionalSaveData(t); if (t.contains("Alt")) altWeapon = ItemStack.of(t.getCompound("Alt")); entityData.set(CLING, t.getBoolean("Cling")); }
     @Override protected float spinChance() { return species.spin; }
 
     private static boolean isBoomerang(ItemStack s) { return ForgeRegistries.ITEMS.getKey(s.getItem()).getPath().contains("boomerang"); }
@@ -575,6 +599,7 @@ public class HyruleBiped extends HyruleMob {
         setHealth(getMaxHealth());
         populateDefaultEquipmentSlots(lv.getRandom(), d);
         if (getBbHeight() >= 5) playSound(SoundEvents.ENDER_DRAGON_GROWL, 3f, 0.7f); // arrival roar
+        if (species == Species.HORRIBLIN && r != MobSpawnType.SPAWN_EGG && random.nextFloat() < 0.6f) cling();
         return g;
     }
 
