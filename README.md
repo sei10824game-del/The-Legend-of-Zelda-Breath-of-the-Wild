@@ -13,6 +13,7 @@ Bokoblin, Moblin, Lizalfos, Keese, Hinox (rock throw), Talus (rock throw), Gibdo
 - 109 species (BotW, TotK, Skyward Sword, Twilight Princess) incl. Stalhorse, Boss Bokoblin (own model); 134 weapons/bows/shields/rods/arrows (incl. Zonaite, rusty, Royal Guard sets).
 - Colour ranks only for species that have them in the games. Yiga carry blade and bow and swap by distance.
 - Per-species moves: Lynel gallop trample / rear-up, giant stomp shockwave, Moblin rush slow, Gibdo grab, Lizalfos tail launch; roar telegraph.
+- Weak points/ambushes (IGN tips): Talus ore, Gibdo/Like Like fire+lightning, Hinox eye, Horriblin/Chuchu ceiling ambush, Frost Talus (black rank) frozen until fire. Every weapon has a crafting recipe (vanilla base + tier material + monster part).
 - Visual check: `-Pshowcase` writes poses, face close-ups (`*_face.png`) and side shots into `run/screenshots`.
 ## TODO
 Hand-painted textures, dedicated sounds, 3D weapon models, Zonai weapon effects, gameplay balance pass.
