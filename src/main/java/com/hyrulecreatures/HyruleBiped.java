@@ -640,6 +640,11 @@ public class HyruleBiped extends HyruleMob {
     }
 
     // ---------------------------------------------------------------- sounds & particles
+    /** Giants shake the ground with each step. */
+    @Override protected void playStepSound(BlockPos pos, net.minecraft.world.level.block.state.BlockState st) {
+        super.playStepSound(pos, st);
+        if (isGiant() || species == Species.LYNEL) playSound(SoundEvents.IRON_GOLEM_STEP, 0.9f, 0.6f);
+    }
     private int soundGroup() { // 0 piglin-like, 1 lizard, 2 bat, 3 skeleton, 4 golem, 5 spirit, 6 slime, 7 zombie, 8 beast
         return switch (species) {
             case BOKOBLIN, MOBLIN, HORRIBLIN, TECHNO_BOKOBLIN, CURSED_BOKOBLIN, BULBLIN, KING_BULBLIN, QUADRO_BABA -> 0;
