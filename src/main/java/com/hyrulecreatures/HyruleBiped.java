@@ -613,7 +613,7 @@ public class HyruleBiped extends HyruleMob {
         populateDefaultEquipmentSlots(lv.getRandom(), d);
         if (getBbHeight() >= 5) playSound(SoundEvents.ENDER_DRAGON_GROWL, 3f, 0.7f); // arrival roar
         if (species == Species.TALUS && rank() == 2 && r != MobSpawnType.SPAWN_EGG) { frozen = true; setNoAi(true); }
-        if (species == Species.HORRIBLIN && r != MobSpawnType.SPAWN_EGG && random.nextFloat() < 0.6f) cling();
+        if ((species == Species.HORRIBLIN || species == Species.CHUCHU) && r != MobSpawnType.SPAWN_EGG && random.nextFloat() < 0.5f) cling();
         return g;
     }
 
