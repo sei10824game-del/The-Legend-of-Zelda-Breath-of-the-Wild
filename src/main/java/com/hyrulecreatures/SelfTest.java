@@ -129,7 +129,7 @@ public class SelfTest {
             int y = lv.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, 0, 40);
             pl.teleportTo(0.5, y, 40.5); pl.setHealth(20);
             HyruleBiped m = ModRegistry.TYPES.get(Species.values()[sp]).get().create(lv);
-            m.moveTo(0.5, y, 40.5 + 6 + m.getBbWidth() / 2, 180, 0); m.setRank(0); m.finalizeSpawn(lv, lv.getCurrentDifficultyAt(m.blockPosition()), MobSpawnType.SPAWN_EGG, null, null);
+            m.moveTo(0.5, y, 40.5 + (m.species.speed == 0 ? 3 : 6) + m.getBbWidth() / 2, 180, 0); m.setRank(0); m.finalizeSpawn(lv, lv.getCurrentDifficultyAt(m.blockPosition()), MobSpawnType.SPAWN_EGG, null, null);
             m.setTarget(pl); lv.addFreshEntity(m); mob = m;
         }
         pl.setHealth(20); pl.getFoodData().setFoodLevel(20); step++;
