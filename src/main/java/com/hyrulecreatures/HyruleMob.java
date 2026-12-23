@@ -28,6 +28,7 @@ public abstract class HyruleMob extends Monster {
 
     protected boolean rankFixed;
     private float stagger;
+    private int weakReady;
     private int streak, lastHit, cooldown;
 
     protected HyruleMob(EntityType<? extends HyruleMob> t, Level l) { super(t, l); }
@@ -75,7 +76,7 @@ public abstract class HyruleMob extends Monster {
     }
 
     @Override protected Component getTypeName() {
-        return Component.translatable("rank." + HyruleCreatures.ID + "." + (getType().toString().endsWith(".talus") ? "talus_" : "") + Species.RANKS[rank()]).append(" ").append(super.getTypeName());
+        return Component.translatable(getType().getDescriptionId() + "." + Species.RANKS[rank()]);
     }
 
     @Override protected void registerGoals() {
@@ -95,8 +96,9 @@ public abstract class HyruleMob extends Monster {
         if (level().isClientSide) return super.hurt(s, a);
         boolean down = isDown();
         if (down) a *= 1.5f;
-        boolean weak = !down && weakPoint(s);
-        if (weak) { a *= 2f; stagger += getMaxHealth(); }
+        boolean weak = !down && tickCount >= weakReady && weakPoint(s);
+        if (weak) { a *= 2f; weakReady = tickCount + DOWN_TIME + 120; // no stun-lock: 6 s on its feet between weak-point stuns
+            stagger += getMaxHealth(); }
         else if (getOffhandItem().getItem() instanceof net.minecraft.world.item.ShieldItem && atkKind() == null
                 && s.getDirectEntity() != null && random.nextFloat() < (isGuard() ? 0.85f : 0.25f)
                 && getViewVector(1).dot(s.getDirectEntity().position().subtract(position()).normalize()) > 0.4) {
@@ -133,11 +135,11 @@ public abstract class HyruleMob extends Monster {
 
     protected AttackKind chooseAttack() { // null = keep approaching
         LivingEntity t = getTarget();
-        double d = t == null ? 0 : distanceTo(t);
+        double d = t == null ? 0 : gapTo(t);
         var h = getMainHandItem();
         HyruleWeaponItem.Style st = h.getItem() instanceof HyruleWeaponItem w ? w.style : null;
         boolean shield = getOffhandItem().getItem() instanceof net.minecraft.world.item.ShieldItem;
-        boolean near = d <= reach() + 0.4;
+        boolean near = d <= bodyReach(reach()) + 0.4;
         if (canCharge() && d > 5 && d < 12 && random.nextFloat() < 0.02f) return AttackKind.CHARGE;
         if (near && stompChance() > 0 && random.nextFloat() < stompChance()) return AttackKind.STOMP;
         if (near && shield && st != HyruleWeaponItem.Style.TWO && random.nextFloat() < 0.2f) return AttackKind.BASH;
@@ -197,7 +199,7 @@ public abstract class HyruleMob extends Monster {
             int c = combo();
             AttackKind nx = comboNext(a, c, tg);
             if (nx != null) { entityData.set(COMBO, c + 1); startAttack(nx); return; }
-            if (a == AttackKind.SLASH && tg != null && c < 2 && distanceTo(tg) < reach() + 0.8) {
+            if (a == AttackKind.SLASH && tg != null && c < 2 && gapTo(tg) < bodyReach(reach()) + 0.8) {
                 entityData.set(COMBO, c + 1); startAttack(AttackKind.SLASH); return;
             }
             entityData.set(COMBO, 0); entityData.set(ATK, -1); cooldown = (a == AttackKind.BEAM || a == AttackKind.AREA ? 90 : cooldownBase()) + random.nextInt(Math.max(2, cooldownBase() * 3 / 5));
@@ -215,15 +217,24 @@ public abstract class HyruleMob extends Monster {
         setDeltaMovement(getDeltaMovement().add(f.x, 0.1, f.z)); hurtMarked = true;
     }
 
+    /** Distance from this creature's centre line to the target's hitbox: wide bodies and flyers above or below the target measure correctly. */
+    protected double gapTo(Entity t) {
+        var a = getBoundingBox(); var b = t.getBoundingBox();
+        double x = Math.max(0, Math.max(a.minX - b.maxX, b.minX - a.maxX)), y = Math.max(0, Math.max(a.minY - b.maxY, b.minY - a.maxY)), z = Math.max(0, Math.max(a.minZ - b.maxZ, b.minZ - a.maxZ));
+        return Math.sqrt(x * x + y * y + z * z) + getBbWidth() / 2;
+    }
+    /** A reach shorter than the body itself could never connect. */
+    private double bodyReach(double r) { return Math.max(r, getBbWidth() / 2 + 0.9); }
+
     private void strike(AttackKind a, LivingEntity tg) {
-        double r = reach() + switch (a) { case THRUST, MULTI -> 1.2; case SPIN -> 0.8; case LEAP -> 0.8; case CHARGE -> 1.0; case STOMP -> 1.4; default -> 0; };
+        double r = bodyReach(reach()) + switch (a) { case THRUST, MULTI -> 1.2; case SPIN -> 0.8; case LEAP -> 0.8; case CHARGE -> 1.0; case STOMP -> 1.4; default -> 0; };
         if (a == AttackKind.SPIN || a == AttackKind.STOMP) {
             for (LivingEntity e : level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(r), HyruleMob::isFoe)) {
                 doHurtTarget(e);
                 if (a == AttackKind.STOMP) { e.knockback(1.2, getX() - e.getX(), getZ() - e.getZ()); e.setDeltaMovement(e.getDeltaMovement().add(0, 0.35, 0)); e.hurtMarked = true; }
             }
             if (a == AttackKind.STOMP) playSound(SoundEvents.GENERIC_EXPLODE, 0.8f, 1.3f);
-        } else if (tg != null && distanceTo(tg) < r + tg.getBbWidth() / 2) {
+        } else if (tg != null && gapTo(tg) < r) {
             doHurtTarget(tg);
             if (a == AttackKind.BASH || a == AttackKind.CHARGE) { tg.knockback(1.3, getX() - tg.getX(), getZ() - tg.getZ()); tg.hurtMarked = true; }
         }
@@ -250,8 +261,8 @@ public abstract class HyruleMob extends Monster {
             LivingEntity t = getTarget();
             if (atkKind() != null) { getNavigation().stop(); return; }
             getLookControl().setLookAt(t, 30, 30);
-            double reach = engageRange() + t.getBbWidth() / 2;
-            double d2 = distanceToSqr(t.getX(), t.getY(), t.getZ());
+            double reach = bodyReach(engageRange());
+            double d2 = gapTo(t); d2 *= d2;
             boolean los = hasLineOfSight(t);
             if (d2 <= reach * reach && canStartAttack() && los) {
                 AttackKind k = chooseAttack();

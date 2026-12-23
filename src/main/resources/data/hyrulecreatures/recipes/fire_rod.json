@@ -1,1 +1,1 @@
-{"type": "minecraft:crafting_shapeless", "category": "equipment", "ingredients": [{"item": "minecraft:blaze_rod"}, {"item": "minecraft:iron_ingot"}], "result": {"item": "hyrulecreatures:fire_rod", "count": 1}}
+{"type": "minecraft:crafting_shaped", "category": "equipment", "pattern": ["X", "M", "R"], "key": {"X": {"item": "hyrulecreatures:wizzrobe_fang"}, "M": {"item": "minecraft:iron_ingot"}, "R": {"item": "minecraft:blaze_rod"}}, "result": {"item": "hyrulecreatures:fire_rod", "count": 1}}

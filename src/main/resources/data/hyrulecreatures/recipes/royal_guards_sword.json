@@ -1,1 +1,1 @@
-{"type": "minecraft:crafting_shapeless", "category": "equipment", "ingredients": [{"item": "minecraft:iron_sword"}, {"item": "minecraft:netherite_ingot"}], "result": {"item": "hyrulecreatures:royal_guards_sword", "count": 1}}
+{"type": "minecraft:crafting_shaped", "category": "equipment", "pattern": ["M ", "MX", "S "], "key": {"M": {"item": "minecraft:diamond"}, "X": {"item": "minecraft:obsidian"}, "S": {"item": "minecraft:stick"}}, "result": {"item": "hyrulecreatures:royal_guards_sword", "count": 1}}

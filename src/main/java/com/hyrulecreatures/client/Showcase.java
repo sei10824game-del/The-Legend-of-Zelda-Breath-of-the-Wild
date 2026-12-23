@@ -118,6 +118,14 @@ public class Showcase {
                 srv.getCommands().performPrefixedCommand(src, c);
         });
         if (tick < 120) return;
+        if (idx < 0) { // -Pshowcase=a,b: only those species (all ranks, plus a three-quarter view)
+            var only = java.util.Set.of(System.getProperty("hc.only", "").split(","));
+            if (java.util.Arrays.stream(Species.values()).anyMatch(s -> only.contains(s.id))) {
+                SHOTS.removeIf(s -> !only.contains(s.s.id));
+                for (Species s : Species.values()) if (only.contains(s.id)) for (int r = 0; r <= s.maxRank(); r++) for (String v : new String[]{"_idle", "_side", "_quarter"})
+                    SHOTS.add(new Shot(s.id + "_r" + r + v, s, r, null, null, null, 0, 0, false, 0));
+            }
+        }
         if (phase == 0) { // set up next shot
             if (cur != null) cur.discard();
             if (head != null) { head.discard(); head = null; }
@@ -130,7 +138,7 @@ public class Showcase {
             double dist = face ? (1.6 + sh.s.h * 0.55) * dm : 3.5 + sh.s.h * 1.5;
             Vec3 p = mc.player.position();
             mc.player.setYRot(0); mc.player.setXRot(0);
-            float yaw = sh.name().endsWith("_side") ? 90 : 180;
+            float yaw = sh.name().endsWith("_side") ? 90 : sh.name().endsWith("_quarter") ? 140 : 180;
             m.moveTo(p.x, p.y + (sh.s.flies ? 1.2 : 0), p.z + dist, yaw, 0);
             m.setYBodyRot(yaw); m.setYHeadRot(yaw); m.setRank(sh.rank);
             if (sh.weapon != null) m.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(HyruleCreatures.ID, sh.weapon))));

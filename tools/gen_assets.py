@@ -334,7 +334,20 @@ SPECIES["guardian_skywatcher"] = dict(hunch=0.0, parts=[
     P("armR", "body", (-9, -1, -1, 9, 2, 2), (-4, 0, 0), c="bone"),
     P("wingL", "body", (0, -0.5, -2, 14, 1, 4), (0, -9, 0), c="horn"),
     P("wingR", "body", (-14, -0.5, -2, 14, 1, 4), (0, -9, 0), c="horn")])
-SPECIES["frox"] = SPECIES["talus"]
+SPECIES["frox"] = dict(hunch=0.0, splay=0.08, parts=[
+    P("body", None, (-10, -7, -8, 20, 13, 20), (0, 14, 1), c="skin"),
+    P("hump", "body", (-8, -11, -4, 16, 5, 14), (0, 0, 0), c="skin2"), P("belly", "body", (-9, 5, -8, 18, 3, 17), (0, 0, 0), c="belly"),
+    P("ore1", "body", (-6, -16, 0, 4, 6, 4), (0, 0, 0), (0.15, 0, -0.25), c="horn"), P("ore2", "body", (1, -18, 3, 5, 8, 5), (0, 0, 0), (-0.1, 0, 0.12), c="horn"),
+    P("ore3", "body", (-3, -14, 9, 4, 5, 4), (0, 0, 0), (-0.25, 0, 0), c="horn"), P("ore4", "body", (5, -13, -3, 3, 4, 3), (0, 0, 0), (0, 0, 0.35), c="horn"),
+    P("head", None, (-9, -7, -9, 18, 8, 10), (0, 13, -6), c="skin"),
+    P("eyeBall", "head", (-4, -11, -10, 8, 8, 7), (0, 0, 0), c="belly", f=["bigeye"]), P("eyeLid", "head", (-4.6, -12, -9, 9.2, 3, 7), (0, 0, 0), c="skin2"),
+    P("teethU", "head", (-8, 0, -9.4, 16, 2, 2), (0, 0, 0), c="bandage", f=["stripes"]),
+    P("gum", "head", (-8.5, 0, -8.6, 17, 4, 7), (0, 0, 0), c="nose"), P("jaw", "head", (-9.5, 0, -10, 19, 5, 11), (0, 3.4, 0.5), (0.12, 0, 0), c="skin2"), P("teethL", "jaw", (-8, -1.6, -9.4, 16, 2, 2), (0, 0, 0), c="bandage", f=["stripes"]),
+    P("tongue", "jaw", (-4, -0.6, -8, 8, 1, 8), (0, 0, 0), c="nose"),
+    P("rightArm", None, (-3, -1, -3, 5, 10, 5), (-11, 14, -5), c="skin", f=["hand"]), P("leftArm", None, (-2, -1, -3, 5, 10, 5), (11, 14, -5), c="skin", f=["hand"]),
+    P("webR", "rightArm", (-5, 9, -7, 9, 1, 8), (0, 0, 0), c="skin2"), P("webL", "leftArm", (-4, 9, -7, 9, 1, 8), (0, 0, 0), c="skin2"),
+    P("rightLeg", None, (-5, -5, -5, 6, 10, 12), (-10, 16, 9), c="skin"), P("leftLeg", None, (-1, -5, -5, 6, 10, 12), (10, 16, 9), c="skin"),
+    P("footR", "rightLeg", (-7, 5, -9, 9, 3, 12), (0, 0, 0), c="skin2"), P("footL", "leftLeg", (-2, 5, -9, 9, 3, 12), (0, 0, 0), c="skin2")])
 SPECIES["stalhinox"] = SPECIES["hinox"]
 SPECIES["calamity_ganon"] = dict(hunch=0.0, parts=guardian_parts() + [
     P("hornL", "body", (0, -14, -2, 3, 12, 3), (6, -4, 0), (0, 0, -0.5), c="horn"),
@@ -479,9 +492,8 @@ PAL["soldier_construct"] = [cons("#8a948c", "#6a746c", "#40e0ff"), cons("#7a8a9c
                             cons("#5a5a66", "#3c3c46", "#ff8a30"), cons("#b8c0c8", "#8e969e", "#ffffff"), cons("#c0a860", "#98803e", "#fff2a0")]
 PAL["captain_construct"] = PAL["soldier_construct"]
 
-PAL["frox"] = [pal("#7a8470", "#5a6454", "#9aa490", "#000000", "#e0902a", eye="#ff7a2a"), pal("#6a8aa0", "#4a6a80", "#8aaac0", "#000000", "#4ac0e8", eye="#aaffff"),
-               pal("#3f4048", "#2a2b32", "#5a5c66", "#000000", "#b04aff", eye="#ff4aff"), pal("#b8bcc4", "#9096a0", "#d8dce2", "#000000", "#ffffff", eye="#66ddff"),
-               pal("#c4a040", "#9a7c2a", "#e4cc7a", "#000000", "#fff2c0", eye="#ffffff")]
+PAL["frox"] = [pal("#7c9488", "#5a7066", "#d8ccb0", "#000000", "#d8b050", eye="#ffb030"), pal("#2c2c38", "#1c1c26", "#5a5668", "#000000", "#8a50e0", eye="#ff50ff"), pal("#c4d6e0", "#92aabc", "#eef6fa", "#000000", "#50c0f0", eye="#50d0ff")] * 2
+for _p in PAL["frox"]: _p.update(nose="#b85868", bandage="#e8e0c4")
 PAL["phantom_ganon"] = [suit("#3a4a5a", "#222c38", "#cfe8ff"), suit("#2a4a6a", "#162a40", "#cfe8ff"), suit("#2a2a3a", "#12121c", "#cfe8ff"),
                         suit("#8a9aaa", "#5a6672", "#ffffff"), suit("#8a7a3a", "#5a4e22", "#fff2c0")]
 def drag(a, b, w): return pal(a, b, "#e8d8b0", "#000000", "#e8dcb8", wing=w, eye="#ffee55")
@@ -821,14 +833,55 @@ SPECIES["molduga"] = dict(hunch=0.0, parts=[
     P("frontRightLeg", None, (-3, 0, -3, 6, 6, 6), (-6, 24, -8), c="skin2"), P("frontLeftLeg", None, (-3, 0, -3, 6, 6, 6), (6, 24, -8), c="skin2"),
     P("backRightLeg", None, (-3, 0, -3, 6, 6, 6), (-6, 24, 8), c="skin2"), P("backLeftLeg", None, (-3, 0, -3, 6, 6, 6), (6, 24, 8), c="skin2")])
 SPECIES["molduking"] = SPECIES["molduga"]
-SPECIES["gloom_hands"] = _cp2.deepcopy(SPECIES["gumarm"])
+SPECIES["gloom_hands"] = dict(hunch=0.0, parts=[
+    P("body", None, (-11, 0, -11, 22, 1, 22), (0, 23, 0), c="horn"), P("pool2", "body", (-14, 0.3, -7, 28, 0.7, 14), (0, 0, 0), (0, 0.6, 0), c="horn"),
+    P("head", None, (-0.5, -0.5, -0.5, 1, 1, 1), (0, 23, 0), c="skin2"),
+    P("arm0", "body", (-1.6, -12, -1.6, 3.2, 12, 3.2), (0, 0, -3), (0.1, 0, 0), c="skin"),
+    P("fore0", "arm0", (-1.3, -10, -1.3, 2.6, 10, 2.6), (0, -11.4, 0), (0.55, 0, 0), c="skin2"),
+    P("palm0", "fore0", (-3, -6, -1.2, 6, 6, 2.4), (0, -9.6, 0), (0.35, 0, 0), c="skin", f=["bigeye"]),
+    P("fa0", "palm0", (-3, -5, -0.8, 1.4, 5, 1.6), (0, -5.6, 0), (0.35, 0, -0.25), c="skin2"), P("fb0", "palm0", (-1.2, -6, -0.8, 1.4, 6, 1.6), (0, -5.6, 0), (0.35, 0, -0.05), c="skin2"),
+    P("fc0", "palm0", (0.6, -5.5, -0.8, 1.4, 5.5, 1.6), (0, -5.6, 0), (0.35, 0, 0.12), c="skin2"), P("fd0", "palm0", (2.2, -3, -0.8, 1.4, 4, 1.6), (0.6, -2.5, 0), (0.2, 0, 0.9), c="skin2"),
+    P("arm1", "body", (-1.6, -9, -1.6, 3.2, 9, 3.2), (-7, 0, -1), (0.15, 0.35, 0), c="skin"),
+    P("fore1", "arm1", (-1.3, -7, -1.3, 2.6, 7, 2.6), (0, -8.4, 0), (0.55, 0, 0), c="skin2"),
+    P("palm1", "fore1", (-3, -6, -1.2, 6, 6, 2.4), (0, -6.6, 0), (0.35, 0, 0), c="skin", f=["bigeye"]),
+    P("fa1", "palm1", (-3, -5, -0.8, 1.4, 5, 1.6), (0, -5.6, 0), (0.35, 0, -0.25), c="skin2"), P("fb1", "palm1", (-1.2, -6, -0.8, 1.4, 6, 1.6), (0, -5.6, 0), (0.35, 0, -0.05), c="skin2"),
+    P("fc1", "palm1", (0.6, -5.5, -0.8, 1.4, 5.5, 1.6), (0, -5.6, 0), (0.35, 0, 0.12), c="skin2"), P("fd1", "palm1", (2.2, -3, -0.8, 1.4, 4, 1.6), (0.6, -2.5, 0), (0.2, 0, 0.9), c="skin2"),
+    P("arm2", "body", (-1.6, -10, -1.6, 3.2, 10, 3.2), (7, 0, -1), (0.15, -0.35, 0), c="skin"),
+    P("fore2", "arm2", (-1.3, -8, -1.3, 2.6, 8, 2.6), (0, -9.4, 0), (0.55, 0, 0), c="skin2"),
+    P("palm2", "fore2", (-3, -6, -1.2, 6, 6, 2.4), (0, -7.6, 0), (0.35, 0, 0), c="skin", f=["bigeye"]),
+    P("fa2", "palm2", (-3, -5, -0.8, 1.4, 5, 1.6), (0, -5.6, 0), (0.35, 0, -0.25), c="skin2"), P("fb2", "palm2", (-1.2, -6, -0.8, 1.4, 6, 1.6), (0, -5.6, 0), (0.35, 0, -0.05), c="skin2"),
+    P("fc2", "palm2", (0.6, -5.5, -0.8, 1.4, 5.5, 1.6), (0, -5.6, 0), (0.35, 0, 0.12), c="skin2"), P("fd2", "palm2", (2.2, -3, -0.8, 1.4, 4, 1.6), (0.6, -2.5, 0), (0.2, 0, 0.9), c="skin2"),
+    P("arm3", "body", (-1.6, -13, -1.6, 3.2, 13, 3.2), (-4, 0, 6), (-0.05, 0.15, 0), c="skin"),
+    P("fore3", "arm3", (-1.3, -11, -1.3, 2.6, 11, 2.6), (0, -12.4, 0), (0.55, 0, 0), c="skin2"),
+    P("palm3", "fore3", (-3, -6, -1.2, 6, 6, 2.4), (0, -10.6, 0), (0.35, 0, 0), c="skin", f=["bigeye"]),
+    P("fa3", "palm3", (-3, -5, -0.8, 1.4, 5, 1.6), (0, -5.6, 0), (0.35, 0, -0.25), c="skin2"), P("fb3", "palm3", (-1.2, -6, -0.8, 1.4, 6, 1.6), (0, -5.6, 0), (0.35, 0, -0.05), c="skin2"),
+    P("fc3", "palm3", (0.6, -5.5, -0.8, 1.4, 5.5, 1.6), (0, -5.6, 0), (0.35, 0, 0.12), c="skin2"), P("fd3", "palm3", (2.2, -3, -0.8, 1.4, 4, 1.6), (0.6, -2.5, 0), (0.2, 0, 0.9), c="skin2"),
+    P("arm4", "body", (-1.6, -11, -1.6, 3.2, 11, 3.2), (5, 0, 6), (-0.05, -0.2, 0), c="skin"),
+    P("fore4", "arm4", (-1.3, -9, -1.3, 2.6, 9, 2.6), (0, -10.4, 0), (0.55, 0, 0), c="skin2"),
+    P("palm4", "fore4", (-3, -6, -1.2, 6, 6, 2.4), (0, -8.6, 0), (0.35, 0, 0), c="skin", f=["bigeye"]),
+    P("fa4", "palm4", (-3, -5, -0.8, 1.4, 5, 1.6), (0, -5.6, 0), (0.35, 0, -0.25), c="skin2"), P("fb4", "palm4", (-1.2, -6, -0.8, 1.4, 6, 1.6), (0, -5.6, 0), (0.35, 0, -0.05), c="skin2"),
+    P("fc4", "palm4", (0.6, -5.5, -0.8, 1.4, 5.5, 1.6), (0, -5.6, 0), (0.35, 0, 0.12), c="skin2"), P("fd4", "palm4", (2.2, -3, -0.8, 1.4, 4, 1.6), (0.6, -2.5, 0), (0.2, 0, 0.9), c="skin2"),
+])
 SPECIES["like_like"] = dict(hunch=0.0, parts=[
     P("body", None, (-7, -14, -7, 14, 18, 14), (0, 20, 0), c="skin", f=["stripes"]),
     P("belly", "body", (-6, -2, -7.5, 12, 8, 1), (0, 0, 0), c="belly"),
     P("head", None, (-8, -4, -8, 16, 4, 16), (0, 6, 0), c="skin2"), P("rim", "head", (-9, -3, -9, 18, 2, 18), (0, 0, 0), c="horn"),
     P("tongue", "head", (-3, -2, -3, 6, 2, 6), (0, 0, 0), c="belly"), P("eyeL", "head", (2, -8, -4, 4, 4, 4), (0, 0, 0), c="horn", f=["bigeye"]), P("eyeR", "head", (-6, -8, -4, 4, 4, 4), (0, 0, 0), c="horn", f=["bigeye"])])
 SPECIES["marbled_gohma"] = _cp2.deepcopy(SPECIES["armogohma"])
-SPECIES["colgera"] = _cp2.deepcopy(SPECIES["argorok"])
+SPECIES["colgera"] = dict(hunch=0.0, parts=[
+    P("body", None, (-7.0, -3, 0, 14, 6, 14), (0, 8, -8), c="skin"), P("bodyPlate", "body", (-9.0, -5, 0.5, 18, 3, 13), (0, 0, 0), c="wing"),
+    P("bodyFinL", "body", (0, -0.5, 0, 8, 1, 12), (7.0, 0, 1), (0, -0.35, 0.25), c="skin2"), P("bodyFinR", "body", (-8, -0.5, 0, 8, 1, 12), (-7.0, 0, 1), (0, 0.35, -0.25), c="skin2"),
+    P("bodySpot", "body", (-3, 2.4, 4.0, 6, 1.4, 6), (0, 0, 0), c="horn"), P("bodyRing", "body", (-4, 2.2, 3.0, 8, 1, 8), (0, 0, 0), c="belly"),
+    P("tail1", "body", (-6.0, -3, 0, 12, 6, 14), (0, 0, 14), c="skin"), P("tail1Plate", "tail1", (-8.0, -5, 0.5, 16, 3, 13), (0, 0, 0), c="wing"),
+    P("tail1FinL", "tail1", (0, -0.5, 0, 8, 1, 12), (6.0, 0, 1), (0, -0.35, 0.25), c="skin2"), P("tail1FinR", "tail1", (-8, -0.5, 0, 8, 1, 12), (-6.0, 0, 1), (0, 0.35, -0.25), c="skin2"),
+    P("tail1Spot", "tail1", (-3, 2.4, 4.0, 6, 1.4, 6), (0, 0, 0), c="horn"), P("tail1Ring", "tail1", (-4, 2.2, 3.0, 8, 1, 8), (0, 0, 0), c="belly"),
+    P("tail2", "tail1", (-5.0, -3, 0, 10, 6, 13), (0, 0, 14), c="skin"), P("tail2Plate", "tail2", (-7.0, -5, 0.5, 14, 3, 12), (0, 0, 0), c="wing"),
+    P("tail2FinL", "tail2", (0, -0.5, 0, 8, 1, 11), (5.0, 0, 1), (0, -0.35, 0.25), c="skin2"), P("tail2FinR", "tail2", (-8, -0.5, 0, 8, 1, 11), (-5.0, 0, 1), (0, 0.35, -0.25), c="skin2"),
+    P("tail2Spot", "tail2", (-3, 2.4, 3.5, 6, 1.4, 6), (0, 0, 0), c="horn"), P("tail2Ring", "tail2", (-4, 2.2, 2.5, 8, 1, 8), (0, 0, 0), c="belly"),
+    P("tail3", "tail2", (-3, -2, 0, 6, 4, 12), (0, 0, 13), c="skin"), P("tailFinL", "tail3", (0, -0.5, 0, 12, 1, 9), (2, 0, 7), (0, -0.7, 0.1), c="wing"), P("tailFinR", "tail3", (-12, -0.5, 0, 12, 1, 9), (-2, 0, 7), (0, 0.7, -0.1), c="wing"),
+    P("head", None, (-6, -4, -10, 12, 8, 10), (0, 8, -8), c="skin2", f=["eyes"]), P("headPlate", "head", (-7, -6.5, -11, 14, 3, 11), (0, 0, 0), c="wing"), P("hornC", "head", (-1.5, -10, -9, 3, 5, 6), (0, 0, 0), (0.5, 0, 0), c="wing"),
+    P("mandL", "head", (-1, -1.5, -9, 3, 3, 9), (5, 2, -9), (0, 0.35, 0), c="belly"), P("mandR", "head", (-2, -1.5, -9, 3, 3, 9), (-5, 2, -9), (0, -0.35, 0), c="belly"),
+    P("wingL", "body", (0, -0.5, -3, 18, 1, 9), (7, -2, 5), (0, -0.3, 0), c="wing"), P("wingR", "body", (-18, -0.5, -3, 18, 1, 9), (-7, -2, 5), (0, 0.3, 0), c="wing")])
 SPECIES["queen_gibdo"] = _cp2.deepcopy(SPECIES["gibdo"])
 SPECIES["queen_gibdo"]["parts"] += [P("wingL", "body", (0, -0.5, -3, 20, 1, 12), (4, 3, 3), c="wing"), P("wingR", "body", (-20, -0.5, -3, 20, 1, 12), (-4, 3, 3), c="wing"),
     P("crownQ", "head", (-5, -2, -5, 10, 2, 10), (0, -8, 0), c="horn"), P("spikeQ", "head", (-1, -9, -1, 2, 7, 2), (0, -8, 0), c="horn")]
@@ -904,10 +957,10 @@ for _k in ("bulblin", "king_bulblin", "stalhound", "stalhorse", "shadow_beast", 
     for _p in PAL[_k]: _p.setdefault("nose", "#e8a0a8"); _p.setdefault("bandage", "#ece8d8"); _p.setdefault("bone", _p["skin2"]); _p.setdefault("joint", _p["horn"])
 PAL["molduga"] = ranks5(pal("#b89a68", "#8a7048", "#e0c898", "#000000", "#e8e0c0", eye="#ff4020"))
 PAL["molduking"] = ranks5(pal("#a8a8a0", "#7a7a72", "#d0d0c8", "#000000", "#c8d8e0", eye="#40d8ff"))
-PAL["gloom_hands"] = ranks5(pal("#3a1a2a", "#241018", "#5a2a3a", "#000000", "#c02a3a", eye="#ff3a4a"))
+PAL["gloom_hands"] = ranks5(pal("#6a1428", "#48101e", "#8a2034", "#000000", "#5c0818", eye="#ffb020"))
 PAL["like_like"] = ranks5(pal("#6a5a8a", "#4a3a6a", "#e0a0b0", "#000000", "#e8a030", eye="#ffee40"))
 PAL["marbled_gohma"] = ranks5(pal("#e8e4dc", "#b8b4ac", "#f4f0e8", "#000000", "#60c8ff", eye="#ff5040"))
-PAL["colgera"] = ranks5(pal("#6a8a3a", "#4a6a28", "#e8d890", "#000000", "#e8f0a0", wing="#8aaa48", eye="#ffee55"))
+PAL["colgera"] = ranks5(pal("#5a7490", "#3c5470", "#d8e8f4", "#000000", "#b040e0", wing="#c0ecff", eye="#ffb040"))
 PAL["queen_gibdo"] = ranks5(pal("#a8a090", "#7a7468", "#c8c0b0", "#8a7a58", "#e8c850", wing="#7a6a50", eye="#ff3030"))
 PAL["flux_construct"] = ranks5(pal("#7a8a7a", "#5a6a5a", "#9aaa9a", "#000000", "#e8a030", eye="#ffcc40"))
 PAL["seized_construct"] = ranks5(pal("#5a6a6a", "#3a4a4a", "#7a8a8a", "#000000", "#c02a4a", eye="#ff3a5a"))
@@ -1016,11 +1069,11 @@ for _s in ("lizalfos", "lizalfos_fire", "lizalfos_ice", "lizalfos_elec", "dark_l
 for _s in ("stalkoblin", "stalmoblin", "stalizalfos", "stalhinox", "stalfos", "stalmaster", "death_sword"): STYLE[_s] = "bone"
 for _s in ("guardian", "decayed_guardian", "guardian_turret", "guardian_skywatcher", "calamity_ganon", "guardian_scout_1", "guardian_scout_2", "guardian_scout_3", "guardian_scout_4",
            "beamos", "armos", "soldier_construct", "captain_construct", "koloktos", "dark_nut", "don_gerar", "don_killer", "fyrus", "armogohma", "paraspalas"): STYLE[_s] = "metal"
-for _s in ("talus", "frox", "scaldera", "gumarm", "the_imprisoned", "tentalus"): STYLE[_s] = "stone"
+for _s in ("talus", "scaldera", "gumarm", "the_imprisoned", "tentalus"): STYLE[_s] = "stone"
 for _s in ("wizzrobe", "blizzrobe", "thunder_wizzrobe", "ghirahim", "zant", "poe", "yiga_footsoldier", "yiga_blademaster", "master_kohga", "phantom_ganon",
            "fireblight_ganon", "waterblight_ganon", "windblight_ganon", "thunderblight_ganon"): STYLE[_s] = "cloth"
 ALPHA = {"chuchu": 175, "poe": 205, "bubble_fire": 225, "bubble_ice": 225, "bubble_dark": 225}
-GLOW_HORN = set("guardian decayed_guardian guardian_turret guardian_skywatcher calamity_ganon guardian_scout_1 guardian_scout_2 guardian_scout_3 guardian_scout_4 beamos armos koloktos "
+GLOW_HORN = set("colgera gloom_hands guardian decayed_guardian guardian_turret guardian_skywatcher calamity_ganon guardian_scout_1 guardian_scout_2 guardian_scout_3 guardian_scout_4 beamos armos koloktos "
                 "scaldera gumarm talus frox demise bubble_fire bubble_ice bubble_dark poe fireblight_ganon waterblight_ganon windblight_ganon thunderblight_ganon fyrus ghirahim "
                 "chuchu soldier_construct captain_construct shadow_beast cursed_bokoblin techno_bokoblin zant armogohma".split())
 RANK_EXTRA = set("bokoblin moblin lizalfos stalkoblin stalmoblin stalizalfos gibdo yiga_footsoldier yiga_blademaster soldier_construct armos bulblin dark_lizalfos techno_bokoblin "
@@ -1245,7 +1298,7 @@ def special(sid, p, fname, dr, gd, fw, fh, palette, rng):
             for k in range(3, fw, 8): dr.ellipse([k, fh - 5, k + 3, fh - 2], fill=(110, 90, 55, 255))  # rope knots
         if n == "belly" and fname == "front":
             for _ in range(fw * fh // 30): x, y = rng.randrange(fw), rng.randrange(fh); dr.line([(x, y), (x + 1, y + 2)], fill=dk)  # sparse hair
-    elif sid in ("talus", "frox", "stalhinox"):
+    elif sid in ("talus", "stalhinox"):
         if sid != "stalhinox" and n in ("body", "rock1", "rightArm", "leftArm"):
             for _ in range(fw * fh // 60):  # lichen + quartz flecks
                 x, y = rng.randrange(fw), rng.randrange(fh); dr.ellipse([x, y, x + 2, y + 1], fill=(210, 205, 190, 200) if rng.random() < 0.5 else (95, 130, 70, 160))
@@ -1386,14 +1439,20 @@ def paint2x(img, glow, parts, sid, palette, seed):
     for x, y, c in saved: px[x, y] = c; gp[x, y] = c  # keep original emissive pixels crisp
 
 
-RANKED = set("bokoblin moblin lizalfos lynel hinox keese octorok wizzrobe chuchu talus gleeok soldier_construct captain_construct".split())
+# species -> highest variant index that exists in the games (keep in sync with Species.maxRank())
+RANKED = dict(bokoblin=4, moblin=4, lizalfos=4, lynel=4, talus=4, octorok=4, soldier_construct=3, captain_construct=3, chuchu=3, gleeok=3, hinox=2, wizzrobe=2, frox=2)
+
+
+BIG_SHEET = {"colgera", "frox", "hinox"}  # too many boxes for a 128px sheet
 
 
 def gen_species():
+    global TEX
     os.makedirs(f"{A}/specs", exist_ok=True)
     os.makedirs(f"{A}/textures/entity", exist_ok=True)
     gen_damage()
     for sid, sp in SPECIES.items():
+        TEX = 256 if sid in BIG_SHEET else 128
         parts = order_parts([dict(q) for q in sp["parts"]])
         if sid in DETAIL:
             parts += detail_extras(parts)
@@ -1419,7 +1478,7 @@ def gen_species():
         json.dump(dict(tex=[TEX, TEX], hunch=sp["hunch"], splay=sp.get("splay", 0), crouch=sp.get("crouch", 0), parts=parts),
                   open(f"{A}/specs/{sid}.json", "w"), separators=(",", ":"))
         for ri, rname in enumerate(RANKS):
-            if sid not in RANKED and ri > 0: continue
+            if ri > RANKED.get(sid, 0): continue
             palette = PAL[sid][ri]
             img = Image.new("RGBA", (TEX, TEX), (0, 0, 0, 0)); glow = Image.new("RGBA", (TEX, TEX), (0, 0, 0, 0))
             rng = random.Random(zlib.crc32((sid + rname).encode()))
@@ -1471,21 +1530,21 @@ W = [
     ("moblin_club", "Moblin Club", "モリブリンの棍棒", "club", 6, 30, "#7a5a3a", "#4a3220"),
     ("spiked_moblin_club", "Spiked Moblin Club", "トゲモリブリン棍棒", "club", 9, 45, "#7a5a3a", "#b0b0b8"),
     ("dragonbone_moblin_club", "Dragonbone Moblin Club", "竜骨のモリブリン棍棒", "club", 12, 70, "#e8dcb8", "#b8a878"),
-    ("boko_bow", "Boko Bow", "ボコの弓", "bow", 3, 60, "#9a6a35", "#e8e0c8"),
-    ("spiked_boko_bow", "Spiked Boko Bow", "トゲボコの弓", "bow", 5, 80, "#9a6a35", "#c8c8d0"),
-    ("dragonbone_boko_bow", "Dragonbone Boko Bow", "竜骨のボコ弓", "bow", 8, 100, "#e8dcb8", "#f0f0e0"),
+    ("boko_bow", "Boko Bow", "ボコ弓", "bow", 3, 60, "#9a6a35", "#e8e0c8"),
+    ("spiked_boko_bow", "Spiked Boko Bow", "トゲボコ弓", "bow", 5, 80, "#9a6a35", "#c8c8d0"),
+    ("dragonbone_boko_bow", "Dragonbone Boko Bow", "竜骨ボコ弓", "bow", 8, 100, "#e8dcb8", "#f0f0e0"),
     ("travelers_bow", "Traveler's Bow", "旅人の弓", "bow", 4, 70, "#8a6a3a", "#e8e0c8"),
     ("soldiers_bow", "Soldier's Bow", "兵士の弓", "bow", 6, 90, "#8a6a3a", "#d4d8e0"),
     ("knights_bow", "Knight's Bow", "騎士の弓", "bow", 9, 110, "#4a6aa8", "#e0e4ec"),
     ("royal_bow", "Royal Bow", "王家の弓", "bow", 12, 140, "#d8b43a", "#f0f2f8"),
     ("lynel_bow", "Lynel Bow", "ライネルの弓", "bow", 12, 100, "#8a4a3a", "#d8a85a"),
-    ("mighty_lynel_bow", "Mighty Lynel Bow", "強ライネルの弓", "bow", 16, 130, "#3a6aa8", "#d8e0f0"),
-    ("savage_lynel_bow", "Savage Lynel Bow", "猛ライネルの弓", "bow", 21, 160, "#2a2a34", "#e8c85a"),
+    ("mighty_lynel_bow", "Mighty Lynel Bow", "獣王の弓", "bow", 16, 130, "#3a6aa8", "#d8e0f0"),
+    ("savage_lynel_bow", "Savage Lynel Bow", "獣神の弓", "bow", 21, 160, "#2a2a34", "#e8c85a"),
     ("yiga_blade", "Yiga Blade", "イーガ団の刀", "sword", 6, 60, "#c0c4cc", "#9a1e1e"),
     ("yiga_bow", "Yiga Bow", "イーガ団の弓", "bow", 6, 90, "#3a2a2a", "#9a1e1e"),
     ("boko_shield", "Boko Shield", "ボコ盾", "shield", 0, 60, "#9a6a35", "#6a431f"),
     ("spiked_boko_shield", "Spiked Boko Shield", "トゲボコ盾", "shield", 0, 90, "#9a6a35", "#b0b0b8"),
-    ("dragonbone_boko_shield", "Dragonbone Boko Shield", "竜骨のボコ盾", "shield", 0, 130, "#e8dcb8", "#b8a878"),
+    ("dragonbone_boko_shield", "Dragonbone Boko Shield", "竜骨ボコ盾", "shield", 0, 130, "#e8dcb8", "#b8a878"),
     ("soldiers_shield", "Soldier's Shield", "兵士の盾", "shield", 0, 100, "#8a8e98", "#8a6a3a"),
     ("knights_shield", "Knight's Shield", "騎士の盾", "shield", 0, 150, "#4a6aa8", "#e0e4ec"),
     ("royal_shield", "Royal Shield", "王家の盾", "shield", 0, 200, "#d8b43a", "#f0f2f8"),
@@ -1498,30 +1557,30 @@ W = [
     ("stalmaster_sword", "Stalmaster Greatsword", "スタルマスターの大剣", "claymore", 12, 120, "#c8c4b0", "#5a3a6a"),
         ("armos_sword", "Armos Blade", "アーモスの剣", "claymore", 10, 110, "#9a9a8a", "#6a6a5a"),
     ("ghirahim_sword", "Ghirahim's Sword", "ギラヒムの剣", "sword", 16, 200, "#f4f4f8", "#3a2a5a"),
-    ("demise_sword", "Demise's Greatsword", "魔王の大剣", "claymore", 26, 300, "#3a2a2a", "#d83a20"),
-    ("koloktos_sword", "Koloktos Scimitar", "コロクトスの曲刀", "claymore", 14, 140, "#c8a850", "#7a5a20"),
+    ("demise_sword", "Demise's Greatsword", "終焉の者の大剣", "claymore", 26, 300, "#3a2a2a", "#d83a20"),
+    ("koloktos_sword", "Koloktos Scimitar", "ダ・イルオーマの大剣", "claymore", 14, 140, "#c8a850", "#7a5a20"),
     ("stalfos_shield", "Stalfos Shield", "スタルフォスの盾", "shield", 0, 120, "#c8c4b0", "#6a4a3a"),
         ("don_cutlass", "Dreadfull Cutlass", "ドン・ゲラーのカトラス", "sword", 12, 150, "#c8ccd4", "#d8b840"),
     ("bulblin_club", "Bulblin Club", "ブルブリンの棍棒", "club", 5, 40, "#8a5a35", "#5a3a20"),
     ("bulblin_spear", "Bulblin Spear", "ブルブリンの槍", "spear", 5, 45, "#8a5a35", "#b0b0b8"),
     ("bulblin_bow", "Bulblin Bow", "ブルブリンの弓", "bow", 5, 80, "#7a4a28", "#e0d8c0"),
     ("bulblin_shield", "Bulblin Shield", "ブルブリンの盾", "shield", 0, 100, "#8a5a35", "#6a3a20"),
-    ("king_bulblin_club", "King Bulblin's Club", "ブルブリン王の大棍棒", "claymore", 16, 140, "#6a4a30", "#c8a850"),
+    ("king_bulblin_club", "King Bulblin's Club", "キングブルブリンの大棍棒", "claymore", 16, 140, "#6a4a30", "#c8a850"),
     ("dinolfos_sword", "Dinolfos Sword", "ディノルフォスの剣", "sword", 9, 90, "#a8b0b8", "#8a3a2a"),
     ("dinolfos_shield", "Dinolfos Shield", "ディノルフォスの盾", "shield", 0, 160, "#8a9aa8", "#8a3a2a"),
     ("aeralfos_spear", "Aeralfos Spear", "エアロルフォスの槍", "spear", 9, 90, "#7a5a3a", "#c8c8d0"),
-    ("dark_nut_sword", "Dark Nut Greatsword", "ダークナットの大剣", "claymore", 18, 200, "#3a3a44", "#d83a3a"),
-    ("dark_nut_shield", "Dark Nut Shield", "ダークナットの盾", "shield", 0, 300, "#3a3a44", "#8a2a2a"),
+    ("dark_nut_sword", "Dark Nut Greatsword", "タートナックの大剣", "claymore", 18, 200, "#3a3a44", "#d83a3a"),
+    ("dark_nut_shield", "Dark Nut Shield", "タートナックの盾", "shield", 0, 300, "#3a3a44", "#8a2a2a"),
     ("death_sword_blade", "Death Sword Blade", "デスソードの大剣", "claymore", 24, 300, "#5a4a6a", "#c8c0e0"),
     ("zant_sword", "Zant's Scimitar", "ザントの曲刀", "sword", 14, 200, "#8a8aa0", "#2a2a3a"),
     ("ganon_sword", "Ganondorf's Greatsword", "ガノンドロフの大剣", "claymore", 24, 300, "#4a3a3a", "#d8a020"),
-    ("fyrus_blade", "Fyrus Scimitar", "ファイラスの曲刀", "claymore", 22, 250, "#d86a20", "#4a2a1a"),
+    ("fyrus_blade", "Fyrus Scimitar", "マグドフレイモスの大剣", "claymore", 22, 250, "#d86a20", "#4a2a1a"),
     ("boss_bokoblin_club", "Boss Bokoblin Club", "ボスボコブリンの大棍棒", "claymore", 14, 140, "#8a6a40", "#5a3a20"),
     ("woodcutters_axe", "Woodcutter's Axe", "木こりの斧", "axe", 4, 50, "#9a9aa4", "#7a5a35", 0),
     ("lumberjacks_axe", "Lumberjack's Axe", "樵の斧", "axe", 8, 80, "#b8b8c4", "#6a4a2a", 0),
-    ("stone_smasher", "Stone Smasher", "岩砕き", "hammer", 12, 90, "#8a8a82", "#6a4a2a", 0),
+    ("stone_smasher", "Stone Smasher", "石打ち", "hammer", 12, 90, "#8a8a82", "#6a4a2a", 0),
     ("iron_sledgehammer", "Iron Sledgehammer", "鉄の大槌", "hammer", 16, 120, "#6a6a72", "#5a3a20", 0),
-    ("boulder_breaker", "Boulder Breaker", "大岩砕き", "hammer", 22, 160, "#4a4a52", "#c8a850", 0),
+    ("boulder_breaker", "Boulder Breaker", "巨岩砕き", "hammer", 22, 160, "#4a4a52", "#c8a850", 0),
     ("flameblade", "Flameblade", "炎の剣", "sword", 9, 90, "#ff7a20", "#8a2a10", 1),
     ("great_flameblade", "Great Flameblade", "炎の大剣", "claymore", 15, 110, "#ff7a20", "#8a2a10", 1),
     ("flamespear", "Flamespear", "炎の槍", "spear", 10, 90, "#ff7a20", "#8a5a2a", 1),
@@ -1534,67 +1593,67 @@ W = [
     ("fire_rod", "Fire Rod", "ほのおのロッド", "rod", 3, 40, "#ff7a20", "#6a4a2a", 1),
     ("ice_rod", "Ice Rod", "こおりのロッド", "rod", 3, 40, "#80d8ff", "#6a4a2a", 2),
     ("lightning_rod", "Lightning Rod", "かみなりのロッド", "rod", 3, 40, "#ffee44", "#6a4a2a", 3),
-    ("moonlight_scimitar", "Moonlight Scimitar", "月光の曲刀", "sword", 10, 80, "#e0e8f8", "#4a5aa8", 0),
-    ("scimitar_seven", "Scimitar of the Seven", "七人の曲刀", "sword", 17, 150, "#f0e8c8", "#c8a020", 0),
+    ("moonlight_scimitar", "Moonlight Scimitar", "月光のナイフ", "sword", 10, 80, "#e0e8f8", "#4a5aa8", 0),
+    ("scimitar_seven", "Scimitar of the Seven", "七宝のナイフ", "sword", 17, 150, "#f0e8c8", "#c8a020", 0),
     ("lightscale_trident", "Lightscale Trident", "光鱗の槍", "spear", 15, 150, "#9ad0e8", "#e8f4fa", 0),
     ("golden_claymore", "Golden Claymore", "黄金の大剣", "claymore", 19, 180, "#f0d048", "#b89020", 0),
-    ("biggoron_sword", "Biggoron's Sword", "ビゴロンの大剣", "claymore", 24, 200, "#c8c8d0", "#8a6a3a", 0),
-    ("great_eagle_bow", "Great Eagle Bow", "大鷹の弓", "bow", 14, 160, "#d8b050", "#f0f0e0", 0),
-    ("swallow_bow", "Swallow Bow", "燕の弓", "bow", 8, 120, "#6a9ad0", "#f0f0e0", 0),
-    ("falcon_bow", "Falcon Bow", "隼の弓", "bow", 11, 140, "#c85a3a", "#f0f0e0", 0),
-    ("phrenic_bow", "Phrenic Bow", "魔力の弓", "bow", 9, 120, "#a060e0", "#e8d0ff", 0),
+    ("biggoron_sword", "Biggoron's Sword", "ダイゴロン刀", "claymore", 24, 200, "#c8c8d0", "#8a6a3a", 0),
+    ("great_eagle_bow", "Great Eagle Bow", "オオワシの弓", "bow", 14, 160, "#d8b050", "#f0f0e0", 0),
+    ("swallow_bow", "Swallow Bow", "ツバメの弓", "bow", 8, 120, "#6a9ad0", "#f0f0e0", 0),
+    ("falcon_bow", "Falcon Bow", "ハヤブサの弓", "bow", 11, 140, "#c85a3a", "#f0f0e0", 0),
+    ("phrenic_bow", "Phrenic Bow", "一心の弓", "bow", 9, 120, "#a060e0", "#e8d0ff", 0),
     ("fire_arrow", "Fire Arrow", "炎の矢", "arrow", 0, 0, "#ff7a20", "#8a5a2a", 1),
     ("ice_arrow", "Ice Arrow", "氷の矢", "arrow", 0, 0, "#80d8ff", "#8a5a2a", 2),
     ("shock_arrow", "Shock Arrow", "雷の矢", "arrow", 0, 0, "#ffee44", "#8a5a2a", 3),
     ("lizal_boomerang", "Lizal Boomerang", "リザルブーメラン", "boomerang", 5, 30, "#7a9a3a", "#e0d08a"),
-    ("lizal_forked_boomerang", "Lizal Forked Boomerang", "リザルフォーク", "boomerang", 7, 40, "#3a8ac0", "#bfe0ee"),
-    ("lizal_tri_boomerang", "Lizal Tri-Boomerang", "リザルトライブーメラン", "boomerang", 10, 60, "#4a4a5a", "#aaaabb"),
+    ("lizal_forked_boomerang", "Lizal Forked Boomerang", "強化リザルブーメラン", "boomerang", 7, 40, "#3a8ac0", "#bfe0ee"),
+    ("lizal_tri_boomerang", "Lizal Tri-Boomerang", "鋼鉄リザルブーメラン", "boomerang", 10, 60, "#4a4a5a", "#aaaabb"),
     ("travelers_sword", "Traveler's Sword", "旅人の剣", "sword", 3, 40, "#c8ccd4", "#7a5a3a"),
     ("soldiers_broadsword", "Soldier's Broadsword", "兵士の剣", "sword", 5, 50, "#d4d8e0", "#8a6a3a"),
     ("knights_broadsword", "Knight's Broadsword", "騎士の剣", "sword", 8, 70, "#e0e4ec", "#4a6aa8"),
     ("royal_broadsword", "Royal Broadsword", "王家の剣", "sword", 11, 90, "#f0f2f8", "#d8b43a"),
-    ("royal_guards_sword", "Royal Guard's Sword", "王家の近衛の剣", "sword", 13, 100, "#f4f6fa", "#2a4a9a"),
-    ("zonaite_sword", "Zonaite Sword", "ゾナウ鋼の剣", "sword", 14, 120, "#7ad8c8", "#2a3a44"),
-    ("zonaite_longsword", "Zonaite Longsword", "ゾナウ鋼の大剣", "claymore", 20, 120, "#7ad8c8", "#2a3a44"),
-    ("zonaite_spear", "Zonaite Spear", "ゾナウ鋼の槍", "spear", 15, 120, "#7ad8c8", "#2a3a44"),
-    ("zonaite_shield", "Zonaite Shield", "ゾナウ鋼の盾", "shield", 0, 220, "#7ad8c8", "#2a3a44"),
-    ("zonaite_bow", "Zonaite Bow", "ゾナウ鋼の弓", "bow", 14, 140, "#7ad8c8", "#2a3a44"),
+    ("royal_guards_sword", "Royal Guard's Sword", "近衛の剣", "sword", 13, 100, "#f4f6fa", "#2a4a9a"),
+    ("zonaite_sword", "Zonaite Sword", "ゾナニウムの剣", "sword", 14, 120, "#7ad8c8", "#2a3a44"),
+    ("zonaite_longsword", "Zonaite Longsword", "ゾナニウムの大剣", "claymore", 20, 120, "#7ad8c8", "#2a3a44"),
+    ("zonaite_spear", "Zonaite Spear", "ゾナニウムの槍", "spear", 15, 120, "#7ad8c8", "#2a3a44"),
+    ("zonaite_shield", "Zonaite Shield", "ゾナニウムの盾", "shield", 0, 220, "#7ad8c8", "#2a3a44"),
+    ("zonaite_bow", "Zonaite Bow", "ゾナニウムの弓", "bow", 14, 140, "#7ad8c8", "#2a3a44"),
     ("zonai_axe", "Zonai Axe", "ゾナウの斧", "club", 12, 100, "#5ac0b0", "#3a4a54"),
     ("sword_of_the_hero", "Sword of the Hero", "勇者の剣", "sword", 18, 200, "#3a6ad8", "#e8e0c0"),
-    ("rusty_broadsword", "Rusty Broadsword", "さびた剣", "sword", 6, 40, "#8a6a4a", "#5a3a2a"),
-    ("rusty_claymore", "Rusty Claymore", "さびた大剣", "claymore", 10, 45, "#8a6a4a", "#5a3a2a"),
-    ("rusty_halberd", "Rusty Halberd", "さびた槍", "spear", 8, 45, "#8a6a4a", "#5a3a2a"),
-    ("rusty_shield", "Rusty Shield", "さびた盾", "shield", 0, 60, "#8a6a4a", "#5a3a2a"),
+    ("rusty_broadsword", "Rusty Broadsword", "錆びた剣", "sword", 6, 40, "#8a6a4a", "#5a3a2a"),
+    ("rusty_claymore", "Rusty Claymore", "錆びた両手剣", "claymore", 10, 45, "#8a6a4a", "#5a3a2a"),
+    ("rusty_halberd", "Rusty Halberd", "錆びた槍", "spear", 8, 45, "#8a6a4a", "#5a3a2a"),
+    ("rusty_shield", "Rusty Shield", "錆びた盾", "shield", 0, 60, "#8a6a4a", "#5a3a2a"),
     ("gibdo_bone", "Gibdo Bone", "ギブドの骨", "club", 7, 40, "#e8e0c8", "#b8a888"),
     ("gibdo_bow", "Gibdo Bow", "ギブドの弓", "bow", 7, 90, "#e8e0c8", "#b8a888"),
-    ("eightfold_blade", "Eightfold Blade", "八刃の剣", "sword", 12, 90, "#c8c8d0", "#6a4a2a"),
-    ("royal_guards_claymore", "Royal Guard's Claymore", "近衛兵の大剣", "claymore", 22, 160, "#d8b43a", "#f0f2f8"),
-    ("royal_guards_spear", "Royal Guard's Spear", "近衛兵の槍", "spear", 18, 160, "#d8b43a", "#f0f2f8"),
+    ("eightfold_blade", "Eightfold Blade", "残心の小刀", "sword", 12, 90, "#c8c8d0", "#6a4a2a"),
+    ("royal_guards_claymore", "Royal Guard's Claymore", "近衛の両手剣", "claymore", 22, 160, "#d8b43a", "#f0f2f8"),
+    ("royal_guards_spear", "Royal Guard's Spear", "近衛の槍", "spear", 18, 160, "#d8b43a", "#f0f2f8"),
     ("thunderstorm_rod", "Thunderstorm Rod", "雷雨のロッド", "rod", 5, 60, "#f8e848", "#4a4a6a", 3),
     ("meteor_rod", "Meteor Rod", "隕石のロッド", "rod", 5, 60, "#ff5a20", "#4a2a2a", 1),
     ("blizzard_rod", "Blizzard Rod", "吹雪のロッド", "rod", 5, 60, "#a8e8ff", "#4a5a6a", 2),
     ("bomb_arrow", "Bomb Arrow", "爆弾矢", "arrow", 0, 0, "#3a3a3a", "#8a5a2a"),
     ("ancient_arrow", "Ancient Arrow", "古代の矢", "arrow", 0, 0, "#40d8e8", "#8a5a2a"),
     ("zora_sword", "Zora Sword", "ゾーラの剣", "sword", 5, 45, "#9ad0e8", "#e8f4fa"),
-    ("gerudo_scimitar", "Gerudo Scimitar", "ゲルド族のシミター", "sword", 8, 60, "#d8c078", "#a8782a"),
+    ("gerudo_scimitar", "Gerudo Scimitar", "ゲルドのナイフ", "sword", 8, 60, "#d8c078", "#a8782a"),
     ("lynel_sword", "Lynel Sword", "ライネルの剣", "sword", 12, 80, "#8a4a3a", "#d8a85a"),
-    ("mighty_lynel_sword", "Mighty Lynel Sword", "強ライネルの剣", "sword", 16, 100, "#3a6aa8", "#d8e0f0"),
-    ("savage_lynel_sword", "Savage Lynel Sword", "猛ライネルの剣", "sword", 21, 130, "#2a2a34", "#e8c85a"),
+    ("mighty_lynel_sword", "Mighty Lynel Sword", "獣王の剣", "sword", 16, 100, "#3a6aa8", "#d8e0f0"),
+    ("savage_lynel_sword", "Savage Lynel Sword", "獣神の剣", "sword", 21, 130, "#2a2a34", "#e8c85a"),
     ("master_sword", "Master Sword", "マスターソード", "sword", 14, 400, "#cfe8ff", "#2a3a9a"),
-    ("travelers_claymore", "Traveler's Claymore", "旅人の大剣", "claymore", 6, 40, "#c8ccd4", "#7a5a3a"),
-    ("soldiers_claymore", "Soldier's Claymore", "兵士の大剣", "claymore", 9, 55, "#d4d8e0", "#8a6a3a"),
-    ("knights_claymore", "Knight's Claymore", "騎士の大剣", "claymore", 13, 75, "#e0e4ec", "#4a6aa8"),
-    ("royal_claymore", "Royal Claymore", "王家の大剣", "claymore", 17, 100, "#f0f2f8", "#d8b43a"),
-    ("lynel_crusher", "Lynel Crusher", "ライネルクラッシャー", "club", 13, 60, "#8a4a3a", "#d8a85a"),
-    ("mighty_lynel_crusher", "Mighty Lynel Crusher", "強ライネルクラッシャー", "club", 17, 80, "#3a6aa8", "#d8e0f0"),
-    ("savage_lynel_crusher", "Savage Lynel Crusher", "猛ライネルクラッシャー", "club", 22, 100, "#2a2a34", "#e8c85a"),
+    ("travelers_claymore", "Traveler's Claymore", "旅人の両手剣", "claymore", 6, 40, "#c8ccd4", "#7a5a3a"),
+    ("soldiers_claymore", "Soldier's Claymore", "兵士の両手剣", "claymore", 9, 55, "#d4d8e0", "#8a6a3a"),
+    ("knights_claymore", "Knight's Claymore", "騎士の両手剣", "claymore", 13, 75, "#e0e4ec", "#4a6aa8"),
+    ("royal_claymore", "Royal Claymore", "王家の両手剣", "claymore", 17, 100, "#f0f2f8", "#d8b43a"),
+    ("lynel_crusher", "Lynel Crusher", "ライネルの大剣", "club", 13, 60, "#8a4a3a", "#d8a85a"),
+    ("mighty_lynel_crusher", "Mighty Lynel Crusher", "獣王の大剣", "club", 17, 80, "#3a6aa8", "#d8e0f0"),
+    ("savage_lynel_crusher", "Savage Lynel Crusher", "獣神の大剣", "club", 22, 100, "#2a2a34", "#e8c85a"),
     ("travelers_spear", "Traveler's Spear", "旅人の槍", "spear", 4, 40, "#8a6a3a", "#c8ccd4"),
     ("soldiers_spear", "Soldier's Spear", "兵士の槍", "spear", 6, 50, "#8a6a3a", "#d4d8e0"),
     ("knights_halberd", "Knight's Halberd", "騎士のハルバード", "halberd", 9, 70, "#4a6aa8", "#e0e4ec"),
     ("royal_halberd", "Royal Halberd", "王家のハルバード", "halberd", 12, 90, "#d8b43a", "#f0f2f8"),
     ("lynel_spear", "Lynel Spear", "ライネルの槍", "spear", 12, 80, "#8a4a3a", "#d8a85a"),
-    ("mighty_lynel_spear", "Mighty Lynel Spear", "強ライネルの槍", "spear", 16, 100, "#3a6aa8", "#d8e0f0"),
-    ("savage_lynel_spear", "Savage Lynel Spear", "猛ライネルの槍", "spear", 21, 130, "#2a2a34", "#e8c85a"),
+    ("mighty_lynel_spear", "Mighty Lynel Spear", "獣王の槍", "spear", 16, 100, "#3a6aa8", "#d8e0f0"),
+    ("savage_lynel_spear", "Savage Lynel Spear", "獣神の槍", "spear", 21, 130, "#2a2a34", "#e8c85a"),
 ]
 
 
@@ -1710,38 +1769,49 @@ def gen_weapons():
 
 NAMES = {"bokoblin": ("Bokoblin", "ボコブリン"), "moblin": ("Moblin", "モリブリン"),
          "lizalfos": ("Lizalfos", "リザルフォス"), "keese": ("Keese", "キース"), "hinox": ("Hinox", "ヒノックス"), "talus": ("Talus", "イワロック"),
-         "gibdo": ("Gibdo", "ガイブドー"), "horriblin": ("Horriblin", "ホラブリン"),
+         "gibdo": ("Gibdo", "ギブド"), "horriblin": ("Horriblin", "ホラブリン"),
          "stalfos": ("Stalfos", "スタルフォス"), "stalmaster": ("Stalmaster", "スタルマスター"), "dark_lizalfos": ("Dark Lizalfos", "ヤミリザルフォス"), 
          "armos": ("Armos", "アモス"), "beamos": ("Beamos", "ビーモス"), "skulltula": ("Staltula", "スタルチュラ"), "deku_baba": ("Deku Baba", "デクババ"),
          "cursed_bokoblin": ("Rotten Bokoblin", "くされボコブリン"), "ghirahim": ("Ghirahim", "魔族長 ギラヒム"), "demise": ("Demise", "終焉の者"), "moldarach": ("Moldarach", "千年甲殻蟲 モルドガット"),
          "koloktos": ("Koloktos", "魔触神器 ダ・イルオーマ"), "scaldera": ("Scaldera", "獄炎大岩 ベラ・ダーマ"), "the_imprisoned": ("The Imprisoned", "封印されしもの"), "tentalus": ("Tentalus", "古代海獣 ダイダゴス"),
          "molduga": ("Molduga", "モルドラ"), "molduking": ("Molduking", "モルドラジーク"), "gloom_hands": ("Gloom Hands", "瘴気の手"), "like_like": ("Like Like", "ライクライク"),
          "marbled_gohma": ("Marbled Gohma", "ボルドゴーマ"), "colgera": ("Colgera", "フリザゲイラ"), "queen_gibdo": ("Queen Gibdo", "クィンギブド"),
-         "flux_construct": ("Flux Construct", "フラックスコンストラクト"), "seized_construct": ("Seized Construct", "瘴気のコンストラクト"), "boss_bokoblin": ("Boss Bokoblin", "ボスボコブリン"),
-         "bulblin": ("Bulblin", "ブルブリン"), "king_bulblin": ("King Bulblin", "ブルブリン王"), "stalhound": ("Stalhound", "スタルハウンド"), "stalhorse": ("Stalhorse", "スタルホース"), "shadow_beast": ("Shadow Beast", "影の獣"),
+         "flux_construct": ("Flux Construct", "ブロックゴーレム"), "seized_construct": ("Seized Construct", "奪われしゴーレム"), "boss_bokoblin": ("Boss Bokoblin", "ボスボコブリン"),
+         "bulblin": ("Bulblin", "ブルブリン"), "king_bulblin": ("King Bulblin", "キングブルブリン"), "stalhound": ("Stalhound", "スタルハウンド"), "stalhorse": ("Stalhorse", "スタルホース"), "shadow_beast": ("Shadow Beast", "影の使者"),
          "redead": ("Redead", "リーデッド"), "poe": ("Poe", "ポウ"), "tektite": ("Tektite", "テクタイト"), "peahat": ("Peahat", "ピーハット"),
          "bubble_fire": ("Fire Bubble", "ファイアバブル"), "bubble_ice": ("Ice Bubble", "アイスバブル"), "bubble_dark": ("Cursed Bubble", "呪いのバブル"),
-         "dodongo": ("Dodongo", "ドドンゴ"), "helmasaur": ("Helmasaur", "ヘルマサウルス"), "dark_nut": ("Dark Nut", "ダークナット"), "death_sword": ("Death Sword", "デスソード"),
-         "zant": ("Zant", "ザント"), "ganondorf": ("Ganondorf", "ガノンドロフ"), "diababa": ("Diababa", "ディアババ"), "argorok": ("Argorok", "アルゴロック"), "fyrus": ("Fyrus", "ファイラス"),
-         "armogohma": ("Armogohma", "アルモゴーマ"), "aeralfos": ("Aeralfos", "エアロルフォス"), "dinolfos": ("Dinolfos", "ディノルフォス"), "kargarok": ("Kargarok", "カーガロック"),
+         "dodongo": ("Dodongo", "ドドンゴ"), "helmasaur": ("Helmasaur", "ヘルマサウルス"), "dark_nut": ("Dark Nut", "タートナック"), "death_sword": ("Death Sword", "デスソード"),
+         "zant": ("Zant", "ザント"), "ganondorf": ("Ganondorf", "ガノンドロフ"), "diababa": ("Diababa", "覚醒寄生種 ババラント"), "argorok": ("Argorok", "覚醒炎翼竜 ナルドブレア"), "fyrus": ("Fyrus", "覚醒火炎獣 マグドフレイモス"),
+         "armogohma": ("Armogohma", "覚醒甲殻眼 シェルドゴーマ"), "aeralfos": ("Aeralfos", "エアロルフォス"), "dinolfos": ("Dinolfos", "ディノルフォス"), "kargarok": ("Kargarok", "カーガロック"),
          "techno_bokoblin": ("Techno Bokoblin", "テクノボコブリン"), "quadro_baba": ("Quadro Baba", "ヨツババ"), "keese_dark": ("Dark Keese", "ヤミキース"),
          "wall_skulltula": ("Wall Staltula", "スタルウォール"), "petit_moldorm": ("Petit Moldorm", "プチガット"), "shakomite": ("Shakomite", "シャコマイト"),
          "frog_magma": ("Magpo", "マグッポ"), "frog_elec": ("Bilipo", "ビリッポ"), "frog_dark": ("Yamipo", "ヤミッポ"), "frog_water": ("Mizupo", "ミズッポ"),
          "don_gerar": ("Dreadfull Gerar", "ドン・ゲラー"), "don_killer": ("Dreadfull Killer", "ドン・キラー"), "gumarm": ("Magmarm", "グマーム"), "paraspalas": ("Parasparus", "巨眼寄生種 パラスパラス"),
          "lizalfos_fire": ("Fire Breath Lizalfos", "火吹きリザルフォス"), "lizalfos_ice": ("Ice Breath Lizalfos", "雹吐きリザルフォス"), "lizalfos_elec": ("Shock Lizalfos", "シビレリザルフォス"),
-         "keese_fire": ("Fire Keese", "ファイアキース"), "keese_ice": ("Ice Keese", "アイスキース"), "keese_elec": ("Thunder Keese", "サンダーキース"),
+         "keese_fire": ("Fire Keese", "ファイアキース"), "keese_ice": ("Ice Keese", "アイスキース"), "keese_elec": ("Thunder Keese", "エレキース"),
          "octorok": ("Octorok", "オクタロック"), "wizzrobe": ("Wizzrobe", "ウィズローブ"), "blizzrobe": ("Blizzrobe", "フリーズウィズローブ"), "thunder_wizzrobe": ("Thunder Wizzrobe", "ボルトウィズローブ"),
-         "lynel": ("Lynel", "ライネル"), "chuchu": ("Chuchu", "チュチュ"), "guardian": ("Guardian Stalker", "ガーディアン"), "decayed_guardian": ("Decayed Guardian", "朽ちたガーディアン"),
-         "guardian_turret": ("Guardian Turret", "ガーディアン・タレット"), "guardian_skywatcher": ("Guardian Skywatcher", "ガーディアン・スカイウォッチャー"),
+         "lynel": ("Lynel", "ライネル"), "chuchu": ("Chuchu", "チュチュ"), "guardian": ("Guardian Stalker", "ガーディアン(歩行型)"), "decayed_guardian": ("Decayed Guardian", "朽ちたガーディアン"),
+         "guardian_turret": ("Guardian Turret", "ガーディアン(砲台型)"), "guardian_skywatcher": ("Guardian Skywatcher", "ガーディアン(飛行型)"),
          "guardian_scout_1": ("Guardian Scout I", "ガーディアン・スカウトI"), "guardian_scout_2": ("Guardian Scout II", "ガーディアン・スカウトII"),
          "guardian_scout_3": ("Guardian Scout III", "ガーディアン・スカウトIII"), "guardian_scout_4": ("Guardian Scout IV", "ガーディアン・スカウトIV"),
-         "stalkoblin": ("Stalkoblin", "スタルコブリン"), "stalmoblin": ("Stalmoblin", "スタルモリブリン"), "stalizalfos": ("Stalizalfos", "スタルリザルフォス"),
-         "yiga_footsoldier": ("Yiga Footsoldier", "イーガ団員"), "yiga_blademaster": ("Yiga Blademaster", "イーガ団の剣士"),
-         "soldier_construct": ("Soldier Construct", "ソルジャーコンストラクト"), "captain_construct": ("Captain Construct", "キャプテンコンストラクト"),
-         "frox": ("Frox", "フロックス"), "stalhinox": ("Stalhinox", "スタルヒノックス"), "calamity_ganon": ("Calamity Ganon", "厄災ガノン"),
-         "master_kohga": ("Master Kohga", "マスター・コーガ"), "fireblight_ganon": ("Fireblight Ganon", "炎のカースガノン"),
+         "stalkoblin": ("Stalkoblin", "スタルボコブリン"), "stalmoblin": ("Stalmoblin", "スタルモリブリン"), "stalizalfos": ("Stalizalfos", "スタルリザルフォス"),
+         "yiga_footsoldier": ("Yiga Footsoldier", "イーガ団 構成員"), "yiga_blademaster": ("Yiga Blademaster", "イーガ団 幹部"),
+         "soldier_construct": ("Soldier Construct", "兵隊ゴーレム"), "captain_construct": ("Captain Construct", "隊長ゴーレム"),
+         "frox": ("Frox", "デグガーマ"), "stalhinox": ("Stalhinox", "スタルヒノックス"), "calamity_ganon": ("Calamity Ganon", "厄災ガノン"),
+         "master_kohga": ("Master Kohga", "コーガ様"), "fireblight_ganon": ("Fireblight Ganon", "炎のカースガノン"),
          "waterblight_ganon": ("Waterblight Ganon", "水のカースガノン"), "windblight_ganon": ("Windblight Ganon", "風のカースガノン"),
-         "thunderblight_ganon": ("Thunderblight Ganon", "雷のカースガノン"), "phantom_ganon": ("Phantom Ganon", "ファントムガノン"), "gleeok": ("Gleeok", "ゴーマ")}
+         "thunderblight_ganon": ("Thunderblight Ganon", "雷のカースガノン"), "phantom_ganon": ("Phantom Ganon", "ファントムガノン"), "gleeok": ("Gleeok", "グリオーク")}
+VARIANTS = {
+    "lynel": [("Lynel", "赤髪ライネル"), ("Blue-Maned Lynel", "青髪ライネル"), ("White-Maned Lynel", "白髪ライネル"), ("Silver Lynel", "白銀ライネル"), ("Golden Lynel", "金ライネル")],
+    "talus": [("Stone Talus", "イワロック"), ("Stone Talus (Luminous)", "イワロック(夜光)"), ("Stone Talus (Rare)", "イワロック(希少)"), ("Igneo Talus", "マグロック"), ("Frost Talus", "ガチロック")],
+    "chuchu": [("Chuchu", "チュチュ"), ("Fire Chuchu", "ファイアチュチュ"), ("Ice Chuchu", "アイスチュチュ"), ("Electric Chuchu", "エレキチュチュ")],
+    "frox": [("Frox", "デグガーマ"), ("Obsidian Frox", "黒曜デグガーマ"), ("Blue-White Frox", "白蒼デグガーマ")],
+    "octorok": [("Rock Octorok", "岩オクタ"), ("Water Octorok", "水オクタ"), ("Forest Octorok", "森オクタ"), ("Snow Octorok", "雪オクタ"), ("Treasure Octorok", "宝オクタ")],
+    "wizzrobe": [("Fire Wizzrobe", "ファイアウィズローブ"), ("Ice Wizzrobe", "アイスウィズローブ"), ("Electric Wizzrobe", "エレキウィズローブ")],
+    "gleeok": [("Flame Gleeok", "火炎グリオーク"), ("Frost Gleeok", "氷雪グリオーク"), ("Thunder Gleeok", "雷電グリオーク"), ("King Gleeok", "キンググリオーク")],
+    "soldier_construct": [("Soldier Construct " + a, "兵隊ゴーレム" + b) for a, b in (("I", ""), ("II", "(中等)"), ("III", "(上等)"), ("IV", "(特等)"))],
+    "captain_construct": [("Captain Construct " + a, "隊長ゴーレム" + b) for a, b in (("I", ""), ("II", "(中等)"), ("III", "(上等)"), ("IV", "(特等)"))],
+}
 RANK_EN = [r.capitalize() for r in RANKS]
 
 
@@ -1752,8 +1822,6 @@ def gen_lang():
         L["itemGroup." + MOD + ".variants"] = "Hyrule Creatures: Variants" if idx == 0 else "ハイラルの魔物:色違い"
         for i, r in enumerate(RANKS):
             L[f"rank.{MOD}.{r}"] = RANK_EN[i] if idx == 0 else RANK_JA[i]
-        for i, (en, ja) in enumerate((("Luminous Stone", "光る石の"), ("Stone", "石の"), ("Frost", "氷の"), ("Igneo", "火の"), ("Rare Frost", "希少な氷の"))):
-            L[f"rank.{MOD}.talus_{RANKS[i]}"] = (en, ja)[idx]
         for sid, n in NAMES.items():
             for suf, en, ja in (("horn", "Horn", "角"), ("fang", "Fang", "牙"), ("guts", "Guts", "内臓")):
                 L[f"item.{MOD}.{sid}_{suf}"] = f"{n[0]} {en}" if idx == 0 else f"{n[1]}の{ja}"
@@ -1765,9 +1833,10 @@ def gen_lang():
         L[f"entity.{MOD}.stal_head"] = ("Stal Skull", "スタルの頭")[idx]
         for sid, n in NAMES.items():
             for r, rn in enumerate(RANKS):
-                if sid not in RANKED: continue
-                L[f"item.{MOD}.{sid}_{rn}_spawn_egg"] = (f"{RANK_EN[r]} {n[0]} Spawn Egg" if idx == 0 else f"{RANK_JA[r]}の{n[1]}のスポーンエッグ")
-                if sid == "talus": L[f"item.{MOD}.{sid}_{rn}_spawn_egg"] = L[f"rank.{MOD}.talus_{rn}"] + (f" {n[0]} Spawn Egg" if idx == 0 else f"{n[1]}のスポーンエッグ")
+                if r > RANKED.get(sid, -1): continue
+                full = VARIANTS[sid][r][idx] if sid in VARIANTS else (("", "Blue ", "Black ", "Silver ", "Golden ")[r] + n[0], ("", "青", "黒", "白銀", "金") [r] + n[1])[idx]
+                L[f"entity.{MOD}.{sid}.{rn}"] = full
+                L[f"item.{MOD}.{sid}_{rn}_spawn_egg"] = full + (" Spawn Egg", "のスポーンエッグ")[idx]
         for w in W:
             L[f"item.{MOD}.{w[0]}"] = w[1 + idx]
         json.dump(L, open(f"{A}/lang/{code}.json", "w"), ensure_ascii=False, indent=1)
@@ -1794,23 +1863,91 @@ def gen_parts():
         json.dump({"type": "minecraft:entity", "pools": pools}, open(f"{ld}/{sid}.json", "w"))
 
 
+# weapon-id keyword -> (material, signature item); first match wins, most specific first
+RECIPE = [(k, m, x) for k, m, x in (r.split() for r in """
+boko_bat #planks leather
+boss_bokoblin_ iron_block boss_bokoblin_horn
+spiked_boko_ iron_ingot bokoblin_fang
+dragonbone_boko_ bone_block bokoblin_horn
+boko_ #planks bokoblin_fang
+spiked_moblin_ iron_ingot moblin_fang
+dragonbone_moblin_ bone_block moblin_horn
+moblin_ #planks moblin_fang
+mighty_lynel_ diamond lynel_horn
+savage_lynel_ netherite_ingot lynel_horn
+lynel_ iron_ingot lynel_horn
+yiga_ iron_ingot yiga_footsoldier_fang
+travelers_ iron_ingot leather
+soldiers_ iron_ingot copper_ingot
+knights_ iron_ingot lapis_lazuli
+royal_guards_ diamond obsidian
+royal_ diamond gold_ingot
+hylian_ diamond nether_star
+don_cutlass iron_ingot don_gerar_horn
+ganon_sword netherite_ingot ganondorf_horn
+woodcutters_ iron_ingot #logs
+lumberjacks_ iron_ingot iron_block
+stone_smasher stone leather
+iron_sledge iron_ingot iron_block
+boulder_breaker iron_block talus_horn
+fire_rod iron_ingot wizzrobe_fang
+meteor_rod diamond wizzrobe_horn
+ice_rod iron_ingot blizzrobe_fang
+blizzard_rod diamond blizzrobe_horn
+lightning_rod iron_ingot thunder_wizzrobe_fang
+thunderstorm_rod diamond thunder_wizzrobe_horn
+flame diamond wizzrobe_horn
+frost diamond blizzrobe_horn
+thunder diamond thunder_wizzrobe_horn
+moonlight_ diamond amethyst_shard
+scimitar_seven gold_block emerald
+gerudo_ iron_ingot gold_nugget
+lightscale_ diamond prismarine_crystals
+zora_ iron_ingot prismarine_shard
+golden_claymore gold_ingot gold_block
+biggoron_ netherite_ingot magma_block
+great_eagle_ diamond phantom_membrane
+swallow_ #planks feather
+falcon_ iron_ingot feather
+phrenic_ iron_ingot ender_pearl
+fire_arrow - blaze_powder
+ice_arrow - packed_ice
+shock_arrow - copper_ingot
+bomb_arrow - gunpowder
+ancient_arrow - guardian_fang
+lizal_forked iron_ingot lizalfos_horn
+lizal_tri diamond lizalfos_horn
+lizal_ iron_ingot lizalfos_fang
+zonaite_ diamond soldier_construct_horn
+zonai_axe diamond captain_construct_horn
+sword_of_the_hero netherite_ingot lapis_block
+rusty_ raw_iron raw_copper
+eightfold_ diamond ink_sac
+master_sword netherite_ingot nether_star
+""".strip().splitlines())]
+# M material, X signature, S stick, T string, R blaze rod, A arrow
+PATTERN = dict(sword=["M ", "MX", "S "], claymore=["MM", "MM", "SX"], spear=["  M", " S ", "S X"], halberd=["MMM", "XS ", " S "], club=["MX", "S "],
+               hammer=["MMM", "MSX", " S "], axe=["MM", "MS", "XS"], bow=[" MT", "SXT", " MT"], shield=["MXM", "MMM", " M "], rod=["X", "M", "R"],
+               boomerang=["MM", "MX"], arrow=["AAA", "AXA", "AAA"])
+
+
 def gen_recipes():
-    rd = os.path.join(RES, "data", MOD, "recipes"); os.makedirs(rd, exist_ok=True)
-    base = dict(sword="iron_sword", claymore="iron_sword", spear="iron_sword", halberd="iron_sword", club="iron_axe", hammer="iron_axe",
-                axe="iron_axe", bow="bow", shield="shield", rod="blaze_rod", boomerang="iron_axe", arrow="arrow")
+    import shutil
+    rd = os.path.join(RES, "data", MOD, "recipes"); shutil.rmtree(rd, ignore_errors=True); os.makedirs(rd)
+    parts = {f"{s}_{p}" for s in SPECIES for p in ("horn", "fang", "guts")}
+    fixed = dict(S="stick", T="string", R="blaze_rod", A="arrow"); seen = {}
+    ing = lambda n: {"tag": f"minecraft:{n[1:]}"} if n[0] == "#" else {"item": f"{MOD}:{n}" if n in parts else f"minecraft:{n}"}
     for (i, en, ja, kind, dmg, dur, c1, c2, *_el) in W:
-        mat = "iron_ingot" if dmg <= 5 else "diamond" if dmg <= 12 else "netherite_ingot" if dmg <= 19 else "nether_star"
-        ing = [{"item": f"minecraft:{base[kind]}"}, {"item": f"minecraft:{mat}"}]
-        # monster part: longest species-id prefix, else keyword fallback
-        sp = next((x for x in sorted(SPECIES, key=len, reverse=True) if i.startswith(x + "_")), None)
-        sp = sp or next((v for k, v in (("boko", "bokoblin"), ("lynel", "lynel"), ("yiga", "yiga_footsoldier"), ("lizal", "lizalfos"),
-                                        ("ganon", "calamity_ganon"), ("zonai", "guardian"), ("rusty", "stalfos"), ("flame", "fire_wizzrobe"),
-                                        ("frost", "blizzrobe"), ("thunder", "thunder_wizzrobe"), ("fire_", "fire_wizzrobe"), ("ice_", "blizzrobe"),
-                                        ("lightning", "thunder_wizzrobe"), ("shock", "thunder_wizzrobe")) if k in i), None)
-        if sp in SPECIES:
-            ing.append({"item": f"{MOD}:{sp}_{'horn' if dmg > 8 else 'fang' if dmg > 4 else 'guts'}"})
-        json.dump({"type": "minecraft:crafting_shapeless", "category": "equipment", "ingredients": ing,
-                   "result": {"item": f"{MOD}:{i}", "count": 4 if kind == "arrow" else 1}}, open(f"{rd}/{i}.json", "w"))
+        hit = next(((m, x) for k, m, x in RECIPE if i.startswith(k) or k in i and k in ("flame", "frost", "thunder")), None)
+        if hit is None: # creature weapons: that creature's horn
+            sp = next(x for x in sorted(SPECIES, key=len, reverse=True) if i.startswith(x + "_"))
+            hit = ("iron_ingot" if dmg <= 8 else "diamond" if dmg <= 16 else "netherite_ingot", sp + "_horn")
+        keys = {c: ing(dict(fixed, M=hit[0], X=hit[1])[c]) for c in dict.fromkeys("".join(PATTERN[kind])) if c != " "}
+        sig = json.dumps([PATTERN[kind], keys], sort_keys=True)
+        assert sig not in seen, f"recipe clash: {i} / {seen[sig]}" # two weapons on one grid = one is uncraftable
+        seen[sig] = i
+        json.dump({"type": "minecraft:crafting_shaped", "category": "equipment", "pattern": PATTERN[kind], "key": keys,
+                   "result": {"item": f"{MOD}:{i}", "count": 8 if kind == "arrow" else 1}}, open(f"{rd}/{i}.json", "w"))
 
 
 def gen_eggs():
@@ -1822,7 +1959,7 @@ def gen_eggs():
         hp = next((q for q in parts if q["n"] == "head"), None) or next(q for q in parts if q["n"] == "body")
         u, v = hp["uv"]; w, h, d = [int(round(t)) for t in hp["box"][3:6]]
         for r, rn in enumerate(RANKS):
-            if sid not in RANKED and r > 0: continue
+            if r > RANKED.get(sid, 0): continue
             tex = I.open(f"{A}/textures/entity/{sid}_{rn}.png").convert("RGBA")
             face = tex.crop((u + d, v + d, u + d + w, v + d + h)).resize((10, 10), I.NEAREST)
             base = hexc(PAL[sid][r]["skin"])

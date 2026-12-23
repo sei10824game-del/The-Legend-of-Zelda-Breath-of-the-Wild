@@ -217,6 +217,13 @@ public class CreatureModel extends EntityModel<HyruleBiped> implements ArmedMode
             if (k == AttackKind.SHOOT) add("snout", key(t, T, new float[]{0, -.5f, .25f, 0}), 0, 0);
         }
 
+        if (e.species == Species.GLOOM_HANDS) for (int i = 0; i < 5; i++) { // grasping arms: weave, then all whip down on the target
+            float w = age * .11f + i * 1.7f, hit = k == null ? 0 : key(e.atkTick() + pt, new int[]{0, k.windup, k.hit, k.total}, new float[]{0, -.45f, 1.05f, 0});
+            add("arm" + i, Mth.sin(w) * .16f + hit * .7f, Mth.sin(w * .7f) * .25f, Mth.cos(w) * .16f);
+            add("fore" + i, Mth.sin(w + 1) * .22f + hit * .5f, 0, Mth.cos(w + 1) * .12f);
+            float open = .25f + Mth.sin(w * 1.3f) * .2f - Math.max(0, hit) * .6f;
+            add("fa" + i, -open, 0, 0); add("fb" + i, -open, 0, 0); add("fc" + i, -open, 0, 0);
+        }
         if (p.containsKey("leg0")) { // 8 spider legs: gait + hide destroyed ones
             for (int i = 0; i < 8; i++) {
                 ModelPart leg = p.get("leg" + i);
@@ -247,6 +254,8 @@ public class CreatureModel extends EntityModel<HyruleBiped> implements ArmedMode
             add("wingL", 0, 0, 1.2f * s); add("wingR", 0, 0, -1.2f * s);
             lean = 0; dip = 0; twist = 0;
         }
+        if (e.species == Species.GLOOM_HANDS) { lean = 0; dip = 0; twist = 0; } // the puddle stays flat, only the arms strike
+        if (e.species == Species.FROX) lean *= .3f; // squat frog: rocks, never topples
         lean(Mth.clamp(lean, -.6f, 1.05f), twist, Math.min(dip, 3f));
     }
 }

@@ -13,15 +13,16 @@ Bokoblin, Moblin, Lizalfos, Keese, Hinox (rock throw), Talus (rock throw), Gibdo
 - 109 species (BotW, TotK, Skyward Sword, Twilight Princess) incl. Stalhorse, Boss Bokoblin (own model); 134 weapons/bows/shields/rods/arrows (incl. Zonaite, rusty, Royal Guard sets).
 - Colour ranks only for species that have them in the games. Yiga carry blade and bow and swap by distance.
 - Per-species moves: Lynel gallop trample / rear-up, giant stomp shockwave, Moblin rush slow, Gibdo grab, Lizalfos tail launch; roar telegraph.
-- Weak points/ambushes (IGN tips): Talus ore, Gibdo/Like Like fire+lightning, Hinox eye, Horriblin/Chuchu ceiling ambush, Frost Talus (black rank) frozen until fire. Every weapon has a crafting recipe (vanilla base + tier material + monster part).
+- Weak points/ambushes: Talus ore, Hinox/Frox eye (or a bomb), Lynel face (not while it aims a bow), Colgera's underside after melting the ice with fire, Gibdo brittle under fire/lightning, Like Like fire, Gloom Hands explosions (their defeat calls Phantom Ganon), Horriblin/Chuchu ceiling ambush. Igneo/Frost Talus burn/freeze whoever touches them until cooled/thawed.
+- Every weapon has its own shaped recipe; `gen_assets.py` asserts that no two share a grid.
 - Visual check: `-Pshowcase` writes poses, face close-ups (`*_face.png`) and side shots into `run/screenshots`.
 ## TODO
 Hand-painted textures, dedicated sounds, 3D weapon models, Zonai weapon effects, gameplay balance pass.
 ## Visual check (dev)
-`./gradlew runClient -Pshowcase` (needs a world copied to `run/saves/showcase`, e.g. from `runServer`) screenshots every creature/pose to `run/screenshots` (client-side only, no server mobs). Under Xvfb: `Xvfb :99 &; DISPLAY=:99 LIBGL_ALWAYS_SOFTWARE=1 ...`.
+`./gradlew runClient -Pshowcase` (or `-Pshowcase=frox,talus` for some species, all variants) (needs a world copied to `run/saves/showcase`, e.g. from `runServer`) screenshots every creature/pose to `run/screenshots` (client-side only, no server mobs). Under Xvfb: `Xvfb :99 &; DISPLAY=:99 LIBGL_ALWAYS_SOFTWARE=1 ...`.
 
 ## Variants
-Every species has 5 colour ranks (red/blue/black/silver/gold). Creative tab "Hyrule Creatures: Variants" holds one spawn egg per species and rank (e.g. Silver Lynel). Elemental variants (Fire/Ice/Shock Lizalfos, Fire/Ice/Electric Keese) are separate species. `/summon hyrulecreatures:lynel ~ ~ ~ {Rank:3}` also fixes the rank.
+Only variants that exist in the games (`Species.maxRank()` / `RANKED` in `gen_assets.py`, keep both in sync). Creative tab "Hyrule Creatures: Variants" holds one spawn egg per species and rank (e.g. Silver Lynel). Elemental variants (Fire/Ice/Shock Lizalfos, Fire/Ice/Electric Keese) are separate species. `/summon hyrulecreatures:lynel ~ ~ ~ {Rank:3}` also fixes the rank.
 
 ## GeckoLib decision
 Not migrated: the current rig (spec JSON + procedural poses) already covers 100 species with keyframed attacks. GeckoLib would require hand-authoring a .geo.json model and .animation.json for every species in Blockbench (~100 files) plus a new dependency. Recommended only for a handful of hero creatures (Lynel, Hinox, Guardian, Gleeok) if hand-made animation is wanted.

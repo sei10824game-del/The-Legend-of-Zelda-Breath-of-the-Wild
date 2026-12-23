@@ -10,7 +10,7 @@ public enum Species {
     MOBLIN("moblin", 2.21f, 4.5f, 60, 6, 0.24, 1.6, 3.4, 1.8f, AttackKind.SMASH, 0.25f, false, new String[][]{{"moblin_club"}, {"spiked_moblin_club"}, {"dragonbone_moblin_club", "stone_smasher"}, {"dragonbone_moblin_club", "iron_sledgehammer"}, {"savage_lynel_crusher", "boulder_breaker"}}),
     LIZALFOS("lizalfos", 1.89f, 3.13f, 24, 3, 0.33, 0.5, 3.0, 1.51f, AttackKind.SLASH, 0f, false, new String[][]{
         {"lizal_boomerang"}, {"lizal_forked_boomerang"}, {"lizal_tri_boomerang"}, {"lizal_tri_boomerang"}, {"lizal_tri_boomerang"}}),
-    KEESE("keese", 3.71f, 1.3f, 6, 2, 0.5, 0.1, 2.0, 1.48f, AttackKind.BITE, 0f, true, new String[][]{{}, {}, {}, {}, {}}),
+    KEESE("keese", 1.8f, 1.3f, 6, 2, 0.5, 0.1, 2.0, 1.48f, AttackKind.BITE, 0f, true, new String[][]{{}, {}, {}, {}, {}}),
     HINOX("hinox", 5.45f, 9.09f, 220, 14, 0.2, 2.5, 6.5, 4.28f, AttackKind.SMASH, 0.2f, false, new String[][]{
         {"moblin_club"}, {"spiked_moblin_club"}, {"dragonbone_moblin_club"}, {"lynel_crusher"}, {"savage_lynel_crusher"}}),
     TALUS("talus", 2.69f, 4.49f, 160, 16, 0.18, 2.0, 4.5, 2.88f, AttackKind.SMASH, 0.15f, false, new String[][]{{}, {}, {}, {}, {}}),
@@ -62,9 +62,9 @@ public enum Species {
     LIZALFOS_FIRE("lizalfos_fire", 1.87f, 3.12f, 30, 3, 0.33, 0.5, 3.1, 1.64f, AttackKind.SLASH, 0f, false, new String[][]{{}, {}, {}, {}, {}}),
     LIZALFOS_ICE("lizalfos_ice", 1.87f, 3.12f, 30, 3, 0.33, 0.5, 3.1, 1.64f, AttackKind.SLASH, 0f, false, new String[][]{{}, {}, {}, {}, {}}),
     LIZALFOS_ELEC("lizalfos_elec", 1.87f, 3.12f, 30, 3, 0.33, 0.5, 3.1, 1.64f, AttackKind.SLASH, 0f, false, new String[][]{{}, {}, {}, {}, {}}),
-    KEESE_FIRE("keese_fire", 3.71f, 1.3f, 6, 2, 0.5, 0.1, 2.0, 1.48f, AttackKind.BITE, 0f, true, new String[][]{{}, {}, {}, {}, {}}),
-    KEESE_ICE("keese_ice", 3.71f, 1.3f, 6, 2, 0.5, 0.1, 2.0, 1.48f, AttackKind.BITE, 0f, true, new String[][]{{}, {}, {}, {}, {}}),
-    KEESE_ELEC("keese_elec", 3.71f, 1.3f, 6, 2, 0.5, 0.1, 2.0, 1.48f, AttackKind.BITE, 0f, true, new String[][]{{}, {}, {}, {}, {}}),
+    KEESE_FIRE("keese_fire", 1.8f, 1.3f, 6, 2, 0.5, 0.1, 2.0, 1.48f, AttackKind.BITE, 0f, true, new String[][]{{}, {}, {}, {}, {}}),
+    KEESE_ICE("keese_ice", 1.8f, 1.3f, 6, 2, 0.5, 0.1, 2.0, 1.48f, AttackKind.BITE, 0f, true, new String[][]{{}, {}, {}, {}, {}}),
+    KEESE_ELEC("keese_elec", 1.8f, 1.3f, 6, 2, 0.5, 0.1, 2.0, 1.48f, AttackKind.BITE, 0f, true, new String[][]{{}, {}, {}, {}, {}}),
     BLIZZROBE("blizzrobe", 2.0f, 3.64f, 40, 5, 0.2, 0.1, 14.0, 1.66f, AttackKind.SHOOT, 0f, true, new String[][]{{"ice_rod"}, {"ice_rod"}, {"ice_rod"}, {"ice_rod"}, {"ice_rod"}}),
     THUNDER_WIZZROBE("thunder_wizzrobe", 2.0f, 3.64f, 40, 6, 0.2, 0.1, 14.0, 1.66f, AttackKind.SHOOT, 0f, true, new String[][]{{"lightning_rod"}, {"lightning_rod"}, {"lightning_rod"}, {"lightning_rod"}, {"lightning_rod"}}),
     STALFOS("stalfos", 0.78f, 2.34f, 30, 4, 0.28, 0.5, 2.6, 1.43f, AttackKind.SLASH, 0f, false, new String[][]{{"stalfos_sword"}, {"stalfos_sword"}, {"stalfos_sword"}, {"stalfos_sword"}, {"stalfos_sword"}}),
@@ -84,7 +84,7 @@ public enum Species {
     TENTALUS("tentalus", 5.41f, 9.76f, 800, 14, 0.2, 2.0, 8.8, 6.01f, AttackKind.SMASH, 0.2f, false, new String[][]{{}, {}, {}, {}, {}}),
     TECHNO_BOKOBLIN("techno_bokoblin", 0.78f, 2.21f, 50, 5, 0.3, 0.4, 2.5, 1.3f, AttackKind.SMASH, 0f, false, new String[][]{{"boko_club", "boko_spear"}, {"spiked_boko_club"}, {"dragonbone_boko_club"}, {"dragonbone_boko_spear"}, {"dragonbone_boko_club"}}),
     QUADRO_BABA("quadro_baba", 1.96f, 3.76f, 60, 7, 0.0, 0.4, 7.0, 2.31f, AttackKind.BITE, 0f, false, new String[][]{{}, {}, {}, {}, {}}),
-    KEESE_DARK("keese_dark", 3.71f, 1.3f, 8, 2, 0.5, 0.1, 2.0, 1.48f, AttackKind.BITE, 0f, true, new String[][]{{}, {}, {}, {}, {}}),
+    KEESE_DARK("keese_dark", 1.8f, 1.3f, 8, 2, 0.5, 0.1, 2.0, 1.48f, AttackKind.BITE, 0f, true, new String[][]{{}, {}, {}, {}, {}}),
     WALL_SKULLTULA("wall_skulltula", 1.51f, 1.17f, 8, 3, 0.32, 0.2, 3.2, 1.62f, AttackKind.SLASH, 0f, false, new String[][]{{}, {}, {}, {}, {}}),
     PETIT_MOLDORM("petit_moldorm", 2.82f, 1.04f, 6, 2, 0.28, 0.1, 3.5, 2.56f, AttackKind.BITE, 0f, false, new String[][]{{}, {}, {}, {}, {}}),
     SHAKOMITE("shakomite", 1.4f, 2.34f, 40, 6, 0.24, 1.0, 3.5, 2.2f, AttackKind.SMASH, 0f, false, new String[][]{{}, {}, {}, {}, {}}),
@@ -147,10 +147,17 @@ public enum Species {
         this.reach = reach; this.scale = scale; this.attack = attack; this.spin = spin; this.flies = flies; this.weapons = weapons;
     }
 
-    /** colour/tier variants exist in the original games only for these species */
-    public boolean hasRanks() {
-        return switch (this) { case BOKOBLIN, MOBLIN, LIZALFOS, LYNEL, HINOX, KEESE, OCTOROK, WIZZROBE, CHUCHU, TALUS, GLEEOK, SOLDIER_CONSTRUCT, CAPTAIN_CONSTRUCT -> true; default -> false; };
+    /** Highest colour/element variant that exists in the original games (0 = no variants). */
+    public int maxRank() {
+        return switch (this) {
+            case BOKOBLIN, MOBLIN, LIZALFOS, LYNEL, TALUS, OCTOROK -> 4;
+            case SOLDIER_CONSTRUCT, CAPTAIN_CONSTRUCT, CHUCHU, GLEEOK -> 3;
+            case HINOX, WIZZROBE, FROX -> 2;
+            default -> 0; };
     }
+    public boolean hasRanks() { return maxRank() > 0; }
+    /** Variants are elements/kinds, not strength tiers: same HP and damage, equal odds. */
+    public boolean elemental() { return switch (this) { case CHUCHU, WIZZROBE, OCTOROK, GLEEOK, TALUS -> true; default -> false; }; }
     public boolean isStal() { return this == STALKOBLIN || this == STALMOBLIN || this == STALIZALFOS; }
     public boolean teleports() {
         return switch (this) { case ZANT, GHIRAHIM, WIZZROBE, BLIZZROBE, THUNDER_WIZZROBE, FIREBLIGHT_GANON, WATERBLIGHT_GANON, WINDBLIGHT_GANON, THUNDERBLIGHT_GANON, PHANTOM_GANON, MASTER_KOHGA, YIGA_FOOTSOLDIER, YIGA_BLADEMASTER -> true; default -> false; };

@@ -1,1 +1,1 @@
-{"type": "minecraft:crafting_shapeless", "category": "equipment", "ingredients": [{"item": "minecraft:shield"}, {"item": "minecraft:iron_ingot"}, {"item": "hyrulecreatures:bulblin_guts"}], "result": {"item": "hyrulecreatures:bulblin_shield", "count": 1}}
+{"type": "minecraft:crafting_shaped", "category": "equipment", "pattern": ["MXM", "MMM", " M "], "key": {"M": {"item": "minecraft:iron_ingot"}, "X": {"item": "hyrulecreatures:bulblin_horn"}}, "result": {"item": "hyrulecreatures:bulblin_shield", "count": 1}}

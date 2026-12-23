@@ -1,1 +1,1 @@
-{"type": "minecraft:crafting_shapeless", "category": "equipment", "ingredients": [{"item": "minecraft:iron_axe"}, {"item": "minecraft:diamond"}], "result": {"item": "hyrulecreatures:spiked_moblin_club", "count": 1}}
+{"type": "minecraft:crafting_shaped", "category": "equipment", "pattern": ["MX", "S "], "key": {"M": {"item": "minecraft:iron_ingot"}, "X": {"item": "hyrulecreatures:moblin_fang"}, "S": {"item": "minecraft:stick"}}, "result": {"item": "hyrulecreatures:spiked_moblin_club", "count": 1}}

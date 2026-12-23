@@ -91,6 +91,7 @@ minecraft {
             if (project.hasProperty('showcase')) { // dev only: screenshot every creature/pose into run/screenshots
                 args '--quickPlaySingleplayer', 'showcase'
                 property 'hc.showcase', 'true'
+                property 'hc.only', project.property('showcase').toString() // -Pshowcase=frox,colgera limits it to those species
             }
         }
 

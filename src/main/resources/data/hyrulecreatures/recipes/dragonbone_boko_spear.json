@@ -1,1 +1,1 @@
-{"type": "minecraft:crafting_shapeless", "category": "equipment", "ingredients": [{"item": "minecraft:iron_sword"}, {"item": "minecraft:diamond"}, {"item": "hyrulecreatures:bokoblin_fang"}], "result": {"item": "hyrulecreatures:dragonbone_boko_spear", "count": 1}}
+{"type": "minecraft:crafting_shaped", "category": "equipment", "pattern": ["  M", " S ", "S X"], "key": {"M": {"item": "minecraft:bone_block"}, "S": {"item": "minecraft:stick"}, "X": {"item": "hyrulecreatures:bokoblin_horn"}}, "result": {"item": "hyrulecreatures:dragonbone_boko_spear", "count": 1}}

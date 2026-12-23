@@ -1,1 +1,1 @@
-{"type": "minecraft:crafting_shapeless", "category": "equipment", "ingredients": [{"item": "minecraft:arrow"}, {"item": "minecraft:iron_ingot"}, {"item": "hyrulecreatures:blizzrobe_guts"}], "result": {"item": "hyrulecreatures:ice_arrow", "count": 4}}
+{"type": "minecraft:crafting_shaped", "category": "equipment", "pattern": ["AAA", "AXA", "AAA"], "key": {"A": {"item": "minecraft:arrow"}, "X": {"item": "minecraft:packed_ice"}}, "result": {"item": "hyrulecreatures:ice_arrow", "count": 8}}

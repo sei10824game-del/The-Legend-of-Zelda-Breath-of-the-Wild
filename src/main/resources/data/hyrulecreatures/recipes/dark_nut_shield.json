@@ -1,1 +1,1 @@
-{"type": "minecraft:crafting_shapeless", "category": "equipment", "ingredients": [{"item": "minecraft:shield"}, {"item": "minecraft:iron_ingot"}, {"item": "hyrulecreatures:dark_nut_guts"}], "result": {"item": "hyrulecreatures:dark_nut_shield", "count": 1}}
+{"type": "minecraft:crafting_shaped", "category": "equipment", "pattern": ["MXM", "MMM", " M "], "key": {"M": {"item": "minecraft:iron_ingot"}, "X": {"item": "hyrulecreatures:dark_nut_horn"}}, "result": {"item": "hyrulecreatures:dark_nut_shield", "count": 1}}

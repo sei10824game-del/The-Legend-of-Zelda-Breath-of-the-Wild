@@ -1,1 +1,1 @@
-{"type": "minecraft:crafting_shapeless", "category": "equipment", "ingredients": [{"item": "minecraft:iron_axe"}, {"item": "minecraft:iron_ingot"}, {"item": "hyrulecreatures:bokoblin_fang"}], "result": {"item": "hyrulecreatures:spiked_boko_club", "count": 1}}
+{"type": "minecraft:crafting_shaped", "category": "equipment", "pattern": ["MX", "S "], "key": {"M": {"item": "minecraft:iron_ingot"}, "X": {"item": "hyrulecreatures:bokoblin_fang"}, "S": {"item": "minecraft:stick"}}, "result": {"item": "hyrulecreatures:spiked_boko_club", "count": 1}}

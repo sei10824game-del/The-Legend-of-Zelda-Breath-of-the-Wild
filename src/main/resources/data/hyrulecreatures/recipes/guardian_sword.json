@@ -1,1 +1,1 @@
-{"type": "minecraft:crafting_shapeless", "category": "equipment", "ingredients": [{"item": "minecraft:iron_sword"}, {"item": "minecraft:netherite_ingot"}, {"item": "hyrulecreatures:guardian_horn"}], "result": {"item": "hyrulecreatures:guardian_sword", "count": 1}}
+{"type": "minecraft:crafting_shaped", "category": "equipment", "pattern": ["M ", "MX", "S "], "key": {"M": {"item": "minecraft:diamond"}, "X": {"item": "hyrulecreatures:guardian_horn"}, "S": {"item": "minecraft:stick"}}, "result": {"item": "hyrulecreatures:guardian_sword", "count": 1}}

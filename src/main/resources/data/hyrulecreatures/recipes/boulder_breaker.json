@@ -1,1 +1,1 @@
-{"type": "minecraft:crafting_shapeless", "category": "equipment", "ingredients": [{"item": "minecraft:iron_axe"}, {"item": "minecraft:nether_star"}], "result": {"item": "hyrulecreatures:boulder_breaker", "count": 1}}
+{"type": "minecraft:crafting_shaped", "category": "equipment", "pattern": ["MMM", "MSX", " S "], "key": {"M": {"item": "minecraft:iron_block"}, "S": {"item": "minecraft:stick"}, "X": {"item": "hyrulecreatures:talus_horn"}}, "result": {"item": "hyrulecreatures:boulder_breaker", "count": 1}}

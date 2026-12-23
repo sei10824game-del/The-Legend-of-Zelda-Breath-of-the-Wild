@@ -1,1 +1,1 @@
-{"type": "minecraft:crafting_shapeless", "category": "equipment", "ingredients": [{"item": "minecraft:iron_sword"}, {"item": "minecraft:iron_ingot"}], "result": {"item": "hyrulecreatures:travelers_spear", "count": 1}}
+{"type": "minecraft:crafting_shaped", "category": "equipment", "pattern": ["  M", " S ", "S X"], "key": {"M": {"item": "minecraft:iron_ingot"}, "S": {"item": "minecraft:stick"}, "X": {"item": "minecraft:leather"}}, "result": {"item": "hyrulecreatures:travelers_spear", "count": 1}}

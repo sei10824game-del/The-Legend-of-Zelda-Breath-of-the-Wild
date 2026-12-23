@@ -1,1 +1,1 @@
-{"type": "minecraft:crafting_shapeless", "category": "equipment", "ingredients": [{"item": "minecraft:blaze_rod"}, {"item": "minecraft:iron_ingot"}, {"item": "hyrulecreatures:thunder_wizzrobe_fang"}], "result": {"item": "hyrulecreatures:thunderstorm_rod", "count": 1}}
+{"type": "minecraft:crafting_shaped", "category": "equipment", "pattern": ["X", "M", "R"], "key": {"X": {"item": "hyrulecreatures:thunder_wizzrobe_horn"}, "M": {"item": "minecraft:diamond"}, "R": {"item": "minecraft:blaze_rod"}}, "result": {"item": "hyrulecreatures:thunderstorm_rod", "count": 1}}
