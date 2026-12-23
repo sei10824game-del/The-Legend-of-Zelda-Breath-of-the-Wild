@@ -101,7 +101,7 @@ public class HyruleBiped extends HyruleMob {
         if (phase < 1) return;
         if (!shed()) { setAux(aux() | SHED); setNoGravity(true); playSound(SoundEvents.WITHER_BREAK_BLOCK, 2f, 0.5f); }
         LivingEntity t = getTarget(); if (t == null || isDown()) return;
-        Vec3 to = t.position().subtract(position()); double flat = Math.sqrt(to.x * to.x + to.z * to.z);
+        Vec3 to = t.position().subtract(position()).add(0, species == Species.STALLORD ? 0 : 1.5, 0); double flat = Math.sqrt(to.x * to.x + to.z * to.z);
         double in = atkKind() == AttackKind.CHARGE ? 0 : flat > 9 ? 0.18 : flat < 5 ? -0.1 : 0;
         setDeltaMovement(getDeltaMovement().multiply(0.8, 0.5, 0.8).add(flat < 0.1 ? 0 : (to.x * in - to.z * 0.06) / flat, Mth.clamp(to.y * 0.1, -0.25, 0.25), flat < 0.1 ? 0 : (to.z * in + to.x * 0.06) / flat));
         hurtMarked = true;
@@ -139,13 +139,13 @@ public class HyruleBiped extends HyruleMob {
     @Override public AttackKind defaultAttack() { return species.attack; }
     @Override public double reach() { return species.reach + (getMainHandItem().getItem() instanceof HyruleWeaponItem w && w.style == HyruleWeaponItem.Style.SPEAR ? 0.6 : 0); }
     @Override protected double stompChance() {
-        return switch (species) { case DARK_BEAST_GANON, STALLORD, EVERMEAN, GLOOM_HANDS, FLUX_CONSTRUCT, MOLDUGA, MOLDUKING, KING_BULBLIN, FYRUS, DODONGO, DARK_NUT, GUMARM, STALMASTER, KOLOKTOS, MOLDARACH, DEMISE, THE_IMPRISONED, HINOX, TALUS, GUARDIAN, STALHINOX, CALAMITY_GANON, THUNDERBLIGHT_GANON -> 0.3; case GUARDIAN_SCOUT_4 -> 0.2; case FROX -> 0.35; case CAPTAIN_CONSTRUCT -> 0.2; case MOBLIN -> 0.1; default -> 0; };
+        return switch (species) { case BELL_WARDEN, KILN_CRAB, DARK_BEAST_GANON, STALLORD, EVERMEAN, GLOOM_HANDS, FLUX_CONSTRUCT, MOLDUGA, MOLDUKING, KING_BULBLIN, FYRUS, DODONGO, DARK_NUT, GUMARM, STALMASTER, KOLOKTOS, MOLDARACH, DEMISE, THE_IMPRISONED, HINOX, TALUS, GUARDIAN, STALHINOX, CALAMITY_GANON, THUNDERBLIGHT_GANON -> 0.3; case GUARDIAN_SCOUT_4 -> 0.2; case FROX -> 0.35; case CAPTAIN_CONSTRUCT -> 0.2; case MOBLIN -> 0.1; default -> 0; };
     }
     private boolean gapCloser() { return switch (species) { case LYNEL, MOBLIN, STALMOBLIN, BOSS_BOKOBLIN, HINOX, FROX, LIZALFOS, LIZALFOS_FIRE, LIZALFOS_ICE, LIZALFOS_ELEC, DARK_LIZALFOS, GIBDO, REDEAD, DARK_BEAST_GANON, PEBBLIT -> true; default -> false; }; }
     private boolean isLizalfos() { return switch (species) { case LIZALFOS, LIZALFOS_FIRE, LIZALFOS_ICE, LIZALFOS_ELEC, DARK_LIZALFOS -> true; default -> false; }; }
     private boolean isGiant() { return switch (species) { case HINOX, STALHINOX, TALUS, FROX, MOLDUGA, MOLDUKING, DODONGO, DARK_BEAST_GANON -> true; default -> false; }; }
     @Override protected boolean canCharge() {
-        return switch (species) { case DARK_BEAST_GANON, BLIZZETA, PEBBLIT, MALICE_BOKOBLIN, MALICE_MOBLIN, MALICE_LIZALFOS, MOLDUGA, MOLDUKING, HELMASAUR, DODONGO, SHAKOMITE, ARMOS, CURSED_BOKOBLIN, TECHNO_BOKOBLIN, BOKOBLIN, HORRIBLIN, STALKOBLIN, MOBLIN, STALMOBLIN, LYNEL, THUNDERBLIGHT_GANON, FIREBLIGHT_GANON, MASTER_KOHGA -> true; default -> false; };
+        return switch (species) { case KILN_CRAB, LANTERN_RAY, DARK_BEAST_GANON, BLIZZETA, PEBBLIT, MALICE_BOKOBLIN, MALICE_MOBLIN, MALICE_LIZALFOS, MOLDUGA, MOLDUKING, HELMASAUR, DODONGO, SHAKOMITE, ARMOS, CURSED_BOKOBLIN, TECHNO_BOKOBLIN, BOKOBLIN, HORRIBLIN, STALKOBLIN, MOBLIN, STALMOBLIN, LYNEL, THUNDERBLIGHT_GANON, FIREBLIGHT_GANON, MASTER_KOHGA -> true; default -> false; };
     }
     // ---------------------------------------------------------------- Stal creatures: 1 HP, head pops off, body keeps fighting
     private java.util.UUID headId;
@@ -238,7 +238,7 @@ public class HyruleBiped extends HyruleMob {
         }
         if (species == Species.FROX && !level().isClientSide) tickVortex();
         if (species == Species.MUCKTOROK && !level().isClientSide) tickMucktorok();
-        if (species == Species.STALLORD && !level().isClientSide) tickStallord();
+        if ((species == Species.STALLORD || species == Species.STORM_ORRERY || species == Species.PAPER_REGENT) && !level().isClientSide) tickStallord();
         if (minions > 0 && tickCount % 400 == 0) minions--;
         super.aiStep();
         if (!level().isClientSide) tickBossBar();
@@ -260,7 +260,7 @@ public class HyruleBiped extends HyruleMob {
 
     // ---------------------------------------------------------------- guardians: 8 legs with own HP, beam
     public boolean isLegged() { return species == Species.GUARDIAN || species == Species.DECAYED_GUARDIAN || species == Species.CALAMITY_GANON; }
-    private boolean longShooter() { if (species == Species.LIKE_LIKE) return rank() > 0; return switch (species) { case DEMON_DRAGON, STALLORD, MUCKTOROK, BLIZZETA, MARBLED_GOHMA, COLGERA, ZANT, GANONDORF, PHANTOM_GANON, DODONGO, DIABABA, ARMOGOHMA, ARGOROK, LYNEL, HINOX, TALUS, FROX, STALHINOX, SCALDERA, THE_IMPRISONED, DEMISE, KOLOKTOS, LIZALFOS_FIRE, LIZALFOS_ICE, LIZALFOS_ELEC, MASTER_KOHGA, FIREBLIGHT_GANON, WATERBLIGHT_GANON, WINDBLIGHT_GANON, THUNDERBLIGHT_GANON -> true; default -> false; }; }
+    private boolean longShooter() { if (species == Species.LIKE_LIKE) return rank() > 0; return switch (species) { case KILN_CRAB, LOOM_SHADE, LANTERN_RAY, STORM_ORRERY, PAPER_REGENT, DEMON_DRAGON, STALLORD, MUCKTOROK, BLIZZETA, MARBLED_GOHMA, COLGERA, ZANT, GANONDORF, PHANTOM_GANON, DODONGO, DIABABA, ARMOGOHMA, ARGOROK, LYNEL, HINOX, TALUS, FROX, STALHINOX, SCALDERA, THE_IMPRISONED, DEMISE, KOLOKTOS, LIZALFOS_FIRE, LIZALFOS_ICE, LIZALFOS_ELEC, MASTER_KOHGA, FIREBLIGHT_GANON, WATERBLIGHT_GANON, WINDBLIGHT_GANON, THUNDERBLIGHT_GANON -> true; default -> false; }; }
     private boolean pureBeamer() { return switch (species) { case GUARDIAN, DECAYED_GUARDIAN, GUARDIAN_TURRET, GUARDIAN_SKYWATCHER, CALAMITY_GANON, BEAMOS -> true; default -> false; }; }
     private float[] legHp;
 
@@ -308,12 +308,13 @@ public class HyruleBiped extends HyruleMob {
         for (double x = 0; x < len; x += step) sl.sendParticles(p, a.x + dv.x * x, a.y + dv.y * x, a.z + dv.z * x, 1, 0, 0, 0, 0);
     }
 
+    private boolean isOriginal() { return switch (species) { case BELL_WARDEN, KILN_CRAB, LOOM_SHADE, LANTERN_RAY, STORM_ORRERY, PAPER_REGENT -> true; default -> false; }; }
     private boolean isBlight() { return switch (species) { case FIREBLIGHT_GANON, WATERBLIGHT_GANON, WINDBLIGHT_GANON, THUNDERBLIGHT_GANON -> true; default -> false; }; }
     /** element of the ground-targeted magic: 1 fire, 2 water, 3 lightning, 4 wind */
     private int areaElement() {
-        return switch (species) { case DEMON_KING_GANONDORF, DEMON_DRAGON, MUCKTOROK -> 7; case BLIZZETA -> 5; case QUEEN_GIBDO -> 8; case COLGERA, MOLDUGA, MOLDUKING -> 4; case REDEAD -> 8; case ZANT -> 4; case GANONDORF -> 3; case TENTALUS -> 2; case GHIRAHIM -> 4; case DEMISE -> 3; case BLIZZROBE -> 5; case THUNDER_WIZZROBE -> 3; case WATERBLIGHT_GANON -> 2; case THUNDERBLIGHT_GANON -> 3; case WINDBLIGHT_GANON -> 4; default -> 1; };
+        return switch (species) { case DEMON_KING_GANONDORF, DEMON_DRAGON, MUCKTOROK -> 7; case BLIZZETA, LANTERN_RAY -> 5; case QUEEN_GIBDO, BELL_WARDEN -> 8; case KILN_CRAB -> 1; case STORM_ORRERY -> 3; case PAPER_REGENT -> 4; case COLGERA, MOLDUGA, MOLDUKING -> 4; case REDEAD -> 8; case ZANT -> 4; case GANONDORF -> 3; case TENTALUS -> 2; case GHIRAHIM -> 4; case DEMISE -> 3; case BLIZZROBE -> 5; case THUNDER_WIZZROBE -> 3; case WATERBLIGHT_GANON -> 2; case THUNDERBLIGHT_GANON -> 3; case WINDBLIGHT_GANON -> 4; default -> 1; };
     }
-    private boolean areaUser() { return isBlight() || species == Species.DEMON_KING_GANONDORF || species == Species.DEMON_DRAGON || species == Species.MUCKTOROK && !shed() || species == Species.BLIZZETA || species == Species.QUEEN_GIBDO || species == Species.COLGERA || species == Species.MOLDUGA || species == Species.MOLDUKING || species == Species.ZANT || species == Species.GANONDORF || species == Species.FYRUS || species == Species.ARGOROK || species == Species.REDEAD || species == Species.TENTALUS || species == Species.GHIRAHIM || species == Species.DEMISE || species == Species.SCALDERA || species == Species.THE_IMPRISONED || species == Species.BLIZZROBE || species == Species.THUNDER_WIZZROBE || (species == Species.WIZZROBE && rank() == 3) || species == Species.CALAMITY_GANON || species == Species.MASTER_KOHGA; }
+    private boolean areaUser() { return isOriginal() && species != Species.LOOM_SHADE || isBlight() || species == Species.DEMON_KING_GANONDORF || species == Species.DEMON_DRAGON || species == Species.MUCKTOROK && !shed() || species == Species.BLIZZETA || species == Species.QUEEN_GIBDO || species == Species.COLGERA || species == Species.MOLDUGA || species == Species.MOLDUKING || species == Species.ZANT || species == Species.GANONDORF || species == Species.FYRUS || species == Species.ARGOROK || species == Species.REDEAD || species == Species.TENTALUS || species == Species.GHIRAHIM || species == Species.DEMISE || species == Species.SCALDERA || species == Species.THE_IMPRISONED || species == Species.BLIZZROBE || species == Species.THUNDER_WIZZROBE || (species == Species.WIZZROBE && rank() == 3) || species == Species.CALAMITY_GANON || species == Species.MASTER_KOHGA; }
 
     private void fireSea(Vec3 center, int r) {
         if (!level().getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_MOBGRIEFING)) return;
@@ -505,6 +506,7 @@ public class HyruleBiped extends HyruleMob {
             if (d > 7) return random.nextFloat() < 0.05f ? AttackKind.BEAM : d < 14 && random.nextFloat() < 0.03f ? AttackKind.CHARGE : null;
             if (random.nextFloat() < 0.08f) return AttackKind.STOMP;
         }
+        if (species == Species.BELL_WARDEN && d > 3 && d < 16 && random.nextFloat() < 0.05f) return d < 8 ? AttackKind.LEAP : AttackKind.AREA; // drops its whole weight on you, or tolls from afar
         if (species == Species.MUCKTOROK && shed()) return null;
         if (species == Species.MUCKTOROK && d < 5 && random.nextFloat() < 0.06f) return AttackKind.LEAP; // belly flop
         if (species == Species.STALLORD && shed()) return d < 14 && random.nextFloat() < 0.05f ? AttackKind.SHOOT : null;
@@ -565,6 +567,11 @@ public class HyruleBiped extends HyruleMob {
         if (species == Species.DARK_BEAST_GANON) return d instanceof net.minecraft.world.entity.projectile.SpectralArrow || proj && !front && hy > 0.3;
         if (species == Species.DEMON_DRAGON) return src.getEntity() != null && (proj ? hy > 0.75 : src.getEntity().getY() > getY(0.7)); // eyes along its back: attack from above
         if (species == Species.MORPHEEL) return proj && front && hy > 0.25 && hy < 0.75 && atkKind() != null; // the eye shows while the mouth is open
+        if (species == Species.BELL_WARDEN) return proj && hy < 0.6; // the clapper hanging below the bell
+        if (species == Species.KILN_CRAB) return isIce(src) || proj && !front && hy > 0.35; // chill the kiln, or shoot its door from behind
+        if (species == Species.LOOM_SHADE || species == Species.PAPER_REGENT) return isHeat(src) || d instanceof Shot;
+        if (species == Species.LANTERN_RAY) return proj && front && hy > 0.5; // the lantern on its lure
+        if (species == Species.STORM_ORRERY) return d instanceof Shot || shed() && proj; // rally its own bolts back, or shoot the bare core
         if (species == Species.STALLORD) return shed() && proj; // knock the flying skull down
         if (species == Species.BLIZZETA) return isHeat(src);
         if (species == Species.EVERMEAN) return isHeat(src) || src.is(net.minecraft.tags.DamageTypeTags.IS_EXPLOSION);
@@ -708,10 +715,17 @@ public class HyruleBiped extends HyruleMob {
                 }
         } else {
             boolean boom = isBoomerang(h);
-            int ty = boom ? 4 : species == Species.LIKE_LIKE ? rank() % 4 : species == Species.DEMON_DRAGON || species == Species.STALLORD ? 1 : species == Species.BLIZZETA || species == Species.MUCKTOROK ? 2 : species == Species.FIREBLIGHT_GANON || species == Species.MASTER_KOHGA || species == Species.LIZALFOS_FIRE || species == Species.DODONGO || species == Species.ARGOROK || species == Species.POE || species == Species.SCALDERA || species == Species.THE_IMPRISONED || species == Species.FROG_MAGMA ? 1 : species == Species.FROG_WATER ? 2 : species == Species.PARASPALAS || species == Species.FROG_ELEC || species == Species.FROG_DARK ? 3 : species == Species.MARBLED_GOHMA || species == Species.COLGERA || species == Species.DEMISE || species == Species.ZANT || species == Species.GANONDORF || species == Species.ARMOGOHMA ? 3 : species == Species.DIABABA ? 0 : species == Species.KOLOKTOS ? 0 : species == Species.LIZALFOS_ICE || species == Species.BLIZZROBE ? 2 : species == Species.THUNDER_WIZZROBE ? 3 : species == Species.LIZALFOS_ELEC ? 3 : species == Species.WATERBLIGHT_GANON ? 2 : species == Species.WINDBLIGHT_GANON || species == Species.THUNDERBLIGHT_GANON ? 3 : species == Species.OCTOROK || species == Species.HINOX || species == Species.STALHINOX || species == Species.TALUS || species == Species.FROX ? 0 :  new int[]{1, 2, 3, 1, 3}[rank()];
+            int ty = boom ? 4 : species == Species.LIKE_LIKE ? rank() % 4 : species == Species.STORM_ORRERY ? 3 : species == Species.KILN_CRAB || species == Species.DEMON_DRAGON || species == Species.STALLORD ? 1 : species == Species.LANTERN_RAY || species == Species.BLIZZETA || species == Species.MUCKTOROK ? 2 : species == Species.FIREBLIGHT_GANON || species == Species.MASTER_KOHGA || species == Species.LIZALFOS_FIRE || species == Species.DODONGO || species == Species.ARGOROK || species == Species.POE || species == Species.SCALDERA || species == Species.THE_IMPRISONED || species == Species.FROG_MAGMA ? 1 : species == Species.FROG_WATER ? 2 : species == Species.PARASPALAS || species == Species.FROG_ELEC || species == Species.FROG_DARK ? 3 : species == Species.MARBLED_GOHMA || species == Species.COLGERA || species == Species.DEMISE || species == Species.ZANT || species == Species.GANONDORF || species == Species.ARMOGOHMA ? 3 : species == Species.DIABABA ? 0 : species == Species.KOLOKTOS ? 0 : species == Species.LIZALFOS_ICE || species == Species.BLIZZROBE ? 2 : species == Species.THUNDER_WIZZROBE ? 3 : species == Species.LIZALFOS_ELEC ? 3 : species == Species.WATERBLIGHT_GANON ? 2 : species == Species.WINDBLIGHT_GANON || species == Species.THUNDERBLIGHT_GANON ? 3 : species == Species.OCTOROK || species == Species.HINOX || species == Species.STALHINOX || species == Species.TALUS || species == Species.FROX ? 0 :  new int[]{1, 2, 3, 1, 3}[rank()];
             Shot s = new Shot(level(), this, ty, boom ? h.copy() : new ItemStack(ModRegistry.shotItem(ty)), dmg);
             s.shoot(dx, dy + h2 * (ty == 0 ? 0.05 : 0), dz, boom ? 1.1f : 1.2f, 1f);
             level().addFreshEntity(s);
+            if (species == Species.LOOM_SHADE || species == Species.PAPER_REGENT || species == Species.STORM_ORRERY && enraged) // fan of needles / paper blades / sparks, wider once enraged
+                for (int n = enraged ? 2 : 1, i = -n; i <= n; i++) {
+                    if (i == 0) continue;
+                    Shot x = new Shot(level(), this, ty, new ItemStack(ModRegistry.shotItem(ty)), dmg * 0.6f);
+                    double cs = Math.cos(i * 0.2), sn = Math.sin(i * 0.2);
+                    x.shoot(dx * cs - dz * sn, dy + h2 * (ty == 0 ? 0.05 : 0), dx * sn + dz * cs, 1.2f, 1f); level().addFreshEntity(x);
+                }
             if (species == Species.TALUS) for (int i = -1; i <= 1; i += 2) { // detaches and hurls its arms in succession
                 Shot x = new Shot(level(), this, ty, new ItemStack(ModRegistry.shotItem(ty)), dmg);
                 double ang = i * 0.22, cs = Math.cos(ang), sn = Math.sin(ang);
@@ -774,9 +788,9 @@ public class HyruleBiped extends HyruleMob {
             case LIZALFOS, LIZALFOS_FIRE, LIZALFOS_ICE, LIZALFOS_ELEC, DARK_LIZALFOS, DINOLFOS, AERALFOS, SKULLTULA, WALL_SKULLTULA, TEKTITE, SHAKOMITE, PETIT_MOLDORM, MOLDARACH -> 1;
             case AEROCUDA, KEESE, KEESE_FIRE, KEESE_ICE, KEESE_ELEC, KEESE_DARK, KARGAROK, PEAHAT, GLEEOK, ARGOROK -> 2;
             case STALKOBLIN, STALMOBLIN, STALIZALFOS, STALHINOX, STALFOS, STALMASTER, DEATH_SWORD, STALHOUND, STALHORSE, STALLORD -> 3;
-            case PEBBLIT, TALUS, FROX, HINOX, ARMOS, BEAMOS, GUARDIAN, DECAYED_GUARDIAN, GUARDIAN_TURRET, GUARDIAN_SKYWATCHER, GUARDIAN_SCOUT_1, GUARDIAN_SCOUT_2, GUARDIAN_SCOUT_3, GUARDIAN_SCOUT_4,
+            case BELL_WARDEN, STORM_ORRERY, PEBBLIT, TALUS, FROX, HINOX, ARMOS, BEAMOS, GUARDIAN, DECAYED_GUARDIAN, GUARDIAN_TURRET, GUARDIAN_SKYWATCHER, GUARDIAN_SCOUT_1, GUARDIAN_SCOUT_2, GUARDIAN_SCOUT_3, GUARDIAN_SCOUT_4,
                  SOLDIER_CONSTRUCT, CAPTAIN_CONSTRUCT, KOLOKTOS, DARK_NUT, CALAMITY_GANON, SCALDERA, GUMARM, THE_IMPRISONED, TENTALUS, ARMOGOHMA, PARASPALAS -> 4;
-            case MALICE_BOKOBLIN, MALICE_MOBLIN, MALICE_LIZALFOS, BLIZZETA, WIZZROBE, BLIZZROBE, THUNDER_WIZZROBE, GHIRAHIM, ZANT, POE, BUBBLE_FIRE, BUBBLE_ICE, BUBBLE_DARK, PHANTOM_GANON, FIREBLIGHT_GANON, WATERBLIGHT_GANON, WINDBLIGHT_GANON, THUNDERBLIGHT_GANON -> 5;
+            case LOOM_SHADE, PAPER_REGENT, MALICE_BOKOBLIN, MALICE_MOBLIN, MALICE_LIZALFOS, BLIZZETA, WIZZROBE, BLIZZROBE, THUNDER_WIZZROBE, GHIRAHIM, ZANT, POE, BUBBLE_FIRE, BUBBLE_ICE, BUBBLE_DARK, PHANTOM_GANON, FIREBLIGHT_GANON, WATERBLIGHT_GANON, WINDBLIGHT_GANON, THUNDERBLIGHT_GANON -> 5;
             case CHUCHU, MUCKTOROK -> 6;
             case GIBDO, GIBDO_MOTH, REDEAD, YIGA_FOOTSOLDIER, YIGA_BLADEMASTER, MASTER_KOHGA -> 7;
             default -> 8;
@@ -805,11 +819,11 @@ public class HyruleBiped extends HyruleMob {
     }
     private net.minecraft.core.particles.ParticleOptions auraParticle() {
         return switch (species) {
-            case FIREBLIGHT_GANON, SCALDERA, GUMARM, BUBBLE_FIRE, LIZALFOS_FIRE, KEESE_FIRE, FYRUS, DEMISE -> ParticleTypes.FLAME;
+            case KILN_CRAB, FIREBLIGHT_GANON, SCALDERA, GUMARM, BUBBLE_FIRE, LIZALFOS_FIRE, KEESE_FIRE, FYRUS, DEMISE -> ParticleTypes.FLAME;
             case WATERBLIGHT_GANON, TENTALUS -> ParticleTypes.DRIPPING_WATER;
-            case THUNDERBLIGHT_GANON, ZANT, THUNDER_WIZZROBE, KEESE_ELEC, LIZALFOS_ELEC, TECHNO_BOKOBLIN -> ParticleTypes.ELECTRIC_SPARK;
+            case STORM_ORRERY, THUNDERBLIGHT_GANON, ZANT, THUNDER_WIZZROBE, KEESE_ELEC, LIZALFOS_ELEC, TECHNO_BOKOBLIN -> ParticleTypes.ELECTRIC_SPARK;
             case WINDBLIGHT_GANON -> ParticleTypes.CLOUD;
-            case BLIZZETA, BLIZZROBE, BUBBLE_ICE, KEESE_ICE, LIZALFOS_ICE -> ParticleTypes.SNOWFLAKE;
+            case LANTERN_RAY, BLIZZETA, BLIZZROBE, BUBBLE_ICE, KEESE_ICE, LIZALFOS_ICE -> ParticleTypes.SNOWFLAKE;
             case DARK_BEAST_GANON, DEMON_KING_GANONDORF, DEMON_DRAGON, MALICE_BOKOBLIN, MALICE_MOBLIN, MALICE_LIZALFOS, CALAMITY_GANON, SHADOW_BEAST, HORRIBLIN, CURSED_BOKOBLIN, BUBBLE_DARK, KEESE_DARK -> ParticleTypes.SMOKE;
             case POE, GHIRAHIM -> ParticleTypes.SOUL_FIRE_FLAME;
             default -> null;

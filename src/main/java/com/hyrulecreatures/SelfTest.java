@@ -18,6 +18,16 @@ public class SelfTest {
     record Aim(String name, Species s, int rank, String hand, double from, double height, boolean fire, boolean prime, boolean weak) {}
     // from: 1 = arrow comes from the front, -1 = from behind, 0 = from straight below
     static final List<Aim> AIMS = List.of(
+        new Aim("belfry clapper", Species.BELL_WARDEN, 0, null, 1, .4, false, false, true),
+        new Aim("belfry roof", Species.BELL_WARDEN, 0, null, 1, .85, false, false, false),
+        new Aim("kiln door from behind", Species.KILN_CRAB, 0, null, -1, .55, false, false, true),
+        new Aim("kiln crab front", Species.KILN_CRAB, 0, null, 1, .55, false, false, false),
+        new Aim("loom, burning arrow", Species.LOOM_SHADE, 0, null, 1, .5, true, false, true),
+        new Aim("loom, plain arrow", Species.LOOM_SHADE, 0, null, 1, .5, false, false, false),
+        new Aim("ray lantern", Species.LANTERN_RAY, 0, null, 1, .7, false, false, true),
+        new Aim("ray from behind", Species.LANTERN_RAY, 0, null, -1, .7, false, false, false),
+        new Aim("orrery behind its rings", Species.STORM_ORRERY, 0, null, 1, .5, false, false, false),
+        new Aim("paper, burning arrow", Species.PAPER_REGENT, 0, null, 1, .5, true, false, true),
         new Aim("lynel face", Species.LYNEL, 0, "lynel_sword", 1, .82, false, false, true),
         new Aim("lynel face while aiming bow", Species.LYNEL, 0, "lynel_bow", 1, .82, false, false, false),
         new Aim("lynel chest", Species.LYNEL, 0, "lynel_sword", 1, .45, false, false, false),
@@ -96,9 +106,22 @@ public class SelfTest {
         }
         if (tick < 100) return;
         if (tick == 100) clear(lv); // leftovers of an aborted run would catch the arrows
+        if (pl == null && tick <= 125) { rally(lv, o); return; }
         if (pl == null && idx < AIMS.size()) { aims(lv, o); return; }
         if (pl == null || sp >= Species.values().length) { System.out.println("SELFTEST DONE pass " + passes + " fail " + fails); done = true; if (e.getServer().isDedicatedServer()) e.getServer().halt(false); return; }
         fight(lv, pl);
+    }
+
+    /** the orrery's bolt, batted back by a player, must fly home and stun it */
+    private void rally(ServerLevel lv, BlockPos o) {
+        if (tick == 101) {
+            mob = ModRegistry.TYPES.get(Species.STORM_ORRERY).get().create(lv); mob.setPos(o.getX() + .5, o.getY(), o.getZ() + .5); mob.setNoGravity(true); mob.setNoAi(true); mob.setHealth(max = mob.getMaxHealth()); lv.addFreshEntity(mob);
+            var bolt = new Shot(lv, mob, 3, new ItemStack(ModRegistry.shotItem(3)), 10); bolt.setPos(o.getX() + .5, o.getY() + 3, o.getZ() + 9); lv.addFreshEntity(bolt);
+            var fp = net.minecraftforge.common.util.FakePlayerFactory.getMinecraft(lv);
+            check(this, bolt.hurt(lv.damageSources().playerAttack(fp), 1) && bolt.getOwner() == fp, "bolt can be batted back");
+            check(this, !bolt.hurt(lv.damageSources().playerAttack(fp), 1), "own bolt cannot be batted twice");
+        }
+        if (tick == 125) { check(this, mob.isDown() && mob.getHealth() < max, "batted bolt stuns the orrery: down=" + mob.isDown() + " hp " + max + "->" + mob.getHealth()); mob.discard(); mob = null; }
     }
 
     private void aims(ServerLevel lv, BlockPos o) {

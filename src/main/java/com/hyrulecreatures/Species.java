@@ -145,6 +145,13 @@ public enum Species {
     MORPHEEL("morpheel", 4.5f, 5.02f, 1100, 18, 0.3, 2.5, 6.0, 3.6f, AttackKind.BITE, 0f, true, new String[][]{{}, {}, {}, {}, {}}),
     STALLORD("stallord", 4.0f, 10.0f, 1100, 18, 0.14, 2.5, 7.0, 4.0f, AttackKind.SMASH, 0f, false, new String[][]{{}, {}, {}, {}, {}}),
     BLIZZETA("blizzeta", 4.25f, 5.38f, 900, 14, 0.26, 1.8, 14, 2.4f, AttackKind.SHOOT, 0f, true, new String[][]{{}, {}, {}, {}, {}}),
+    // original bosses made for this mod
+    BELL_WARDEN("bell_warden", 2.84f, 7.09f, 900, 16, 0.15, 2.5, 4.5, 3.0f, AttackKind.STOMP, 0f, false, new String[][]{{}, {}, {}, {}, {}}),
+    KILN_CRAB("kiln_crab", 2.17f, 6.11f, 800, 16, 0.2, 2.5, 4.5, 2.8f, AttackKind.SMASH, 0f, false, new String[][]{{}, {}, {}, {}, {}}),
+    LOOM_SHADE("loom_shade", 3.72f, 6.11f, 650, 14, 0.2, 1.0, 4.0, 2.4f, AttackKind.THRUST, 0.2f, false, new String[][]{{}, {}, {}, {}, {}}),
+    LANTERN_RAY("lantern_ray", 1.63f, 4.78f, 650, 14, 0.3, 1.0, 3.5, 3.0f, AttackKind.BITE, 0f, true, new String[][]{{}, {}, {}, {}, {}}),
+    STORM_ORRERY("storm_orrery", 4.5f, 6.3f, 800, 15, 0.22, 2.5, 3.5, 2.6f, AttackKind.SPIN, 0f, true, new String[][]{{}, {}, {}, {}, {}}),
+    PAPER_REGENT("paper_regent", 4.5f, 6.21f, 700, 15, 0.24, 1.0, 4.0, 2.4f, AttackKind.SLASH, 0.4f, false, new String[][]{{}, {}, {}, {}, {}}),
     HORRIBLIN("horriblin", 1.79f, 2.99f, 30, 3, 0.3, 0.4, 2.7, 1.44f, AttackKind.SLASH, 0f, false, new String[][]{
         {"boko_club", "boko_spear"}, {"spiked_boko_club", "spiked_boko_spear"}, {"dragonbone_boko_club"}, {"dragonbone_boko_spear"}, {"dragonbone_boko_club"}});
 
@@ -174,7 +181,7 @@ public enum Species {
     public boolean elemental() { return switch (this) { case CHUCHU, WIZZROBE, OCTOROK, GLEEOK, TALUS, LIKE_LIKE, PEBBLIT -> true; default -> false; }; }
     public boolean isStal() { return this == STALKOBLIN || this == STALMOBLIN || this == STALIZALFOS; }
     public boolean teleports() {
-        return switch (this) { case ZANT, GHIRAHIM, WIZZROBE, BLIZZROBE, THUNDER_WIZZROBE, FIREBLIGHT_GANON, WATERBLIGHT_GANON, WINDBLIGHT_GANON, THUNDERBLIGHT_GANON, PHANTOM_GANON, MASTER_KOHGA, YIGA_FOOTSOLDIER, YIGA_BLADEMASTER -> true; default -> false; };
+        return switch (this) { case PAPER_REGENT, ZANT, GHIRAHIM, WIZZROBE, BLIZZROBE, THUNDER_WIZZROBE, FIREBLIGHT_GANON, WATERBLIGHT_GANON, WINDBLIGHT_GANON, THUNDERBLIGHT_GANON, PHANTOM_GANON, MASTER_KOHGA, YIGA_FOOTSOLDIER, YIGA_BLADEMASTER -> true; default -> false; };
     }
 
     public static final String[] RANKS = {"red", "blue", "black", "silver", "gold"};

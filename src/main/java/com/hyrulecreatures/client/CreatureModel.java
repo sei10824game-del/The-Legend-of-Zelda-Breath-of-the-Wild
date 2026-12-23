@@ -115,6 +115,13 @@ public class CreatureModel extends EntityModel<HyruleBiped> implements ArmedMode
         if (head != null) head.visible = !(e.species.isStal() && e.headless());
         if (e.species == Species.MUCKTOROK) p.get("shedBody").visible = !e.shed();
         if (e.species == Species.STALLORD) for (String n : new String[]{"body", "rightArm", "leftArm"}) p.get(n).visible = !e.shed();
+        if (e.species == Species.STORM_ORRERY) for (String n : new String[]{"ringA", "ringB", "ringC"}) { p.get(n).visible = !e.shed(); p.get(n).yRot += age * (n.equals("ringB") ? -.05f : .035f); }
+        if (e.species == Species.PAPER_REGENT) { // courtier <-> crane
+            for (String n : new String[]{"shedRobe", "rightArm", "leftArm"}) p.get(n).visible = !e.shed();
+            for (String n : new String[]{"craneWL", "craneWR", "craneTail"}) p.get(n).visible = e.shed();
+            add("craneWL", 0, 0, Mth.sin(age * .25f) * .45f); add("craneWR", 0, 0, -Mth.sin(age * .25f) * .45f);
+        }
+        if (e.species == Species.BELL_WARDEN) add("clapper", Mth.sin(age * .12f) * .35f, 0, 0);
         if (e.species == Species.EVERMEAN && e.isClinging()) { for (String n : new String[]{"head", "rightArm", "leftArm"}) p.get(n).visible = false; return; } // just a tree
         if (e.species == Species.EVERMEAN) for (String n : new String[]{"head", "rightArm", "leftArm"}) p.get(n).visible = true;
         float lean = hunch, twist = 0, dip = 0;

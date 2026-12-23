@@ -67,7 +67,7 @@ public class Showcase {
         SHOTS.add(new Shot("hinox_STOMP_side", Species.HINOX, 0, "moblin_club", null, AttackKind.STOMP, 14, 0, false, 0));
         for (Species q : new Species[]{Species.HORRIBLIN, Species.CHUCHU}) for (String v : new String[]{"_cling", "_cling_side", "_cling_quarter"})
             SHOTS.add(new Shot(q.id + v, q, 0, null, null, null, 0, 0, false, 0));
-        for (Species q : new Species[]{Species.MUCKTOROK, Species.STALLORD}) for (String v : new String[]{"_shed", "_shed_quarter"})
+        for (Species q : new Species[]{Species.MUCKTOROK, Species.STALLORD, Species.STORM_ORRERY, Species.PAPER_REGENT}) for (String v : new String[]{"_shed", "_shed_quarter"})
             SHOTS.add(new Shot(q.id + v, q, 0, null, null, null, 0, 0, false, HyruleBiped.SHED));
         SHOTS.add(new Shot("evermean_tree", Species.EVERMEAN, 0, null, null, null, 0, 0, false, 0));
         SHOTS.add(new Shot("lynel_SMASH", Species.LYNEL, 0, "lynel_crusher", null, AttackKind.SMASH, 17, 0, false, 0));

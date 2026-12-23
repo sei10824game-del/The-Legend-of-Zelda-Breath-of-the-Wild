@@ -38,6 +38,19 @@ public class Shot extends ThrowableItemProjectile {
         } else if (tickCount > 100) discard();
     }
 
+    /** A player can bat a bolt back at whoever fired it; the shooter then takes it as the player's own hit. */
+    @Override public boolean isPickable() { return entityData.get(TYPE) != 4; }
+    @Override public float getPickRadius() { return 0.6f; }
+    @Override public boolean hurt(net.minecraft.world.damagesource.DamageSource src, float amount) {
+        if (entityData.get(TYPE) == 4 || !(src.getDirectEntity() instanceof net.minecraft.world.entity.player.Player p) || getOwner() == p) return false;
+        if (level().isClientSide) return true;
+        Entity from = getOwner();
+        Vec3 dir = from != null && from.isAlive() ? from.getBoundingBox().getCenter().subtract(position()).normalize() : p.getLookAngle();
+        setOwner(p); setDeltaMovement(dir.scale(1.6)); setNoGravity(true); hurtMarked = true; damage *= 1.5f; tickCount = 0;
+        playSound(net.minecraft.sounds.SoundEvents.PLAYER_ATTACK_SWEEP, 1f, 1.5f);
+        return true;
+    }
+
     @Override protected void onHitEntity(EntityHitResult r) {
         if (!(r.getEntity() instanceof LivingEntity e) || e == getOwner() || (e instanceof HyruleMob && !(getOwner() instanceof net.minecraft.world.entity.player.Player))) return;
         int type = entityData.get(TYPE);
