@@ -47,6 +47,7 @@ public class HyruleBiped extends HyruleMob {
     static final net.minecraft.network.syncher.EntityDataAccessor<Boolean> CLING = net.minecraft.network.syncher.SynchedEntityData.defineId(HyruleBiped.class, net.minecraft.network.syncher.EntityDataSerializers.BOOLEAN);
     @Override protected void defineSynchedData() { super.defineSynchedData(); entityData.define(CLING, false); }
     public boolean isClinging() { return entityData.get(CLING); }
+    public void debugCling() { entityData.set(CLING, true); setNoGravity(true); }
     /** Horriblin/Chuchu ambush: hangs from a ceiling or tree until a foe comes close or it is hit, then drops. */
     private boolean solid(net.minecraft.world.level.LevelReader lv, BlockPos p) { return !lv.getBlockState(p).getCollisionShape(lv, p).isEmpty(); }
     private void cling(net.minecraft.world.level.LevelReader lv) {
@@ -472,17 +473,24 @@ public class HyruleBiped extends HyruleMob {
     @Override protected boolean weakPoint(net.minecraft.world.damagesource.DamageSource src) { // Hinox: a projectile in the eye knocks it down
         var d = src.getDirectEntity();
         boolean proj = d instanceof net.minecraft.world.entity.projectile.Projectile;
-        if (species == Species.HINOX) return proj && d.getY() > getY() + getBbHeight() * 0.72;
-        if (species == Species.TALUS) return proj && d.getY() > getY() + getBbHeight() * 0.6; // ore deposit on its back/top
+        double hy = 0; boolean front = false;
+        if (proj) { // a projectile still sits at last tick's position when it hits: trace its path to the hitbox
+            Vec3 from = d.position(), hit = getBoundingBox().inflate(0.3).clip(from, from.add(d.getDeltaMovement().scale(1.5))).orElse(from);
+            hy = (hit.y - getY()) / getBbHeight();
+            front = Vec3.directionFromRotation(0, yBodyRot).dot(hit.subtract(position()).multiply(1, 0, 1).normalize()) > 0.3;
+        }
+        // heights follow the models: eye/face/ore position as a fraction of the hitbox
+        if (species == Species.HINOX) return proj && front && hy > 0.6;
+        if (species == Species.TALUS) return proj && hy > 0.74; // ore deposit on its back/top
         if (species == Species.FROX) // arrow in the eye, or a bomb going off in its mouth
-            return proj && d.getY() > getY() + getBbHeight() * 0.55 && getViewVector(1).dot(d.position().subtract(position()).normalize()) > 0.2 || src.is(net.minecraft.tags.DamageTypeTags.IS_EXPLOSION);
+            return proj && front && hy > 0.54 || src.is(net.minecraft.tags.DamageTypeTags.IS_EXPLOSION);
         if (species == Species.GLOOM_HANDS) return src.is(net.minecraft.tags.DamageTypeTags.IS_EXPLOSION);
-        if (species == Species.COLGERA && proj && d.getY() < getY() + getBbHeight() * 0.5) { // ringed spots underneath: fire melts the ice, then they can be shot
+        if (species == Species.COLGERA && proj && hy < 0.35) { // ringed spots underneath: fire melts the ice, then they can be shot
             if (cooled > 0) return true;
             if (isHeat(src)) { cooled = 300; playSound(SoundEvents.GLASS_BREAK, 3f, 0.7f); }
             return false;
         }
-        if (species == Species.LYNEL) return proj && !(getMainHandItem().getItem() instanceof HyruleBowItem) && d.getY() > getY() + getBbHeight() * 0.75; // arrow to the face; immune while aiming its own bow
+        if (species == Species.LYNEL) return proj && front && hy > 0.68 && !(getMainHandItem().getItem() instanceof HyruleBowItem); // arrow to the face; immune while aiming its own bow
         // Like Like falls over, exposing its tongue, when hit with fire or lightning (IGN tips)
         return species == Species.LIKE_LIKE
             && (src.is(net.minecraft.tags.DamageTypeTags.IS_FIRE) || src.is(net.minecraft.tags.DamageTypeTags.IS_LIGHTNING)

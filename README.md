@@ -15,6 +15,7 @@ Bokoblin, Moblin, Lizalfos, Keese, Hinox (rock throw), Talus (rock throw), Gibdo
 - Per-species moves: Lynel gallop trample / rear-up, giant stomp shockwave, Moblin rush slow, Gibdo grab, Lizalfos tail launch; roar telegraph.
 - Weak points/ambushes: Talus ore, Hinox/Frox eye (or a bomb), Lynel face (not while it aims a bow), Colgera's underside after melting the ice with fire, Gibdo brittle under fire/lightning, Like Like fire, Gloom Hands explosions (their defeat calls Phantom Ganon), Horriblin/Chuchu ceiling ambush. Igneo/Frost Talus burn/freeze whoever touches them until cooled/thawed.
 - Every weapon has its own shaped recipe; `gen_assets.py` asserts that no two share a grid.
+- Self test: `./gradlew runServer -Pselftest=` crafts all weapons and shoots every weak point with real arrows (hits and misses); `./gradlew runClient -Pselftest=` (or `=lynel,frox`) puts a real player in iron armour in front of each creature and prints hits and damage. A single creature hit never takes more than 80% of a player's max health.
 - Visual check: `-Pshowcase` writes poses, face close-ups (`*_face.png`) and side shots into `run/screenshots`.
 ## TODO
 Hand-painted textures, dedicated sounds, 3D weapon models, Zonai weapon effects, gameplay balance pass.

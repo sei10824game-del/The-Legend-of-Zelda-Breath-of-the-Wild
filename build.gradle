@@ -68,6 +68,7 @@ minecraft {
             // "REGISTRIES": For firing of registry events.
             // "REGISTRYDUMP": For getting the contents of all registries.
             property 'forge.logging.markers', 'REGISTRIES'
+            if (project.hasProperty('selftest')) property 'hc.selftest', project.property('selftest').toString() // (-Pselftest=lynel,frox limits the fights) dev only: recipes, weak points, damage to a player
 
             // Recommended logging level for the console
             // You can set various levels here.
@@ -88,6 +89,7 @@ minecraft {
                 args '--quickPlaySingleplayer', 'showcase'
                 property 'hc.beam', project.property('beam').toString()
             }
+            if (project.hasProperty('selftest')) args '--quickPlaySingleplayer', 'showcase' // with a player: also measures damage taken
             if (project.hasProperty('showcase')) { // dev only: screenshot every creature/pose into run/screenshots
                 args '--quickPlaySingleplayer', 'showcase'
                 property 'hc.showcase', 'true'

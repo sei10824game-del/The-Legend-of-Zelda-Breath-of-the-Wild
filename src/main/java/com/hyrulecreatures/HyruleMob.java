@@ -184,7 +184,8 @@ public abstract class HyruleMob extends Monster {
         if ((a == AttackKind.MULTI) && (t == 12 || t == 18 || t == 24)) lunge(0.3);
         if (a == AttackKind.LEAP && t == a.windup && tg != null) {
             Vec3 dir = tg.position().subtract(position()).multiply(1, 0, 1).normalize();
-            setDeltaMovement(dir.x * 0.8, 0.55, dir.z * 0.8); hurtMarked = true;
+            setDeltaMovement(dir.x * 0.8, isNoGravity() ? (tg.getY() - getY()) * 0.15 : 0.55, dir.z * 0.8); // fliers have no gravity to bring them back: dive instead
+            hurtMarked = true;
         }
         if (a == AttackKind.CHARGE && t >= a.windup && t < a.windup + 20) {
             Vec3 f = Vec3.directionFromRotation(0, getYRot());
@@ -270,6 +271,8 @@ public abstract class HyruleMob extends Monster {
             }
             if (ranged() && los && d2 < reach * reach * 0.6) { getNavigation().stop(); return; }
             if (--repath <= 0) { getNavigation().moveTo(t, 1.15); repath = 4 + random.nextInt(7); }
+            // pathfinding calls itself done up to a block short, which left short-armed creatures standing just out of reach
+            if (los && getNavigation().isDone() && gapTo(t) > bodyReach(reach()) * 0.8 && gapTo(t) < bodyReach(reach()) + 3) getMoveControl().setWantedPosition(t.getX(), t.getY(), t.getZ(), 1.15);
         }
     }
 }

@@ -29,5 +29,6 @@ public class HyruleCreatures {
                 Monster::checkMonsterSpawnRules, SpawnPlacementRegisterEvent.Operation.OR)));
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new FactionEvents());
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new FusionEvents());
+        if (System.getProperty("hc.selftest") != null) net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new SelfTest());
     }
 }

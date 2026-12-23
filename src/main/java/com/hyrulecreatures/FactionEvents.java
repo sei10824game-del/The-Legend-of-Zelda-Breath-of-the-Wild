@@ -10,6 +10,13 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 /** Every non-mod mob becomes hostile to our creatures (and fights back with melee if it has no attack goal). */
 public class FactionEvents {
+    /** No creature may take a player from full health to dead in one blow (measured: beams dealt 39 through full iron); armour is already applied here. */
+    @SubscribeEvent
+    public void onPlayerDamaged(net.minecraftforge.event.entity.living.LivingDamageEvent e) {
+        if (e.getEntity() instanceof net.minecraft.world.entity.player.Player p && e.getSource().getEntity() instanceof HyruleMob)
+            e.setAmount(Math.min(e.getAmount(), p.getMaxHealth() * 0.8f));
+    }
+
     @SubscribeEvent
     public void onJoin(EntityJoinLevelEvent e) {
         if (e.getLevel().isClientSide() || !(e.getEntity() instanceof Mob m) || m instanceof HyruleMob) return;
