@@ -67,6 +67,9 @@ public class Showcase {
         SHOTS.add(new Shot("hinox_STOMP_side", Species.HINOX, 0, "moblin_club", null, AttackKind.STOMP, 14, 0, false, 0));
         for (Species q : new Species[]{Species.HORRIBLIN, Species.CHUCHU}) for (String v : new String[]{"_cling", "_cling_side", "_cling_quarter"})
             SHOTS.add(new Shot(q.id + v, q, 0, null, null, null, 0, 0, false, 0));
+        for (Species q : new Species[]{Species.MUCKTOROK, Species.STALLORD}) for (String v : new String[]{"_shed", "_shed_quarter"})
+            SHOTS.add(new Shot(q.id + v, q, 0, null, null, null, 0, 0, false, HyruleBiped.SHED));
+        SHOTS.add(new Shot("evermean_tree", Species.EVERMEAN, 0, null, null, null, 0, 0, false, 0));
         SHOTS.add(new Shot("lynel_SMASH", Species.LYNEL, 0, "lynel_crusher", null, AttackKind.SMASH, 17, 0, false, 0));
     }
 
@@ -150,6 +153,7 @@ public class Showcase {
             net.minecraft.core.BlockPos c0 = net.minecraft.core.BlockPos.containing(p.x, p.y + 6, p.z + dist);
             for (var b : net.minecraft.core.BlockPos.betweenClosed(c0.offset(-3, 0, -3), c0.offset(3, 0, 3)))
                 lv.setBlock(b, (cling ? net.minecraft.world.level.block.Blocks.STONE : net.minecraft.world.level.block.Blocks.AIR).defaultBlockState(), 18);
+            if (sh.name().endsWith("_tree")) m.debugCling();
             if (cling) { m.debugCling(); m.setPos(p.x, c0.getY() - m.getBbHeight(), p.z + dist); m.setOldPosAndRot(); }
             lv.putNonPlayerEntity(9000 + idx, m);
             cur = m;

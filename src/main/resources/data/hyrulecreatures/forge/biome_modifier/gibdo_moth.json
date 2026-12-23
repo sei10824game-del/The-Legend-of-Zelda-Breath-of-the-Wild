@@ -1,0 +1,1 @@
+{"type": "forge:add_spawns", "biomes": "#hyrulecreatures:desert", "spawners": {"type": "hyrulecreatures:gibdo_moth", "weight": 5, "minCount": 1, "maxCount": 2}}

@@ -131,6 +131,20 @@ public enum Species {
     FLUX_CONSTRUCT("flux_construct", 2.0f, 4.4f, 500, 14, 0.2, 2.5, 3.6, 2.4f, AttackKind.SMASH, 0.2f, false, new String[][]{{}, {}, {}, {}, {}}),
     SEIZED_CONSTRUCT("seized_construct", 1.2f, 3.71f, 220, 12, 0.24, 1.5, 3.0, 1.8f, AttackKind.SLASH, 0.0f, false, new String[][]{{"royal_broadsword"}, {"royal_broadsword"}, {"royal_broadsword"}, {"royal_broadsword"}, {"royal_broadsword"}}),
     BOSS_BOKOBLIN("boss_bokoblin", 2.14f, 4.74f, 250, 16, 0.26, 1.8, 3.6, 2.3f, AttackKind.SMASH, 0.2f, false, new String[][]{{"boss_bokoblin_club"}, {"boss_bokoblin_club"}, {"boss_bokoblin_club"}, {"boss_bokoblin_club"}, {"boss_bokoblin_club"}}),
+    MALICE_BOKOBLIN("malice_bokoblin", 1.4f, 1.36f, 30, 4, 0.34, 0.4, 2.4, 1.5f, AttackKind.BITE, 0f, true, new String[][]{{}, {}, {}, {}, {}}),
+    MALICE_MOBLIN("malice_moblin", 1.4f, 1.86f, 30, 6, 0.32, 0.6, 2.6, 1.8f, AttackKind.BITE, 0f, true, new String[][]{{}, {}, {}, {}, {}}),
+    MALICE_LIZALFOS("malice_lizalfos", 1.4f, 1.36f, 30, 5, 0.38, 0.4, 2.5, 1.6f, AttackKind.BITE, 0f, true, new String[][]{{}, {}, {}, {}, {}}),
+    PEBBLIT("pebblit", 1.0f, 1.0f, 30, 5, 0.26, 0.6, 2.0, 1.1f, AttackKind.SMASH, 0f, false, new String[][]{{}, {}, {}, {}, {}}),
+    EVERMEAN("evermean", 3.11f, 6.79f, 90, 9, 0.24, 1.2, 3.4, 2.0f, AttackKind.SMASH, 0f, false, new String[][]{{}, {}, {}, {}, {}}),
+    AEROCUDA("aerocuda", 3.69f, 1.7f, 35, 5, 0.42, 0.4, 2.6, 1.7f, AttackKind.BITE, 0f, true, new String[][]{{}, {}, {}, {}, {}}),
+    GIBDO_MOTH("gibdo_moth", 1.0f, 3.29f, 45, 6, 0.32, 0.4, 2.7, 1.5f, AttackKind.SLASH, 0f, true, new String[][]{{}, {}, {}, {}, {}}),
+    DARK_BEAST_GANON("dark_beast_ganon", 5.5f, 11.0f, 2000, 24, 0.3, 3.5, 6.5, 5.0f, AttackKind.SMASH, 0f, false, new String[][]{{}, {}, {}, {}, {}}),
+    DEMON_KING_GANONDORF("demon_king_ganondorf", 1.61f, 4.95f, 1500, 20, 0.32, 2.5, 4.6, 2.4f, AttackKind.SLASH, 0f, false, new String[][]{{"ganon_sword"}, {"ganon_sword"}, {"ganon_sword"}, {"ganon_sword"}, {"ganon_sword"}}),
+    DEMON_DRAGON("demon_dragon", 4.44f, 7.37f, 2500, 24, 0.3, 3.0, 16, 4.5f, AttackKind.SHOOT, 0f, true, new String[][]{{}, {}, {}, {}, {}}),
+    MUCKTOROK("mucktorok", 1.12f, 2.23f, 600, 11, 0.32, 1.2, 3.6, 1.6f, AttackKind.BITE, 0f, false, new String[][]{{}, {}, {}, {}, {}}),
+    MORPHEEL("morpheel", 4.5f, 5.02f, 1100, 18, 0.3, 2.5, 6.0, 3.6f, AttackKind.BITE, 0f, true, new String[][]{{}, {}, {}, {}, {}}),
+    STALLORD("stallord", 4.0f, 10.0f, 1100, 18, 0.14, 2.5, 7.0, 4.0f, AttackKind.SMASH, 0f, false, new String[][]{{}, {}, {}, {}, {}}),
+    BLIZZETA("blizzeta", 4.25f, 5.38f, 900, 14, 0.26, 1.8, 14, 2.4f, AttackKind.SHOOT, 0f, true, new String[][]{{}, {}, {}, {}, {}}),
     HORRIBLIN("horriblin", 1.79f, 2.99f, 30, 3, 0.3, 0.4, 2.7, 1.44f, AttackKind.SLASH, 0f, false, new String[][]{
         {"boko_club", "boko_spear"}, {"spiked_boko_club", "spiked_boko_spear"}, {"dragonbone_boko_club"}, {"dragonbone_boko_spear"}, {"dragonbone_boko_club"}});
 
@@ -150,14 +164,14 @@ public enum Species {
     /** Highest colour/element variant that exists in the original games (0 = no variants). */
     public int maxRank() {
         return switch (this) {
-            case BOKOBLIN, MOBLIN, LIZALFOS, LYNEL, TALUS, OCTOROK -> 4;
-            case SOLDIER_CONSTRUCT, CAPTAIN_CONSTRUCT, CHUCHU, GLEEOK -> 3;
-            case HINOX, WIZZROBE, FROX -> 2;
+            case BOKOBLIN, MOBLIN, LIZALFOS, LYNEL, TALUS, OCTOROK, LIKE_LIKE -> 4;
+            case SOLDIER_CONSTRUCT, CAPTAIN_CONSTRUCT, CHUCHU, GLEEOK, HORRIBLIN -> 3;
+            case HINOX, WIZZROBE, FROX, BOSS_BOKOBLIN, FLUX_CONSTRUCT, PEBBLIT -> 2;
             default -> 0; };
     }
     public boolean hasRanks() { return maxRank() > 0; }
     /** Variants are elements/kinds, not strength tiers: same HP and damage, equal odds. */
-    public boolean elemental() { return switch (this) { case CHUCHU, WIZZROBE, OCTOROK, GLEEOK, TALUS -> true; default -> false; }; }
+    public boolean elemental() { return switch (this) { case CHUCHU, WIZZROBE, OCTOROK, GLEEOK, TALUS, LIKE_LIKE, PEBBLIT -> true; default -> false; }; }
     public boolean isStal() { return this == STALKOBLIN || this == STALMOBLIN || this == STALIZALFOS; }
     public boolean teleports() {
         return switch (this) { case ZANT, GHIRAHIM, WIZZROBE, BLIZZROBE, THUNDER_WIZZROBE, FIREBLIGHT_GANON, WATERBLIGHT_GANON, WINDBLIGHT_GANON, THUNDERBLIGHT_GANON, PHANTOM_GANON, MASTER_KOHGA, YIGA_FOOTSOLDIER, YIGA_BLADEMASTER -> true; default -> false; };

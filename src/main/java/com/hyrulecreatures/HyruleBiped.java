@@ -59,7 +59,7 @@ public class HyruleBiped extends HyruleMob {
     }
     /** Igneo (rank 3) and Frost (rank 4) Talus hurt whoever touches them; the opposite element neutralises the body for a while. */
     private int cooled;
-    private int talusElement() { return species == Species.TALUS && cooled <= 0 ? rank() == 3 ? 1 : rank() == 4 ? 2 : 0 : 0; }
+    private int talusElement() { if (species == Species.PEBBLIT) return cooled <= 0 ? rank() : 0; return species == Species.TALUS && cooled <= 0 ? rank() == 3 ? 1 : rank() == 4 ? 2 : 0 : 0; }
     private static void ignite(LivingEntity e, int el) {
         if (el == 1) e.setSecondsOnFire(4);
         if (el == 2) { e.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 100, 2)); e.setTicksFrozen(e.getTicksRequiredToFreeze() + 80); }
@@ -79,6 +79,36 @@ public class HyruleBiped extends HyruleMob {
             if (level() instanceof ServerLevel sl) sl.sendParticles(ParticleTypes.CLOUD, getX(), getY(0.5), getZ(), 40, getBbWidth() * 0.5, getBbHeight() * 0.4, getBbWidth() * 0.5, 0.08);
         } else if (el > 0 && src.getDirectEntity() instanceof LivingEntity le && le == src.getEntity()) ignite(le, el);
     }
+    /** Hides the parts called "shed*" on the client: Mucktorok's sludge shark, Stallord's torso. */
+    public static final int SHED = 256;
+    public boolean shed() { return (aux() & SHED) != 0; }
+    private float sludge;
+    private void washSludge() {
+        sludge = 0; cooled = 240; setAux(aux() | SHED); playSound(SoundEvents.SLIME_SQUISH, 2f, 0.6f);
+        if (level() instanceof ServerLevel sl) sl.sendParticles(ParticleTypes.SPLASH, getX(), getY(0.5), getZ(), 80, 1, 0.8, 1, 0.2);
+    }
+    private void tickMucktorok() {
+        if (shed()) {
+            if (cooled <= 0) { setAux(aux() & ~SHED); playSound(SoundEvents.SLIME_SQUISH, 2f, 0.4f); return; }
+            if (getTarget() != null && tickCount % 10 == 0 && atkKind() == null) { // helpless without it: runs
+                Vec3 to = net.minecraft.world.entity.ai.util.DefaultRandomPos.getPosAway(this, 14, 5, getTarget().position());
+                if (to != null) getNavigation().moveTo(to.x, to.y, to.z, 1.5);
+            }
+        } else if (tickCount % 2 == 0 && (isInWaterOrRain() || !level().getEntitiesOfClass(net.minecraft.world.entity.projectile.ThrownPotion.class, getBoundingBox().inflate(2.5)).isEmpty())) washSludge();
+    }
+    /** Second half of the fight: the skull tears loose and flies around spitting fire. */
+    private void tickStallord() {
+        if (phase < 1) return;
+        if (!shed()) { setAux(aux() | SHED); setNoGravity(true); playSound(SoundEvents.WITHER_BREAK_BLOCK, 2f, 0.5f); }
+        LivingEntity t = getTarget(); if (t == null || isDown()) return;
+        Vec3 to = t.position().subtract(position()); double flat = Math.sqrt(to.x * to.x + to.z * to.z);
+        double in = atkKind() == AttackKind.CHARGE ? 0 : flat > 9 ? 0.18 : flat < 5 ? -0.1 : 0;
+        setDeltaMovement(getDeltaMovement().multiply(0.8, 0.5, 0.8).add(flat < 0.1 ? 0 : (to.x * in - to.z * 0.06) / flat, Mth.clamp(to.y * 0.1, -0.25, 0.25), flat < 0.1 ? 0 : (to.z * in + to.x * 0.06) / flat));
+        hurtMarked = true;
+    }
+    @Override public net.minecraft.world.phys.AABB getBoundingBoxForCulling() { // long bodies reach far outside the hitbox
+        return switch (species) { case DEMON_DRAGON, MORPHEEL, COLGERA, ARGOROK, GLEEOK, MOLDUGA, MOLDUKING, DARK_BEAST_GANON -> getBoundingBox().inflate(species.scale * 6); default -> super.getBoundingBoxForCulling(); };
+    }
     /** Gibdo: fire or lightning turns the hide white and brittle for a few seconds; otherwise it shrugs off blows. */
     private int brittle;
     private void drop(@Nullable LivingEntity foe) {
@@ -89,6 +119,10 @@ public class HyruleBiped extends HyruleMob {
     private void tickCling() {
         setDeltaMovement(Vec3.ZERO);
         if (tickCount % 5 != 0) return;
+        if (species == Species.EVERMEAN) { // passes for a tree until someone walks up to it
+            for (LivingEntity e : level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(4, 1, 4), HyruleMob::isFoe)) if (canAttack(e) && hasLineOfSight(e)) { drop(e); return; }
+            return;
+        }
         if (!solid(level(), BlockPos.containing(getX(), getY() + getBbHeight() + 0.2, getZ()))) { drop(null); return; } // support was broken
         for (LivingEntity e : level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(6, 9, 6), HyruleMob::isFoe))
             if (canAttack(e) && e.getY() < getY() + 1 && hasLineOfSight(e)) { drop(e); return; }
@@ -105,13 +139,13 @@ public class HyruleBiped extends HyruleMob {
     @Override public AttackKind defaultAttack() { return species.attack; }
     @Override public double reach() { return species.reach + (getMainHandItem().getItem() instanceof HyruleWeaponItem w && w.style == HyruleWeaponItem.Style.SPEAR ? 0.6 : 0); }
     @Override protected double stompChance() {
-        return switch (species) { case GLOOM_HANDS, FLUX_CONSTRUCT, MOLDUGA, MOLDUKING, KING_BULBLIN, FYRUS, DODONGO, DARK_NUT, GUMARM, STALMASTER, KOLOKTOS, MOLDARACH, DEMISE, THE_IMPRISONED, HINOX, TALUS, GUARDIAN, STALHINOX, CALAMITY_GANON, THUNDERBLIGHT_GANON -> 0.3; case GUARDIAN_SCOUT_4 -> 0.2; case FROX -> 0.35; case CAPTAIN_CONSTRUCT -> 0.2; case MOBLIN -> 0.1; default -> 0; };
+        return switch (species) { case DARK_BEAST_GANON, STALLORD, EVERMEAN, GLOOM_HANDS, FLUX_CONSTRUCT, MOLDUGA, MOLDUKING, KING_BULBLIN, FYRUS, DODONGO, DARK_NUT, GUMARM, STALMASTER, KOLOKTOS, MOLDARACH, DEMISE, THE_IMPRISONED, HINOX, TALUS, GUARDIAN, STALHINOX, CALAMITY_GANON, THUNDERBLIGHT_GANON -> 0.3; case GUARDIAN_SCOUT_4 -> 0.2; case FROX -> 0.35; case CAPTAIN_CONSTRUCT -> 0.2; case MOBLIN -> 0.1; default -> 0; };
     }
-    private boolean gapCloser() { return switch (species) { case LYNEL, MOBLIN, STALMOBLIN, BOSS_BOKOBLIN, HINOX, FROX, LIZALFOS, LIZALFOS_FIRE, LIZALFOS_ICE, LIZALFOS_ELEC, DARK_LIZALFOS, GIBDO, REDEAD -> true; default -> false; }; }
+    private boolean gapCloser() { return switch (species) { case LYNEL, MOBLIN, STALMOBLIN, BOSS_BOKOBLIN, HINOX, FROX, LIZALFOS, LIZALFOS_FIRE, LIZALFOS_ICE, LIZALFOS_ELEC, DARK_LIZALFOS, GIBDO, REDEAD, DARK_BEAST_GANON, PEBBLIT -> true; default -> false; }; }
     private boolean isLizalfos() { return switch (species) { case LIZALFOS, LIZALFOS_FIRE, LIZALFOS_ICE, LIZALFOS_ELEC, DARK_LIZALFOS -> true; default -> false; }; }
-    private boolean isGiant() { return switch (species) { case HINOX, STALHINOX, TALUS, FROX, MOLDUGA, MOLDUKING, DODONGO -> true; default -> false; }; }
+    private boolean isGiant() { return switch (species) { case HINOX, STALHINOX, TALUS, FROX, MOLDUGA, MOLDUKING, DODONGO, DARK_BEAST_GANON -> true; default -> false; }; }
     @Override protected boolean canCharge() {
-        return switch (species) { case MOLDUGA, MOLDUKING, HELMASAUR, DODONGO, SHAKOMITE, ARMOS, CURSED_BOKOBLIN, TECHNO_BOKOBLIN, BOKOBLIN, HORRIBLIN, STALKOBLIN, MOBLIN, STALMOBLIN, LYNEL, THUNDERBLIGHT_GANON, FIREBLIGHT_GANON, MASTER_KOHGA -> true; default -> false; };
+        return switch (species) { case DARK_BEAST_GANON, BLIZZETA, PEBBLIT, MALICE_BOKOBLIN, MALICE_MOBLIN, MALICE_LIZALFOS, MOLDUGA, MOLDUKING, HELMASAUR, DODONGO, SHAKOMITE, ARMOS, CURSED_BOKOBLIN, TECHNO_BOKOBLIN, BOKOBLIN, HORRIBLIN, STALKOBLIN, MOBLIN, STALMOBLIN, LYNEL, THUNDERBLIGHT_GANON, FIREBLIGHT_GANON, MASTER_KOHGA -> true; default -> false; };
     }
     // ---------------------------------------------------------------- Stal creatures: 1 HP, head pops off, body keeps fighting
     private java.util.UUID headId;
@@ -166,7 +200,7 @@ public class HyruleBiped extends HyruleMob {
     }
     @Override public void remove(Entity.RemovalReason r) { if (bar != null) bar.removeAllPlayers(); super.remove(r); }
     private ItemStack altWeapon = ItemStack.EMPTY; // Yiga carry a blade AND a bow and swap by distance
-    private boolean dualBow() { return species == Species.YIGA_FOOTSOLDIER || species == Species.YIGA_BLADEMASTER || species == Species.MASTER_KOHGA; }
+    private boolean dualBow() { return species == Species.YIGA_FOOTSOLDIER || species == Species.YIGA_BLADEMASTER || species == Species.MASTER_KOHGA || species == Species.DEMON_KING_GANONDORF; }
     private void swapWeapons() { ItemStack m = getMainHandItem(); setItemSlot(EquipmentSlot.MAINHAND, altWeapon); altWeapon = m; }
     private boolean enraged;
     private int phase, phaseLock;
@@ -179,6 +213,10 @@ public class HyruleBiped extends HyruleMob {
         playSound(SoundEvents.ENDER_DRAGON_GROWL, 2.5f, p == 1 ? 0.8f : 0.6f);
         if (bar != null) bar.setColor(p == 1 ? net.minecraft.world.BossEvent.BossBarColor.PURPLE : net.minecraft.world.BossEvent.BossBarColor.WHITE);
         if (!(level() instanceof ServerLevel sl)) return;
+        if (species == Species.DEMON_KING_GANONDORF && p == 1) for (int i = -1; i <= 1; i += 2) { // splits off phantoms
+            HyruleBiped g = ModRegistry.TYPES.get(Species.PHANTOM_GANON).get().create(sl);
+            if (g != null) { g.moveTo(getX() + i * 4, getY(), getZ(), getYRot(), 0); g.finalizeSpawn(sl, sl.getCurrentDifficultyAt(blockPosition()), MobSpawnType.EVENT, null, null); g.setTarget(getTarget()); sl.addFreshEntity(g); }
+        }
         double r = 7 + p * 2;
         for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(r), HyruleMob::isFoe)) {
             e.hurt(damageSources().mobAttack(this), (float) getAttributeValue(Attributes.ATTACK_DAMAGE) * 0.5f);
@@ -199,6 +237,8 @@ public class HyruleBiped extends HyruleMob {
             if (el > 0) fs.sendParticles(el == 1 ? ParticleTypes.FLAME : ParticleTypes.SNOWFLAKE, getX(), getY(0.6), getZ(), 4, getBbWidth() * 0.4, getBbHeight() * 0.3, getBbWidth() * 0.4, 0.01);
         }
         if (species == Species.FROX && !level().isClientSide) tickVortex();
+        if (species == Species.MUCKTOROK && !level().isClientSide) tickMucktorok();
+        if (species == Species.STALLORD && !level().isClientSide) tickStallord();
         if (minions > 0 && tickCount % 400 == 0) minions--;
         super.aiStep();
         if (!level().isClientSide) tickBossBar();
@@ -220,7 +260,7 @@ public class HyruleBiped extends HyruleMob {
 
     // ---------------------------------------------------------------- guardians: 8 legs with own HP, beam
     public boolean isLegged() { return species == Species.GUARDIAN || species == Species.DECAYED_GUARDIAN || species == Species.CALAMITY_GANON; }
-    private boolean longShooter() { return switch (species) { case MARBLED_GOHMA, COLGERA, ZANT, GANONDORF, PHANTOM_GANON, DODONGO, DIABABA, ARMOGOHMA, ARGOROK, LYNEL, HINOX, TALUS, FROX, STALHINOX, SCALDERA, THE_IMPRISONED, DEMISE, KOLOKTOS, LIZALFOS_FIRE, LIZALFOS_ICE, LIZALFOS_ELEC, MASTER_KOHGA, FIREBLIGHT_GANON, WATERBLIGHT_GANON, WINDBLIGHT_GANON, THUNDERBLIGHT_GANON -> true; default -> false; }; }
+    private boolean longShooter() { if (species == Species.LIKE_LIKE) return rank() > 0; return switch (species) { case DEMON_DRAGON, STALLORD, MUCKTOROK, BLIZZETA, MARBLED_GOHMA, COLGERA, ZANT, GANONDORF, PHANTOM_GANON, DODONGO, DIABABA, ARMOGOHMA, ARGOROK, LYNEL, HINOX, TALUS, FROX, STALHINOX, SCALDERA, THE_IMPRISONED, DEMISE, KOLOKTOS, LIZALFOS_FIRE, LIZALFOS_ICE, LIZALFOS_ELEC, MASTER_KOHGA, FIREBLIGHT_GANON, WATERBLIGHT_GANON, WINDBLIGHT_GANON, THUNDERBLIGHT_GANON -> true; default -> false; }; }
     private boolean pureBeamer() { return switch (species) { case GUARDIAN, DECAYED_GUARDIAN, GUARDIAN_TURRET, GUARDIAN_SKYWATCHER, CALAMITY_GANON, BEAMOS -> true; default -> false; }; }
     private float[] legHp;
 
@@ -271,9 +311,9 @@ public class HyruleBiped extends HyruleMob {
     private boolean isBlight() { return switch (species) { case FIREBLIGHT_GANON, WATERBLIGHT_GANON, WINDBLIGHT_GANON, THUNDERBLIGHT_GANON -> true; default -> false; }; }
     /** element of the ground-targeted magic: 1 fire, 2 water, 3 lightning, 4 wind */
     private int areaElement() {
-        return switch (species) { case QUEEN_GIBDO -> 8; case COLGERA, MOLDUGA, MOLDUKING -> 4; case REDEAD -> 8; case ZANT -> 4; case GANONDORF -> 3; case TENTALUS -> 2; case GHIRAHIM -> 4; case DEMISE -> 3; case BLIZZROBE -> 5; case THUNDER_WIZZROBE -> 3; case WATERBLIGHT_GANON -> 2; case THUNDERBLIGHT_GANON -> 3; case WINDBLIGHT_GANON -> 4; default -> 1; };
+        return switch (species) { case DEMON_KING_GANONDORF, DEMON_DRAGON, MUCKTOROK -> 7; case BLIZZETA -> 5; case QUEEN_GIBDO -> 8; case COLGERA, MOLDUGA, MOLDUKING -> 4; case REDEAD -> 8; case ZANT -> 4; case GANONDORF -> 3; case TENTALUS -> 2; case GHIRAHIM -> 4; case DEMISE -> 3; case BLIZZROBE -> 5; case THUNDER_WIZZROBE -> 3; case WATERBLIGHT_GANON -> 2; case THUNDERBLIGHT_GANON -> 3; case WINDBLIGHT_GANON -> 4; default -> 1; };
     }
-    private boolean areaUser() { return isBlight() || species == Species.QUEEN_GIBDO || species == Species.COLGERA || species == Species.MOLDUGA || species == Species.MOLDUKING || species == Species.ZANT || species == Species.GANONDORF || species == Species.FYRUS || species == Species.ARGOROK || species == Species.REDEAD || species == Species.TENTALUS || species == Species.GHIRAHIM || species == Species.DEMISE || species == Species.SCALDERA || species == Species.THE_IMPRISONED || species == Species.BLIZZROBE || species == Species.THUNDER_WIZZROBE || (species == Species.WIZZROBE && rank() == 3) || species == Species.CALAMITY_GANON || species == Species.MASTER_KOHGA; }
+    private boolean areaUser() { return isBlight() || species == Species.DEMON_KING_GANONDORF || species == Species.DEMON_DRAGON || species == Species.MUCKTOROK && !shed() || species == Species.BLIZZETA || species == Species.QUEEN_GIBDO || species == Species.COLGERA || species == Species.MOLDUGA || species == Species.MOLDUKING || species == Species.ZANT || species == Species.GANONDORF || species == Species.FYRUS || species == Species.ARGOROK || species == Species.REDEAD || species == Species.TENTALUS || species == Species.GHIRAHIM || species == Species.DEMISE || species == Species.SCALDERA || species == Species.THE_IMPRISONED || species == Species.BLIZZROBE || species == Species.THUNDER_WIZZROBE || (species == Species.WIZZROBE && rank() == 3) || species == Species.CALAMITY_GANON || species == Species.MASTER_KOHGA; }
 
     private void fireSea(Vec3 center, int r) {
         if (!level().getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_MOBGRIEFING)) return;
@@ -292,7 +332,7 @@ public class HyruleBiped extends HyruleMob {
     private void areaTick(ServerLevel sl, AttackKind a, int t) {
         if (aim == null) return;
         int el = areaElement();
-        org.joml.Vector3f col = switch (el) { case 8 -> new org.joml.Vector3f(0.7f, 0.9f, 0.7f); case 5 -> new org.joml.Vector3f(0.6f, 0.9f, 1f); case 2 -> new org.joml.Vector3f(0.2f, 0.5f, 1f); case 3 -> new org.joml.Vector3f(1f, 1f, 0.2f); case 4 -> new org.joml.Vector3f(0.6f, 1f, 0.7f); default -> new org.joml.Vector3f(1f, 0.35f, 0.05f); };
+        org.joml.Vector3f col = switch (el) { case 7 -> new org.joml.Vector3f(0.7f, 0.05f, 0.2f); case 8 -> new org.joml.Vector3f(0.7f, 0.9f, 0.7f); case 5 -> new org.joml.Vector3f(0.6f, 0.9f, 1f); case 2 -> new org.joml.Vector3f(0.2f, 0.5f, 1f); case 3 -> new org.joml.Vector3f(1f, 1f, 0.2f); case 4 -> new org.joml.Vector3f(0.6f, 1f, 0.7f); default -> new org.joml.Vector3f(1f, 0.35f, 0.05f); };
         if (t < a.hit) { // ground circle: thin while tracking, bright + pulsing once locked
             boolean locked = t > a.windup; double rad = 3.5;
             for (int i = 0; i < (locked ? 40 : 20); i++) {
@@ -313,6 +353,14 @@ public class HyruleBiped extends HyruleMob {
                 sl.sendParticles(ParticleTypes.BUBBLE_POP, c.x, c.y + 1, c.z, 60, 1.2, 2, 1.2, 0.2);
                 for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, new AABB(c, c).inflate(3.5), HyruleMob::isFoe)) {
                     e.hurt(damageSources().mobAttack(this), dmg * 0.8f); e.setDeltaMovement(e.getDeltaMovement().add(0, 1.2, 0)); e.hurtMarked = true;
+                }
+            }
+            case 7 -> { // gloom / sludge bursts out of the ground and saps strength
+                sl.sendParticles(new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(0.6f, 0.03f, 0.15f), 2.5f), c.x, c.y + 0.8, c.z, 160, 1.8, 1, 1.8, 0.1);
+                sl.sendParticles(ParticleTypes.LARGE_SMOKE, c.x, c.y + 0.5, c.z, 40, 1.8, 0.6, 1.8, 0.03);
+                for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, new AABB(c, c).inflate(3.5), HyruleMob::isFoe)) {
+                    e.hurt(damageSources().mobAttack(this), dmg * 0.7f);
+                    e.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WEAKNESS, 140, 1)); e.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 80, 1));
                 }
             }
             case 8 -> { // scream: paralyses everything near the target circle
@@ -392,8 +440,23 @@ public class HyruleBiped extends HyruleMob {
     }
 
     @Override public boolean hurt(net.minecraft.world.damagesource.DamageSource src, float a) {
-        if (species == Species.TALUS && !level().isClientSide) talusContact(src);
-        if (species == Species.GIBDO && !level().isClientSide && !src.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+        if ((species == Species.TALUS || species == Species.PEBBLIT) && !level().isClientSide) talusContact(src);
+        if (!level().isClientSide && !src.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            if (species == Species.LIKE_LIKE && rank() == 4 && cooled <= 0) { // Rock Like: the crust has to be blown off first
+                if (src.is(net.minecraft.tags.DamageTypeTags.IS_EXPLOSION)) { cooled = 400; playSound(SoundEvents.STONE_BREAK, 2f, 0.6f); } else a *= 0.25f;
+            }
+            if (species == Species.MUCKTOROK && !shed()) { // hidden in its sludge shark: water or a heavy beating washes it off
+                sludge += a; a *= 0.25f;
+                if (sludge >= 60) washSludge();
+            }
+            if (species == Species.EVERMEAN && src.getEntity() instanceof LivingEntity le && le.getMainHandItem().is(net.minecraft.tags.ItemTags.AXES)) a *= 2;
+            if (species == Species.DEMON_KING_GANONDORF && !isDown() && atkKind() == null && src.getDirectEntity() != null && random.nextFloat() < 0.25f) { // flurry-dodges like the player does
+                Vec3 off = position().subtract(src.getDirectEntity().position()).multiply(1, 0, 1).normalize();
+                setDeltaMovement(off.x * 0.5 - off.z * 0.5, 0.15, off.z * 0.5 + off.x * 0.5); hurtMarked = true;
+                playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 1f, 0.6f); return false;
+            }
+        }
+        if ((species == Species.GIBDO || species == Species.GIBDO_MOTH) && !level().isClientSide && !src.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) {
             if (isHeat(src) || src.is(net.minecraft.tags.DamageTypeTags.IS_LIGHTNING) || src.getDirectEntity() instanceof LivingEntity le && le.getMainHandItem().getItem() instanceof HyruleWeaponItem w && w.element == 3) brittle = 120;
             a *= brittle > 0 ? 2f : 0.5f;
         }
@@ -420,7 +483,7 @@ public class HyruleBiped extends HyruleMob {
     @Override protected double engageRange() {
         ItemStack h = getMainHandItem();
         if (pureBeamer() || species == Species.GUARDIAN_SCOUT_4 || areaUser()) return 20;
-        if (longShooter() && !(h.getItem() instanceof HyruleBowItem)) return 18;
+        if (longShooter() || species == Species.DARK_BEAST_GANON) if (!(h.getItem() instanceof HyruleBowItem)) return 18;
         if (h.getItem() instanceof HyruleBowItem) return 14;
         if (isBoomerang(h)) return 9;
         double r = reach();
@@ -438,6 +501,13 @@ public class HyruleBiped extends HyruleMob {
         if ((species == Species.HINOX || species == Species.STALHINOX) && d <= 5 && random.nextFloat() < 0.1f) return AttackKind.STOMP; // ground pound
         if (species == Species.HINOX && d <= 6 && random.nextFloat() < 0.07f) return AttackKind.LEAP; // butt slam
         if (species == Species.HINOX && d <= reach() + 0.4 && random.nextFloat() < 0.1f) return AttackKind.BITE; // headbutt
+        if (species == Species.DARK_BEAST_GANON) { // breath straight ahead, trampling feet; the flanks are the safe side
+            if (d > 7) return random.nextFloat() < 0.05f ? AttackKind.BEAM : d < 14 && random.nextFloat() < 0.03f ? AttackKind.CHARGE : null;
+            if (random.nextFloat() < 0.08f) return AttackKind.STOMP;
+        }
+        if (species == Species.MUCKTOROK && shed()) return null;
+        if (species == Species.MUCKTOROK && d < 5 && random.nextFloat() < 0.06f) return AttackKind.LEAP; // belly flop
+        if (species == Species.STALLORD && shed()) return d < 14 && random.nextFloat() < 0.05f ? AttackKind.SHOOT : null;
         if (species == Species.FROX && vortex <= 0 && d > 3 && d < 12) {
             float r = random.nextFloat();
             if (r < 0.015f) { vortex = 60; getNavigation().stop(); return null; } // inhale
@@ -491,6 +561,15 @@ public class HyruleBiped extends HyruleMob {
             return false;
         }
         if (species == Species.LYNEL) return proj && front && hy > 0.68 && !(getMainHandItem().getItem() instanceof HyruleBowItem); // arrow to the face; immune while aiming its own bow
+        // light arrow (spectral) into the glowing flank, belly or brow
+        if (species == Species.DARK_BEAST_GANON) return d instanceof net.minecraft.world.entity.projectile.SpectralArrow || proj && !front && hy > 0.3;
+        if (species == Species.DEMON_DRAGON) return src.getEntity() != null && (proj ? hy > 0.75 : src.getEntity().getY() > getY(0.7)); // eyes along its back: attack from above
+        if (species == Species.MORPHEEL) return proj && front && hy > 0.25 && hy < 0.75 && atkKind() != null; // the eye shows while the mouth is open
+        if (species == Species.STALLORD) return shed() && proj; // knock the flying skull down
+        if (species == Species.BLIZZETA) return isHeat(src);
+        if (species == Species.EVERMEAN) return isHeat(src) || src.is(net.minecraft.tags.DamageTypeTags.IS_EXPLOSION);
+        if (species == Species.LIKE_LIKE && rank() == 1) return isIce(src);
+        if (species == Species.LIKE_LIKE && rank() == 4 && cooled <= 0) return false;
         // Like Like falls over, exposing its tongue, when hit with fire or lightning (IGN tips)
         return species == Species.LIKE_LIKE
             && (src.is(net.minecraft.tags.DamageTypeTags.IS_FIRE) || src.is(net.minecraft.tags.DamageTypeTags.IS_LIGHTNING)
@@ -629,7 +708,7 @@ public class HyruleBiped extends HyruleMob {
                 }
         } else {
             boolean boom = isBoomerang(h);
-            int ty = boom ? 4 : species == Species.FIREBLIGHT_GANON || species == Species.MASTER_KOHGA || species == Species.LIZALFOS_FIRE || species == Species.DODONGO || species == Species.ARGOROK || species == Species.POE || species == Species.SCALDERA || species == Species.THE_IMPRISONED || species == Species.FROG_MAGMA ? 1 : species == Species.FROG_WATER ? 2 : species == Species.PARASPALAS || species == Species.FROG_ELEC || species == Species.FROG_DARK ? 3 : species == Species.MARBLED_GOHMA || species == Species.COLGERA || species == Species.DEMISE || species == Species.ZANT || species == Species.GANONDORF || species == Species.ARMOGOHMA ? 3 : species == Species.DIABABA ? 0 : species == Species.KOLOKTOS ? 0 : species == Species.LIZALFOS_ICE || species == Species.BLIZZROBE ? 2 : species == Species.THUNDER_WIZZROBE ? 3 : species == Species.LIZALFOS_ELEC ? 3 : species == Species.WATERBLIGHT_GANON ? 2 : species == Species.WINDBLIGHT_GANON || species == Species.THUNDERBLIGHT_GANON ? 3 : species == Species.OCTOROK || species == Species.HINOX || species == Species.STALHINOX || species == Species.TALUS || species == Species.FROX ? 0 :  new int[]{1, 2, 3, 1, 3}[rank()];
+            int ty = boom ? 4 : species == Species.LIKE_LIKE ? rank() % 4 : species == Species.DEMON_DRAGON || species == Species.STALLORD ? 1 : species == Species.BLIZZETA || species == Species.MUCKTOROK ? 2 : species == Species.FIREBLIGHT_GANON || species == Species.MASTER_KOHGA || species == Species.LIZALFOS_FIRE || species == Species.DODONGO || species == Species.ARGOROK || species == Species.POE || species == Species.SCALDERA || species == Species.THE_IMPRISONED || species == Species.FROG_MAGMA ? 1 : species == Species.FROG_WATER ? 2 : species == Species.PARASPALAS || species == Species.FROG_ELEC || species == Species.FROG_DARK ? 3 : species == Species.MARBLED_GOHMA || species == Species.COLGERA || species == Species.DEMISE || species == Species.ZANT || species == Species.GANONDORF || species == Species.ARMOGOHMA ? 3 : species == Species.DIABABA ? 0 : species == Species.KOLOKTOS ? 0 : species == Species.LIZALFOS_ICE || species == Species.BLIZZROBE ? 2 : species == Species.THUNDER_WIZZROBE ? 3 : species == Species.LIZALFOS_ELEC ? 3 : species == Species.WATERBLIGHT_GANON ? 2 : species == Species.WINDBLIGHT_GANON || species == Species.THUNDERBLIGHT_GANON ? 3 : species == Species.OCTOROK || species == Species.HINOX || species == Species.STALHINOX || species == Species.TALUS || species == Species.FROX ? 0 :  new int[]{1, 2, 3, 1, 3}[rank()];
             Shot s = new Shot(level(), this, ty, boom ? h.copy() : new ItemStack(ModRegistry.shotItem(ty)), dmg);
             s.shoot(dx, dy + h2 * (ty == 0 ? 0.05 : 0), dz, boom ? 1.1f : 1.2f, 1f);
             level().addFreshEntity(s);
@@ -657,6 +736,7 @@ public class HyruleBiped extends HyruleMob {
         populateDefaultEquipmentSlots(lv.getRandom(), d);
         if (getBbHeight() >= 5) playSound(SoundEvents.ENDER_DRAGON_GROWL, 3f, 0.7f); // arrival roar
         if ((species == Species.HORRIBLIN || species == Species.CHUCHU) && r != MobSpawnType.SPAWN_EGG && random.nextFloat() < 0.5f) cling(lv);
+        if (species == Species.EVERMEAN && r != MobSpawnType.SPAWN_EGG) { entityData.set(CLING, true); setNoAi(true); }
         return g;
     }
 
@@ -667,9 +747,9 @@ public class HyruleBiped extends HyruleMob {
         ItemStack s = new ItemStack(item);
         s.setDamageValue(r.nextInt(Math.max(1, s.getMaxDamage() / 2)));
         if (dualBow()) { // sword in hand, bow on the back
-            setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation(HyruleCreatures.ID, "yiga_blade"))));
+            setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation(HyruleCreatures.ID, species == Species.DEMON_KING_GANONDORF ? "ganon_sword" : "yiga_blade"))));
             altWeapon = new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation(HyruleCreatures.ID, new String[]{"yiga_bow", "soldiers_bow", "knights_bow", "royal_bow", "royal_bow"}[rank()])));
-            if (species == Species.MASTER_KOHGA) altWeapon = new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation(HyruleCreatures.ID, "royal_bow")));
+            if (species == Species.MASTER_KOHGA || species == Species.DEMON_KING_GANONDORF) altWeapon = new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation(HyruleCreatures.ID, "royal_bow")));
             setDropChance(EquipmentSlot.MAINHAND, 0.2f); return;
         }
         setItemSlot(EquipmentSlot.MAINHAND, s);
@@ -692,13 +772,13 @@ public class HyruleBiped extends HyruleMob {
         return switch (species) {
             case BOKOBLIN, MOBLIN, HORRIBLIN, TECHNO_BOKOBLIN, CURSED_BOKOBLIN, BULBLIN, KING_BULBLIN, QUADRO_BABA -> 0;
             case LIZALFOS, LIZALFOS_FIRE, LIZALFOS_ICE, LIZALFOS_ELEC, DARK_LIZALFOS, DINOLFOS, AERALFOS, SKULLTULA, WALL_SKULLTULA, TEKTITE, SHAKOMITE, PETIT_MOLDORM, MOLDARACH -> 1;
-            case KEESE, KEESE_FIRE, KEESE_ICE, KEESE_ELEC, KEESE_DARK, KARGAROK, PEAHAT, GLEEOK, ARGOROK -> 2;
-            case STALKOBLIN, STALMOBLIN, STALIZALFOS, STALHINOX, STALFOS, STALMASTER, DEATH_SWORD, STALHOUND, STALHORSE -> 3;
-            case TALUS, FROX, HINOX, ARMOS, BEAMOS, GUARDIAN, DECAYED_GUARDIAN, GUARDIAN_TURRET, GUARDIAN_SKYWATCHER, GUARDIAN_SCOUT_1, GUARDIAN_SCOUT_2, GUARDIAN_SCOUT_3, GUARDIAN_SCOUT_4,
+            case AEROCUDA, KEESE, KEESE_FIRE, KEESE_ICE, KEESE_ELEC, KEESE_DARK, KARGAROK, PEAHAT, GLEEOK, ARGOROK -> 2;
+            case STALKOBLIN, STALMOBLIN, STALIZALFOS, STALHINOX, STALFOS, STALMASTER, DEATH_SWORD, STALHOUND, STALHORSE, STALLORD -> 3;
+            case PEBBLIT, TALUS, FROX, HINOX, ARMOS, BEAMOS, GUARDIAN, DECAYED_GUARDIAN, GUARDIAN_TURRET, GUARDIAN_SKYWATCHER, GUARDIAN_SCOUT_1, GUARDIAN_SCOUT_2, GUARDIAN_SCOUT_3, GUARDIAN_SCOUT_4,
                  SOLDIER_CONSTRUCT, CAPTAIN_CONSTRUCT, KOLOKTOS, DARK_NUT, CALAMITY_GANON, SCALDERA, GUMARM, THE_IMPRISONED, TENTALUS, ARMOGOHMA, PARASPALAS -> 4;
-            case WIZZROBE, BLIZZROBE, THUNDER_WIZZROBE, GHIRAHIM, ZANT, POE, BUBBLE_FIRE, BUBBLE_ICE, BUBBLE_DARK, PHANTOM_GANON, FIREBLIGHT_GANON, WATERBLIGHT_GANON, WINDBLIGHT_GANON, THUNDERBLIGHT_GANON -> 5;
-            case CHUCHU -> 6;
-            case GIBDO, REDEAD, YIGA_FOOTSOLDIER, YIGA_BLADEMASTER, MASTER_KOHGA -> 7;
+            case MALICE_BOKOBLIN, MALICE_MOBLIN, MALICE_LIZALFOS, BLIZZETA, WIZZROBE, BLIZZROBE, THUNDER_WIZZROBE, GHIRAHIM, ZANT, POE, BUBBLE_FIRE, BUBBLE_ICE, BUBBLE_DARK, PHANTOM_GANON, FIREBLIGHT_GANON, WATERBLIGHT_GANON, WINDBLIGHT_GANON, THUNDERBLIGHT_GANON -> 5;
+            case CHUCHU, MUCKTOROK -> 6;
+            case GIBDO, GIBDO_MOTH, REDEAD, YIGA_FOOTSOLDIER, YIGA_BLADEMASTER, MASTER_KOHGA -> 7;
             default -> 8;
         };
     }
@@ -729,8 +809,8 @@ public class HyruleBiped extends HyruleMob {
             case WATERBLIGHT_GANON, TENTALUS -> ParticleTypes.DRIPPING_WATER;
             case THUNDERBLIGHT_GANON, ZANT, THUNDER_WIZZROBE, KEESE_ELEC, LIZALFOS_ELEC, TECHNO_BOKOBLIN -> ParticleTypes.ELECTRIC_SPARK;
             case WINDBLIGHT_GANON -> ParticleTypes.CLOUD;
-            case BLIZZROBE, BUBBLE_ICE, KEESE_ICE, LIZALFOS_ICE -> ParticleTypes.SNOWFLAKE;
-            case CALAMITY_GANON, SHADOW_BEAST, HORRIBLIN, CURSED_BOKOBLIN, BUBBLE_DARK, KEESE_DARK -> ParticleTypes.SMOKE;
+            case BLIZZETA, BLIZZROBE, BUBBLE_ICE, KEESE_ICE, LIZALFOS_ICE -> ParticleTypes.SNOWFLAKE;
+            case DARK_BEAST_GANON, DEMON_KING_GANONDORF, DEMON_DRAGON, MALICE_BOKOBLIN, MALICE_MOBLIN, MALICE_LIZALFOS, CALAMITY_GANON, SHADOW_BEAST, HORRIBLIN, CURSED_BOKOBLIN, BUBBLE_DARK, KEESE_DARK -> ParticleTypes.SMOKE;
             case POE, GHIRAHIM -> ParticleTypes.SOUL_FIRE_FLAME;
             default -> null;
         };
@@ -741,9 +821,9 @@ public class HyruleBiped extends HyruleMob {
         if (!level().isClientSide && level() instanceof ServerLevel dsl)
             dsl.sendParticles(deathParticle(), getX(), getY() + getBbHeight() * 0.5, getZ(), 25 + (int) (getBbHeight() * 8), getBbWidth() * 0.5, getBbHeight() * 0.4, getBbWidth() * 0.5, 0.05);
         if (!level().isClientSide && head() != null) head().discard();
-        if (species == Species.GLOOM_HANDS && level() instanceof ServerLevel gl) { // beating the hands calls Phantom Ganon
-            HyruleBiped pg = ModRegistry.TYPES.get(Species.PHANTOM_GANON).get().create(gl);
-            if (pg != null) { pg.moveTo(getX(), getY(), getZ(), getYRot(), 0); pg.finalizeSpawn(gl, gl.getCurrentDifficultyAt(blockPosition()), MobSpawnType.EVENT, null, null); pg.setTarget(getTarget()); gl.addFreshEntity(pg); }
+        if ((species == Species.GLOOM_HANDS || species == Species.DEMON_KING_GANONDORF) && level() instanceof ServerLevel gl) { // the hands call Phantom Ganon; the Demon King swallows his stone and becomes a dragon
+            HyruleBiped pg = ModRegistry.TYPES.get(species == Species.GLOOM_HANDS ? Species.PHANTOM_GANON : Species.DEMON_DRAGON).get().create(gl);
+            if (pg != null) { pg.moveTo(getX(), getY() + (species == Species.GLOOM_HANDS ? 0 : 6), getZ(), getYRot(), 0); pg.finalizeSpawn(gl, gl.getCurrentDifficultyAt(blockPosition()), MobSpawnType.EVENT, null, null); pg.setTarget(getTarget()); gl.addFreshEntity(pg); }
         }
         if (!level().isClientSide && species == Species.CHUCHU && !isMini())
             for (int i = 0; i < 2; i++) {
@@ -759,7 +839,8 @@ public class HyruleBiped extends HyruleMob {
     @Override public boolean doHurtTarget(Entity t) {
         boolean ok = super.doHurtTarget(t);
         if (ok && t instanceof LivingEntity e) {
-            int el = switch (species) { case LIKE_LIKE, GLOOM_HANDS, SEIZED_CONSTRUCT -> 7; case BUBBLE_FIRE -> 1; case BUBBLE_ICE -> 2; case BUBBLE_DARK -> 7; case REDEAD -> 9; case DARK_LIZALFOS, KEESE_DARK -> 7; case TECHNO_BOKOBLIN, SHAKOMITE -> 3; case MOLDARACH -> 6; case KEESE_FIRE -> 1; case KEESE_ICE -> 2; case KEESE_ELEC -> 3; case CHUCHU -> rank(); case TALUS -> talusElement(); default -> 0; };
+            int el = switch (species) { case LIKE_LIKE -> rank() % 4 == 0 ? 7 : rank(); case PEBBLIT -> talusElement(); case BLIZZETA -> 2; case DEMON_KING_GANONDORF, DEMON_DRAGON, DARK_BEAST_GANON, MUCKTOROK, MALICE_BOKOBLIN, MALICE_MOBLIN, MALICE_LIZALFOS, GLOOM_HANDS, SEIZED_CONSTRUCT -> 7; case BUBBLE_FIRE -> 1; case BUBBLE_ICE -> 2; case BUBBLE_DARK -> 7; case REDEAD -> 9; case DARK_LIZALFOS, KEESE_DARK -> 7; case TECHNO_BOKOBLIN, SHAKOMITE -> 3; case MOLDARACH -> 6; case KEESE_FIRE -> 1; case KEESE_ICE -> 2; case KEESE_ELEC -> 3; case CHUCHU -> rank(); case TALUS -> talusElement(); default -> 0; };
+            if (species == Species.AEROCUDA) { e.setDeltaMovement(e.getDeltaMovement().add(0, 0.55, 0)); e.hurtMarked = true; } // snatches and drops its prey
             switch (el) {
                 case 1 -> e.setSecondsOnFire(4);
                 case 2 -> { e.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 100, 2)); e.setTicksFrozen(e.getTicksRequiredToFreeze() + 80); }

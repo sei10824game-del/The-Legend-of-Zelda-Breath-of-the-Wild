@@ -33,7 +33,18 @@ public class SelfTest {
         new Aim("colgera spot after fire arrow", Species.COLGERA, 0, null, 0, 0, false, true, true),
         new Aim("colgera back plate after fire arrow", Species.COLGERA, 0, null, 1, .8, false, true, false),
         new Aim("like like fire arrow", Species.LIKE_LIKE, 0, null, 1, .5, true, false, true),
-        new Aim("like like plain arrow", Species.LIKE_LIKE, 0, null, 1, .5, false, false, false));
+        new Aim("like like plain arrow", Species.LIKE_LIKE, 0, null, 1, .5, false, false, false),
+        new Aim("fire like fire arrow", Species.LIKE_LIKE, 1, null, 1, 0.5, true, false, false),
+        new Aim("rock like in its crust, fire arrow", Species.LIKE_LIKE, 4, null, 1, 0.5, true, false, false),
+        new Aim("blizzeta fire arrow", Species.BLIZZETA, 0, null, 1, 0.5, true, false, true),
+        new Aim("blizzeta plain arrow", Species.BLIZZETA, 0, null, 1, 0.5, false, false, false),
+        new Aim("evermean fire arrow", Species.EVERMEAN, 0, null, 1, 0.4, true, false, true),
+        new Aim("evermean plain arrow", Species.EVERMEAN, 0, null, 1, 0.4, false, false, false),
+        new Aim("demon dragon back", Species.DEMON_DRAGON, 0, null, 1, 0.9, false, false, true),
+        new Aim("demon dragon side", Species.DEMON_DRAGON, 0, null, 1, 0.4, false, false, false),
+        new Aim("dark beast flank", Species.DARK_BEAST_GANON, 0, null, -1, 0.5, false, false, true),
+        new Aim("dark beast front", Species.DARK_BEAST_GANON, 0, null, 1, 0.5, false, false, false),
+        new Aim("morpheel mouth closed", Species.MORPHEEL, 0, null, 1, 0.5, false, false, false));
 
     private int tick, idx = -1, step, fails, passes, sp = -1, hits; private float max, sum; private long firstHit;
     private HyruleBiped mob; private LivingEntity archer; private boolean done;

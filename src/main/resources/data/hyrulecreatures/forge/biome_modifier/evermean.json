@@ -1,0 +1,1 @@
+{"type": "forge:add_spawns", "biomes": "#hyrulecreatures:wild", "spawners": {"type": "hyrulecreatures:evermean", "weight": 5, "minCount": 1, "maxCount": 2}}

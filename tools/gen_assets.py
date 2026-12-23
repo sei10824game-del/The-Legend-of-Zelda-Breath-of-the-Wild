@@ -972,6 +972,142 @@ PAL["the_imprisoned"] = ranks5(pal("#6a5a78", "#4a3a58", "#8a7a98", "#000000", "
 for _k in ("stalfos", "stalmaster", "dark_lizalfos", "armos", "beamos", "skulltula", "deku_baba", "cursed_bokoblin", "ghirahim", "demise", "moldarach", "koloktos", "scaldera", "the_imprisoned", "tentalus", "techno_bokoblin", "quadro_baba", "keese_dark", "wall_skulltula", "petit_moldorm", "shakomite", "frog_magma", "frog_elec", "frog_dark", "frog_water", "don_gerar", "don_killer", "gumarm", "paraspalas"):
     for _p in PAL[_k]: _p.setdefault("nose", "#c4bca4"); _p.setdefault("bandage", "#ece8d8"); _p.setdefault("bone", _p["skin2"]); _p.setdefault("joint", _p["horn"])
 
+# ================= gaps in BotW/TotK/TP: cursed heads, pebblit, beasts, sludge octopus, tree, moth ... =================
+def cursed_head(src, y):  # a floating skull carried by malice: the head sub-tree of the living creature
+    keep, out = {"head"}, []
+    for q in _cp2.deepcopy(SPECIES[src]["parts"]):
+        if q["n"] == "head": q["pose"] = [0, y, 0, *q["pose"][3:]] if len(q["pose"]) > 3 else (0, y, 0); q["rot"] = (0, 0, 0); out.append(q)
+        elif q["p"] in keep: keep.add(q["n"]); out.append(q)
+    return [P("body", None, (-3.5, -4, -2, 7, 7, 6), (0, y - 1, 3), c="cloth")] + out + [
+        P("tail1", "body", (-2.5, -2, 0, 5, 4, 5), (0, 0, 3), (-0.5, 0, 0), c="cloth"), P("tail2", "tail1", (-1.5, -1.5, 0, 3, 3, 5), (0, 0, 5), c="horn"),
+        P("dripL", "body", (2, 2, 0, 1.5, 5, 1.5), (0, 0, 0), c="horn"), P("dripR", "body", (-3.5, 2, 1, 1.5, 7, 1.5), (0, 0, 0), c="horn"),
+        P("maliceEye", "body", (-2, -7, -1, 4, 4, 4), (0, 0, 1), c="horn", f=["bigeye"])]
+
+
+for _s, _y in (("bokoblin", 18), ("moblin", 18), ("lizalfos", 18)):
+    SPECIES[f"malice_{_s}"] = dict(hunch=0.0, parts=cursed_head(_s, _y))
+    PAL[f"malice_{_s}"] = ranks5(pal("#b8a8a0", "#8a7878", "#5a3a4a", "#2a1024", "#8a1058", eye="#ff9a30"))
+SPECIES["pebblit"] = dict(hunch=0.0, parts=[
+    P("body", None, (-6, -5, -5, 12, 10, 10), (0, 15, 0), c="skin"), P("rockA", "body", (-7, -1, -4, 3, 5, 7), (0, 0, 0), c="skin2"), P("rockB", "body", (4, -3, -3, 3, 5, 7), (0, 0, 0), c="skin2"),
+    P("ore", "body", (-2, -9, -1, 4, 5, 4), (0, 0, 0), (0, 0.5, 0.15), c="horn"), P("oreB", "body", (1.5, -7, 1, 2, 3, 2), (0, 0, 0), (0, 0, 0.4), c="horn"),
+    P("head", None, (-3, -2, -1.5, 6, 4, 2), (0, 14, -5), c="skin2"),
+    P("rightArm", None, (-3, -1, -2, 3, 6, 4), (-6, 15, 0), c="skin2"), P("leftArm", None, (0, -1, -2, 3, 6, 4), (6, 15, 0), c="skin2"),
+    P("rightLeg", None, (-2, 0, -2, 4, 4, 5), (-3, 20, 0), c="skin2"), P("leftLeg", None, (-2, 0, -2, 4, 4, 5), (3, 20, 0), c="skin2")])
+PAL["pebblit"] = [pal("#a8a090", "#858070", "#c4bcaa", "#000000", "#e8902a", eye="#ff7a2a"), pal("#4a3a30", "#2e2420", "#6a4a38", "#000000", "#ff7a20", eye="#ff9a20"), pal("#c8e4f4", "#9ac0d8", "#e8f4fc", "#000000", "#e0f8ff", eye="#e0f8ff")] + [pal("#a8a090", "#858070", "#c4bcaa", "#000000", "#e8902a")] * 2
+SPECIES["evermean"] = dict(hunch=0.0, parts=[
+    P("body", None, (-5, -18, -5, 10, 36, 10), (0, 6, 0), c="skin"), P("bark", "body", (-6, 8, -6, 12, 7, 12), (0, 0, 0), c="skin2"),
+    P("leafA", "body", (-13, -30, -13, 26, 11, 26), (0, 0, 0), c="wing"), P("leafB", "body", (-9, -38, -9, 18, 9, 18), (0, 0, 0), c="wing"), P("leafC", "body", (-16, -26, -6, 32, 6, 12), (0, 0, 0), c="wing"),
+    P("head", None, (-5.5, -5, -1.5, 11, 9, 2), (0, 4, -5), c="skin2", f=["eyes"]), P("brow", "head", (-6, -6.5, -2.5, 12, 3, 3), (0, 0, 0), (0, 0, 0.06), c="skin"),
+    P("maw", "head", (-4, 4, -1.2, 8, 5, 1.5), (0, 0, 0), c="cloth"), P("teethU", "head", (-3.5, 4, -1.7, 7, 1.5, 1), (0, 0, 0), c="belly"), P("nose2", "head", (-1, -1, -4, 2, 5, 3), (0, 0, 0), c="skin"),
+    P("rightArm", None, (-3, -2, -2, 4, 17, 4), (-5, -1, 0), (0, 0, 0.35), c="skin2"), P("leftArm", None, (-1, -2, -2, 4, 17, 4), (5, -1, 0), (0, 0, -0.35), c="skin2"),
+    P("twigR1", "rightArm", (-3.4, 14, -1.5, 1.5, 6, 1.5), (0, 0, 0), (0, 0, 0), c="skin"), P("twigR2", "rightArm", (-1, 14, -1, 1.5, 7, 1.5), (0, 0, 0), c="skin"), P("tuftR", "rightArm", (-5, 5, -3, 4, 5, 6), (0, 0, 0), c="wing"),
+    P("twigL1", "leftArm", (1.6, 14, -1.5, 1.5, 6, 1.5), (0, 0, 0), (0, 0, 0), c="skin"), P("twigL2", "leftArm", (0, 14, -1, 1.5, 7, 1.5), (0, 0, 0), c="skin"), P("tuftL", "leftArm", (1, 5, -3, 4, 5, 6), (0, 0, 0), c="wing"),
+    P("rightLeg", None, (-6, 0, -3, 6, 6, 7), (-2, 18, 0), c="skin2"), P("leftLeg", None, (0, 0, -3, 6, 6, 7), (2, 18, 0), c="skin2"),
+    P("rootF", "body", (-2, 14, -10, 4, 4, 6), (0, 0, 0), c="skin2"), P("rootB", "body", (-2, 14, 4, 4, 4, 6), (0, 0, 0), c="skin2")])
+PAL["evermean"] = ranks5(pal("#6a4a2c", "#4a3220", "#d8c8a0", "#140c08", "#8a6a3c", wing="#3f7a2c", eye="#ff5a20"))
+SPECIES["aerocuda"] = dict(hunch=0.0, parts=[
+    P("body", None, (-3.5, -3, -5, 7, 6, 12), (0, 14, 0), c="skin"), P("chest", "body", (-3, 1, -5.5, 6, 3, 8), (0, 0, 0), c="belly"),
+    P("neck", "body", (-1.5, -2, -7, 3, 4, 8), (0, -1, -4), (0.25, 0, 0), c="skin2"),
+    P("head", None, (-3, -3.5, -6, 6, 6, 7), (0, 11, -11), c="skin", f=["eyes"]), P("beakU", "head", (-1.5, -1.5, -17, 3, 2, 11), (0, 0, 0), c="horn"), P("jaw", "head", (-1.2, 0, -10, 2.4, 1.3, 10), (0, 0.8, -5), (0.12, 0, 0), c="horn"),
+    P("crest", "head", (-0.7, -2, 0, 1.4, 3, 11), (0, -2.5, -1), (0.45, 0, 0), c="horn"),
+    P("wingL", "body", (0, -0.5, -4, 24, 1, 10), (3.5, -2, 0), (0, -0.15, 0), c="wing"), P("wingR", "body", (-24, -0.5, -4, 24, 1, 10), (-3.5, -2, 0), (0, 0.15, 0), c="wing"),
+    P("boneL", "wingL", (0, -1, -5, 24, 2, 2), (0, 0, 0), c="skin2"), P("boneR", "wingR", (-24, -1, -5, 24, 2, 2), (0, 0, 0), c="skin2"), P("clawWL", "wingL", (14, -1, -7, 2, 2, 3), (0, 0, 0), c="horn"), P("clawWR", "wingR", (-16, -1, -7, 2, 2, 3), (0, 0, 0), c="horn"),
+    P("tail1", "body", (-1, -1, 0, 2, 2, 9), (0, -1, 7), c="skin2"), P("tail2", "tail1", (-2.5, -0.5, 0, 5, 1, 6), (0, 0, 9), c="wing"),
+    P("footL", "body", (-1.5, 2, -1, 3, 6, 3), (2.5, 0, 3), (0.5, 0, 0), c="skin2"), P("footR", "body", (-1.5, 2, -1, 3, 6, 3), (-2.5, 0, 3), (0.5, 0, 0), c="skin2"),
+    P("talL", "footL", (-1.8, 8, -2.5, 3.6, 1.5, 4), (0, 0, 0), c="horn"), P("talR", "footR", (-1.8, 8, -2.5, 3.6, 1.5, 4), (0, 0, 0), c="horn")])
+PAL["aerocuda"] = ranks5(pal("#5a4a62", "#3e3246", "#a89888", "#000000", "#d8c8a0", wing="#7a4458", eye="#ffd020"))
+SPECIES["gibdo_moth"] = _cp2.deepcopy(SPECIES["gibdo"]); SPECIES["gibdo_moth"].update(hunch=0.35)
+SPECIES["gibdo_moth"]["parts"] += [
+    P("wingL", "body", (0, -7, -0.5, 18, 13, 1), (2, 3, 2.5), (0, -0.35, 0), c="wing", f=["stripes"]), P("wingR", "body", (-18, -7, -0.5, 18, 13, 1), (-2, 3, 2.5), (0, 0.35, 0), c="wing", f=["stripes"]),
+    P("wing2L", "body", (0, 0, -0.5, 12, 11, 1), (2, 6, 3), (0, -0.35, 0.4), c="wing"), P("wing2R", "body", (-12, 0, -0.5, 12, 11, 1), (-2, 6, 3), (0, 0.35, -0.4), c="wing"),
+    P("antL", "head", (1, -14, -3, 1, 7, 1), (0, 0, 0), (0.3, 0, 0.25), c="horn"), P("antR", "head", (-2, -14, -3, 1, 7, 1), (0, 0, 0), (0.3, 0, -0.25), c="horn"), P("fluff", "body", (-5, -1.5, -3, 10, 4, 6), (0, 0, 0), c="belly")]
+PAL["gibdo_moth"] = ranks5(pal("#b0a488", "#857a62", "#d8ccb0", "#9a8a68", "#5a4a38", wing="#a88a58", eye="#ff3030"))
+SPECIES["dark_beast_ganon"] = dict(hunch=0.0, parts=[
+    P("body", None, (-12, -11, -16, 24, 21, 32), (0, 2, 2), c="skin"), P("hump", "body", (-8, -17, -14, 16, 7, 18), (0, 0, 0), c="skin2"), P("under", "body", (-9, 9, -12, 18, 3, 24), (0, 0, 0), c="horn"),
+    *[P(f"vein{_i}{_k}", "body", (x, -7 + (_i % 2) * 4, -13 + _i * 6, 1, 11, 2), (0, 0, 0), (0.25, 0, 0), c="horn") for _i in range(5) for _k, x in (("L", 11.4), ("R", -12.4))], P("maneA", "body", (-2, -25, -13, 4, 9, 7), (0, 0, 0), (-0.25, 0, 0), c="hair"), P("maneB", "body", (-2, -24, -3, 4, 9, 7), (0, 0, 0), (-0.35, 0, 0), c="hair"), P("maneC", "body", (-1.5, -19, 8, 3, 9, 6), (0, 0, 0), (-0.45, 0, 0), c="hair"),
+    P("head", None, (-8, -7, -14, 16, 15, 14), (0, 3, -14), c="skin", f=["eyes"]), P("snout", "head", (-5, 0, -23, 10, 8, 10), (0, 0, 0), c="skin2", f=["nostrils"]), P("jaw", "head", (-6, 0, -18, 12, 4, 18), (0, 8, -2), c="skin2"),
+    P("tuskAL", "head", (0, 0, 0, 3, 3, 9), (6, 6, -20), (0, 0.5, 0), c="belly"), P("tuskAR", "head", (-3, 0, 0, 3, 3, 9), (-6, 6, -20), (0, -0.5, 0), c="belly"), P("tuskBL", "head", (8, -8, -21, 3, 15, 3), (0, 0, 0), (0, 0, 0.15), c="belly"), P("tuskBR", "head", (-11, -8, -21, 3, 15, 3), (0, 0, 0), (0, 0, -0.15), c="belly"),
+    P("hornL", "head", (0, -2, -2, 12, 4, 4), (7, -5, -6), (0, 0.3, -0.5), c="belly"), P("hornR", "head", (-12, -2, -2, 12, 4, 4), (-7, -5, -6), (0, -0.3, 0.5), c="belly"),
+    P("fire1", "head", (-5, -13, -8, 10, 7, 6), (0, 0, 0), (-0.3, 0, 0), c="hair"),
+    P("tail1", "body", (-2, -2, 0, 4, 4, 9), (0, -5, 16), (-0.6, 0, 0), c="skin2"), P("tail2", "tail1", (-3, -3, 0, 6, 6, 7), (0, 0, 9), c="hair"),
+    P("frontRightLeg", None, (-4.5, 0, -4.5, 9, 14, 9), (-9, 10, -8), c="skin2"), P("frontLeftLeg", None, (-4.5, 0, -4.5, 9, 14, 9), (9, 10, -8), c="skin2"),
+    P("backRightLeg", None, (-4, 0, -4, 8, 14, 8), (-8, 10, 13), c="skin2"), P("backLeftLeg", None, (-4, 0, -4, 8, 14, 8), (8, 10, 13), c="skin2")])
+PAL["dark_beast_ganon"] = ranks5(pal("#241820", "#38222c", "#e8d8b8", "#000000", "#ff2a7a", hair="#ff6a2a", eye="#ffd040"))
+SPECIES["demon_king_ganondorf"] = _cp2.deepcopy(SPECIES["ganondorf"]); SPECIES["demon_king_ganondorf"].update(hunch=0.05)
+SPECIES["demon_king_ganondorf"]["parts"] = [q for q in SPECIES["demon_king_ganondorf"]["parts"] if q["n"] not in ("padL", "padR", "cape", "chest")] + [
+    P("chest", "body", (-7, 1, -5.6, 14, 8, 1), (0, 0, 0), c="skin", f=["stripes"]), P("robe", "body", (-8.8, 0, -5.8, 8, 16, 11.6), (0, 0, 0), c="cloth"), P("sash", "body", (-8.5, 12, -5.9, 17, 4, 11.8), (0, 0, 0), c="belly"),
+    P("skirtF", "body", (-6, 15, -6, 12, 10, 1), (0, 0, 0), (-0.08, 0, 0), c="cloth"), P("skirtB", "body", (-8, 15, 4.5, 16, 11, 1), (0, 0, 0), (0.12, 0, 0), c="cloth"),
+    P("mane", "head", (-6.5, -9, 2.5, 13, 30, 4), (0, 0, 0), (0.1, 0, 0), c="hair"), P("lockL", "head", (4.6, -8, -4, 2.4, 19, 5), (0, 0, 0), c="hair"), P("lockR", "head", (-7, -8, -4, 2.4, 19, 5), (0, 0, 0), c="hair"),
+    P("flameA", "head", (-1.5, -19, -2, 3, 9, 4), (0, 0, 0), (-0.3, 0, 0), c="hair"), P("flameB", "head", (2, -17, -1, 3, 8, 3), (0, 0, 0), (-0.2, 0, 0.35), c="hair"), P("flameC", "head", (-5, -17, -1, 3, 8, 3), (0, 0, 0), (-0.2, 0, -0.35), c="hair"),
+    P("stone", "head", (-1.2, -8, -6.2, 2.4, 2.6, 1.4), (0, 0, 0), c="horn"), P("beard", "head", (-3, -1.5, -5.4, 6, 4, 2), (0, 0, 0), c="hair")]
+for _q in SPECIES["demon_king_ganondorf"]["parts"]:
+    if _q["n"] in ("rightArm", "leftArm"): _q["pose"] = [(-9 if _q["n"] == "rightArm" else 9), *list(_q["pose"])[1:]]
+PAL["demon_king_ganondorf"] = ranks5(pal("#6a5a4a", "#3a2a30", "#8a7a62", "#1c1218", "#d0183a", hair="#c02a12", eye="#ffb020"))
+_dg = [P("body", None, (-7, -6, 0, 14, 12, 18), (0, 10, -40), c="skin")]
+for _i in range(8):
+    _n = "body" if _i == 0 else f"tail{_i}"; _w = 14 - max(0, _i - 3) * 2.2
+    if _i: _dg.append(P(_n, "body" if _i == 1 else f"tail{_i - 1}", (-_w / 2, -_w * .43, 0, _w, _w * .86, 18), (0, 0, 17.5), c="skin"))
+    _dg.append(P(f"plate{_i}", _n, (-_w * .3, _w * .3, 1, _w * .6, _w * .2, 16), (0, 0, 0), c="belly")); _dg.append(P(f"maneS{_i}", _n, (-1.5, -_w * .43 - 6, 4, 3, 7, 10), (0, 0, 0), (-0.35, 0, 0), c="hair"))
+    if _i in (0, 1, 3, 4): _dg.append(P(f"gloomEye{_i}", _n, (-3.5, -_w * .43 - 2, 0.5, 7, 3, 5), (0, 0, 0), c="horn", f=["bigeye"]))
+    if _i in (1, 4):
+        for _k, _sg in (("L", 1), ("R", -1)):
+            _dg += [P(f"limb{_i}{_k}", _n, (-2, 0, -2, 4, 10, 4), (_sg * _w * .45, 2, 6), (0.5, 0, -_sg * .5), c="skin2"), P(f"claw{_i}{_k}", f"limb{_i}{_k}", (-3, 9, -5, 6, 2.5, 7), (0, 0, 0), c="belly")]
+_dg += [P("tuft", "tail7", (-4, -4, 0, 8, 8, 10), (0, 0, 17), c="hair"),
+    P("head", None, (-7, -8, -13, 14, 13, 15), (0, 9, -40), c="skin", f=["eyes"]), P("muzzle", "head", (-5, -3, -26, 10, 7, 14), (0, 0, 0), c="skin2", f=["nostrils"]), P("jaw", "head", (-4.5, 0, -22, 9, 3, 22), (0, 4.5, -3), (0.2, 0, 0), c="skin2"),
+    P("fangs", "head", (-4.5, 4, -25.5, 9, 2.5, 11), (0, 0, 0), c="belly"), P("hornL", "head", (0, -2, 0, 3, 3, 20), (4, -7, -2), (0.45, 0.35, 0), c="belly"), P("hornR", "head", (-3, -2, 0, 3, 3, 20), (-4, -7, -2), (0.45, -0.35, 0), c="belly"),
+    P("mane", "head", (-9, -12, 0, 18, 18, 9), (0, 0, 0), c="hair"), P("stone", "head", (-2, -10, -10, 4, 3, 4), (0, 0, 0), c="horn"),
+    P("whiskL", "head", (4, 0, -24, 12, 1, 1), (0, 0, 0), (0, 0.4, 0.2), c="hair"), P("whiskR", "head", (-16, 0, -24, 12, 1, 1), (0, 0, 0), (0, -0.4, -0.2), c="hair")]
+SPECIES["demon_dragon"] = dict(hunch=0.0, parts=_dg)
+PAL["demon_dragon"] = ranks5(pal("#2c2228", "#1c1418", "#d8c8a8", "#000000", "#e01a4a", hair="#b8280e", eye="#ffb020"))
+SPECIES["mucktorok"] = dict(hunch=0.0, parts=[
+    P("body", None, (-5, -9, -5, 10, 11, 10), (0, 17, 0), c="skin"), P("bulb", "body", (-4, -12, -3, 8, 4, 9), (0, 0, 0), c="skin2"), P("fold", "body", (-5.5, -3, -4.5, 11, 3, 10.5), (0, 0, 0), c="belly"),
+    P("head", None, (-4, -4, -1.5, 8, 6, 2), (0, 13, -5), c="skin", f=["eyes"]), P("spout", "head", (-1.5, 1, -5, 3, 3, 4), (0, 0, 0), c="belly", f=["nostrils"]),
+    P("shedBody", None, (-9, -11, -13, 18, 18, 28), (0, 14, 0), c="cloth"), P("shedNose", "shedBody", (-6, -8, -21, 12, 11, 9), (0, 0, 0), c="cloth", f=["eyes"]), P("shedJaw", "shedBody", (-5.5, 0, -11, 11, 3, 12), (0, 4, -9), (0.3, 0, 0), c="cloth"),
+    P("shedTeeth", "shedBody", (-5, 3, -20, 10, 2, 8), (0, 0, 0), c="bandage"), P("shedFin", "shedBody", (-1.5, -21, -3, 3, 11, 9), (0, 0, 0), (-0.35, 0, 0), c="cloth"),
+    P("shedFinL", "shedBody", (0, -1, -3, 12, 2, 8), (8, 2, -2), (0, -0.4, 0.35), c="cloth"), P("shedFinR", "shedBody", (-12, -1, -3, 12, 2, 8), (-8, 2, -2), (0, 0.4, -0.35), c="cloth"),
+    P("shedTail", "shedBody", (-4, -4, 0, 8, 8, 9), (0, -1, 14), c="cloth"), P("shedFluke", "shedTail", (-1.5, -11, 6, 3, 21, 6), (0, 0, 0), c="cloth"), P("shedGlob", "shedBody", (-5, -13, 2, 6, 3, 6), (0, 0, 0), c="horn")] + spider_legs(8, 19, 4, 0.9, 4, 4, math.pi / 8))
+PAL["mucktorok"] = ranks5(pal("#c04a8a", "#8a2e66", "#f0c0a0", "#4a2a3c", "#8a5a6a", eye="#ffe040"))
+SPECIES["morpheel"] = dict(hunch=0.0, parts=[
+    P("body", None, (-8, -8, 0, 16, 16, 20), (0, 12, -14), c="skin"), P("finTop", "body", (-1, -15, 3, 2, 8, 15), (0, 0, 0), c="wing"),
+    P("tail1", "body", (-7, -7, 0, 14, 14, 20), (0, 0, 19), c="skin"), P("fin1", "tail1", (-1, -13, 2, 2, 7, 15), (0, 0, 0), c="wing"), P("tail2", "tail1", (-5.5, -5.5, 0, 11, 11, 20), (0, 0, 19), c="skin2"), P("fin2", "tail2", (-1, -11, 2, 2, 6, 15), (0, 0, 0), c="wing"),
+    P("tail3", "tail2", (-3.5, -3.5, 0, 7, 7, 18), (0, 0, 19), c="skin2"), P("fluke", "tail3", (-0.8, -9, 10, 1.6, 18, 14), (0, 0, 0), c="wing"),
+    P("head", None, (-10, -10, -14, 20, 20, 15), (0, 12, -13), c="skin2"), P("lipU", "head", (-11, -11, -17, 22, 4, 5), (0, 0, 0), c="skin"), P("lipD", "head", (-11, 7, -17, 22, 4, 5), (0, 0, 0), c="skin"), P("lipL", "head", (7, -8, -17, 4, 16, 5), (0, 0, 0), c="skin"), P("lipR", "head", (-11, -8, -17, 4, 16, 5), (0, 0, 0), c="skin"),
+    P("gullet", "head", (-7, -7, -14.6, 14, 14, 1), (0, 0, 0), c="cloth"), P("teethT", "head", (-7, -7, -16.5, 14, 2.5, 1.5), (0, 0, 0), c="belly"), P("teethB", "head", (-7, 4.5, -16.5, 14, 2.5, 1.5), (0, 0, 0), c="belly"),
+    P("eyeCore", "head", (-3.5, -3.5, -17, 7, 7, 4), (0, 0, 0), c="horn", f=["bigeye"]),
+    P("gillL", "head", (9.5, -6, -8, 7, 12, 1), (0, 0, 0), (0, -0.6, 0), c="wing"), P("gillR", "head", (-16.5, -6, -8, 7, 12, 1), (0, 0, 0), (0, 0.6, 0), c="wing")]
+    + [P(f"feeler{_i}", "head", (-1, -1, -13, 2, 2, 13), (dx * 10, dy * 9, -15), (dy * -0.35, -dx * 0.35, 0), c="belly") for _i, (dx, dy) in enumerate(((1, -1), (-1, -1), (1, 0), (-1, 0), (1, 1), (-1, 1)))])
+PAL["morpheel"] = ranks5(pal("#5a5470", "#3c3850", "#d8c0b0", "#5a1420", "#ff9a30", wing="#8a4a6a", eye="#ff3020"))
+SPECIES["stallord"] = dict(hunch=0.0, parts=[
+    P("body", None, (-3, 0, -3, 6, 34, 6), (0, -10, 5), c="skin2"), P("pelvis", "body", (-9, 28, -6, 18, 6, 12), (0, 0, 0), c="skin2"), P("collar", "body", (-14, 1, -4, 28, 4, 7), (0, 0, 0), c="skin"),
+    *[P(f"rib{_i}{_k}", "body", (0 if _s > 0 else -14, -1.5, -9, 14, 3, 3), (_s * 2, 9 + _i * 5, 0), (0, 0, _s * 0.22), c="skin") for _i in range(4) for _k, _s in (("L", 1), ("R", -1))],
+    *[P(f"ribE{_i}{_k}", f"rib{_i}{_k}", (11 if _s > 0 else -14, -1.5, -16, 3, 3, 8), (0, 0, 0), c="skin") for _i in range(4) for _k, _s in (("L", 1), ("R", -1))],
+    *[P(f"vert{_i}", "body", (-1.5, 4 + _i * 6, 3, 3, 3, 4), (0, 0, 0), c="skin") for _i in range(5)],
+    P("rightArm", None, (-5, -2, -3, 5, 22, 5), (-14, -7, 4), c="skin", f=["hand"]), P("leftArm", None, (0, -2, -3, 5, 22, 5), (14, -7, 4), c="skin", f=["hand"]),
+    P("fingersR", "rightArm", (-7, 20, -7, 9, 3, 9), (0, 0, 0), c="skin2"), P("fingersL", "leftArm", (-2, 20, -7, 9, 3, 9), (0, 0, 0), c="skin2"),
+    P("head", None, (-9, -11, -13, 18, 13, 17), (0, -11, 0), c="skin", f=["eyes"]), P("snout", "head", (-6, -4, -24, 12, 7, 12), (0, 0, 0), c="skin", f=["nostrils"]), P("teeth", "head", (-6, 2.5, -23.5, 12, 3, 11), (0, 0, 0), c="belly"),
+    P("jaw", "head", (-6.5, 0, -20, 13, 4, 20), (0, 4, -2), (0.2, 0, 0), c="skin2"), P("swordHilt", "head", (-1.5, -22, -4, 3, 12, 3), (0, 0, 0), c="horn"), P("swordGuard", "head", (-5, -13, -4, 10, 2, 3), (0, 0, 0), c="horn"),
+    P("hornL", "head", (0, -3, -3, 13, 5, 5), (8, -7, -2), (0, 0.2, -0.35), c="belly"), P("hornL2", "hornL", (10, -13, -2.5, 4, 12, 4), (0, 0, 0), (0, 0, 0.15), c="belly"),
+    P("hornR", "head", (-13, -3, -3, 13, 5, 5), (-8, -7, -2), (0, -0.2, 0.35), c="belly"), P("hornR2", "hornR", (-14, -13, -2.5, 4, 12, 4), (0, 0, 0), (0, 0, -0.15), c="belly")])
+PAL["stallord"] = ranks5(pal("#d0c4a4", "#a89878", "#e8dcc0", "#000000", "#b060ff", eye="#c040ff"))
+SPECIES["blizzeta"] = dict(hunch=0.0, parts=[
+    P("body", None, (-7, 0, -5, 14, 12, 10), (0, 0, 0), c="skin"), P("skirtA", "body", (-10, 11, -9, 20, 7, 18), (0, 0, 0), c="wing"), P("skirtB", "body", (-13, 17, -12, 26, 6, 24), (0, 0, 0), c="wing"),
+    P("shoulderL", "body", (5, -5, -4, 7, 8, 8), (0, 0, 0), (0, 0, 0.35), c="wing"), P("shoulderR", "body", (-12, -5, -4, 7, 8, 8), (0, 0, 0), (0, 0, -0.35), c="wing"),
+    P("head", None, (-6, -11, -6, 12, 11, 11), (0, 0, -0.5), c="skin", f=["eyes"]), P("hood", "head", (-7.5, -13, -4, 15, 14, 11), (0, 0, 0), c="wing"), P("fringe", "head", (-6.5, -12, -6.8, 13, 4, 2), (0, 0, 0), c="hair"), P("shardEye", "head", (-1.5, -14.5, -7, 3, 5, 2), (0, 0, 0), (0, 0, 0.78), c="horn"),
+    *[P(f"crownI{_i}", "head", (-1.5, -11 - (2 - abs(_i - 2)) * 3, -1.5, 3, 11 + (2 - abs(_i - 2)) * 3, 3), ((_i - 2) * 3.2, -11, 0), (0, 0, (_i - 2) * 0.32), c="horn") for _i in range(5)],
+    P("rightArm", None, (-4, -1, -2, 4, 13, 4), (-9, 3, 0), c="skin2", f=["hand"]), P("leftArm", None, (0, -1, -2, 4, 13, 4), (9, 3, 0), c="skin2", f=["hand"]),
+    *[P(f"shard{_i}", "body", (-1.5, -7, -1.5, 3, 13, 3), (round(math.cos(_i * math.pi / 3 + .3), 3) * 21, 6, round(math.sin(_i * math.pi / 3 + .3), 3) * 21), (0.25, 0, 0.2), c="horn") for _i in range(6)]])
+PAL["blizzeta"] = ranks5(pal("#c0dcec", "#90b8d0", "#f0f8ff", "#3a5a7a", "#a8f0ff", hair="#e8f4ff", wing="#a0ccea", eye="#ff4060"))
+# elemental Like Likes and the TotK colour ranks
+SPECIES["like_like"]["parts"] += [P(f"shell{_i}", "body", b, (0, 0, 0), c="skin2", r=4) for _i, b in enumerate(((-8.5, -10, -8.5, 7, 9, 17), (2, -7, -8.6, 6.6, 10, 17), (-6, -13, 5, 12, 12, 4)))]
+PAL["like_like"] = [PAL["like_like"][0]] + [dict(PAL["like_like"][0], **k) for k in (dict(skin="#b8402a", skin2="#7a2418", belly="#ffb060", horn="#ff7a20", eye="#ffee60"), dict(skin="#a8d0e8", skin2="#7098b8", belly="#f0f8ff", horn="#c0f0ff", eye="#60c0ff"), dict(skin="#c8a828", skin2="#8a7218", belly="#fff0a0", horn="#fff060", eye="#ffff80"), dict(skin="#7a7468", skin2="#5a554c", belly="#c0a898", horn="#a08860", eye="#ffb040"))]
+PAL["boss_bokoblin"] = [pal("#c8452f", "#9a2f20", "#e8a878", "#d8832a", "#e8dcb8", eye="#46c8ff"), pal("#3c7c94", "#2a5c70", "#b8b878", "#d8832a", "#e8dcb8", eye="#ff3820"), pal("#3a3640", "#26222c", "#8a8070", "#b05a20", "#e8dcb8", eye="#ff3820")] * 2
+PAL["flux_construct"] = [pal("#7a8a7a", "#5a6a5a", "#9aaa9a", "#000000", "#e8a030", eye="#ffcc40"), pal("#6a8a9a", "#4a6a7a", "#9ac0d0", "#000000", "#40d8ff", eye="#80f0ff"), pal("#4a4650", "#322e38", "#7a7484", "#000000", "#ff5040", eye="#ff8060")] * 2
+NEW = {"malice_bokoblin": ("Cursed Bokoblin", "カースボコブリン"), "malice_moblin": ("Cursed Moblin", "カースモリブリン"), "malice_lizalfos": ("Cursed Lizalfos", "カースリザルフォス"), "pebblit": ("Pebblit", "イシロック"),
+       "evermean": ("Evermean", "デグボグ"), "aerocuda": ("Aerocuda", "カックーダ"), "gibdo_moth": ("Moth Gibdo", "モスギブド"), "dark_beast_ganon": ("Dark Beast Ganon", "魔獣ガノン"), "demon_king_ganondorf": ("Demon King Ganondorf", "魔王ガノンドロフ"),
+       "demon_dragon": ("Demon Dragon", "黒龍"), "mucktorok": ("Mucktorok", "オクタコス"), "morpheel": ("Morpheel", "覚醒多触類 オクタイール"), "stallord": ("Stallord", "蘇生古代獣 ハーラ・ジガント"), "blizzeta": ("Blizzeta", "覚醒大氷塊 フリザーニャ")}
+for _k in [*NEW, "like_like", "boss_bokoblin", "flux_construct"]:
+    for _p in PAL[_k]: _p.setdefault("nose", "#e8a0a8"); _p.setdefault("bandage", "#ece8d8"); _p.setdefault("bone", _p["skin2"]); _p.setdefault("joint", _p["horn"])
+
 TEX = 128
 
 
@@ -1072,10 +1208,14 @@ for _s in ("guardian", "decayed_guardian", "guardian_turret", "guardian_skywatch
 for _s in ("talus", "scaldera", "gumarm", "the_imprisoned", "tentalus"): STYLE[_s] = "stone"
 for _s in ("wizzrobe", "blizzrobe", "thunder_wizzrobe", "ghirahim", "zant", "poe", "yiga_footsoldier", "yiga_blademaster", "master_kohga", "phantom_ganon",
            "fireblight_ganon", "waterblight_ganon", "windblight_ganon", "thunderblight_ganon"): STYLE[_s] = "cloth"
+for _s in ("evermean", "gibdo_moth", "dark_beast_ganon"): STYLE[_s] = "fur"
+for _s in ("aerocuda", "demon_dragon", "morpheel"): STYLE[_s] = "scale"
+for _s in ("malice_bokoblin", "malice_moblin", "malice_lizalfos", "stallord"): STYLE[_s] = "bone"
+STYLE["pebblit"] = "stone"; STYLE["demon_king_ganondorf"] = "cloth"
 ALPHA = {"chuchu": 175, "poe": 205, "bubble_fire": 225, "bubble_ice": 225, "bubble_dark": 225}
 GLOW_HORN = set("colgera gloom_hands guardian decayed_guardian guardian_turret guardian_skywatcher calamity_ganon guardian_scout_1 guardian_scout_2 guardian_scout_3 guardian_scout_4 beamos armos koloktos "
                 "scaldera gumarm talus frox demise bubble_fire bubble_ice bubble_dark poe fireblight_ganon waterblight_ganon windblight_ganon thunderblight_ganon fyrus ghirahim "
-                "chuchu soldier_construct captain_construct shadow_beast cursed_bokoblin techno_bokoblin zant armogohma".split())
+                "chuchu soldier_construct captain_construct shadow_beast cursed_bokoblin techno_bokoblin zant armogohma malice_bokoblin malice_moblin malice_lizalfos pebblit dark_beast_ganon demon_king_ganondorf demon_dragon morpheel blizzeta stallord".split())
 RANK_EXTRA = set("bokoblin moblin lizalfos stalkoblin stalmoblin stalizalfos gibdo yiga_footsoldier yiga_blademaster soldier_construct armos bulblin dark_lizalfos techno_bokoblin "
                  "cursed_bokoblin dark_nut stalfos horriblin lynel hinox".split())
 
@@ -1410,7 +1550,7 @@ def paint2x(img, glow, parts, sid, palette, seed):
                 for _ in range(max(1, area // 700)):
                     x, y = rng.randrange(fw), rng.randrange(fh); dr.arc([x, y, x + 6, y + 4], 0, 180, fill=_sh(col, 0.6) + (90,))
             if st in ("fur", "skin", "scale") and area > 300 and rng.random() < 0.35:  # battle scar
-                x, y = rng.randrange(2, fw - 6), rng.randrange(2, fh - 6); dr.line([(x, y), (x + 5, y + 4)], fill=_sh(col, 1.5) + (200,)); dr.line([(x + 1, y), (x + 6, y + 4)], fill=_sh(col, 0.5) + (160,))
+                x, y = rng.randrange(2, max(3, fw - 6)), rng.randrange(2, max(3, fh - 6)); dr.line([(x, y), (x + 5, y + 4)], fill=_sh(col, 1.5) + (200,)); dr.line([(x + 1, y), (x + 6, y + 4)], fill=_sh(col, 0.5) + (160,))
             gtile = Image.new("RGBA", (fw, fh), (0, 0, 0, 0)); gd = ImageDraw.Draw(gtile)
             if fname == "front" and "eyes" in p["f"] and fw >= 14:  # painted face
                 eyec = hexc(palette["eye"]); ew = max(3, int(fw * 0.085)); eh = max(2, int(ew * 0.8)); ey = int(fh * 0.34)
@@ -1440,10 +1580,10 @@ def paint2x(img, glow, parts, sid, palette, seed):
 
 
 # species -> highest variant index that exists in the games (keep in sync with Species.maxRank())
-RANKED = dict(bokoblin=4, moblin=4, lizalfos=4, lynel=4, talus=4, octorok=4, soldier_construct=3, captain_construct=3, chuchu=3, gleeok=3, hinox=2, wizzrobe=2, frox=2)
+RANKED = dict(bokoblin=4, moblin=4, lizalfos=4, lynel=4, talus=4, octorok=4, soldier_construct=3, captain_construct=3, chuchu=3, gleeok=3, hinox=2, wizzrobe=2, frox=2, like_like=4, horriblin=3, boss_bokoblin=2, flux_construct=2, pebblit=2)
 
 
-BIG_SHEET = {"colgera", "frox", "hinox"}  # too many boxes for a 128px sheet
+BIG_SHEET = {"colgera", "frox", "hinox", "evermean", "dark_beast_ganon", "demon_king_ganondorf", "demon_dragon", "mucktorok", "morpheel", "stallord", "blizzeta", "gibdo_moth", "aerocuda", "like_like"}  # too many boxes for a 128px sheet
 
 
 def gen_species():
@@ -1800,8 +1940,11 @@ NAMES = {"bokoblin": ("Bokoblin", "ボコブリン"), "moblin": ("Moblin", "モ�
          "frox": ("Frox", "デグガーマ"), "stalhinox": ("Stalhinox", "スタルヒノックス"), "calamity_ganon": ("Calamity Ganon", "厄災ガノン"),
          "master_kohga": ("Master Kohga", "コーガ様"), "fireblight_ganon": ("Fireblight Ganon", "炎のカースガノン"),
          "waterblight_ganon": ("Waterblight Ganon", "水のカースガノン"), "windblight_ganon": ("Windblight Ganon", "風のカースガノン"),
-         "thunderblight_ganon": ("Thunderblight Ganon", "雷のカースガノン"), "phantom_ganon": ("Phantom Ganon", "ファントムガノン"), "gleeok": ("Gleeok", "グリオーク")}
+         "thunderblight_ganon": ("Thunderblight Ganon", "雷のカースガノン"), "phantom_ganon": ("Phantom Ganon", "ファントムガノン"), "gleeok": ("Gleeok", "グリオーク"), **NEW}
 VARIANTS = {
+    "like_like": [("Like Like", "ライクライク"), ("Fire Like", "ファイアライク"), ("Ice Like", "アイスライク"), ("Shock Like", "エレキライク"), ("Rock Like", "ロックライク")],
+    "pebblit": [("Stone Pebblit", "イシロック"), ("Igneo Pebblit", "マクロック"), ("Frost Pebblit", "カチロック")],
+    "flux_construct": [("Flux Construct", "ブロックゴーレム"), ("Flux Construct II", "ブロックゴーレム(中等)"), ("Flux Construct III", "ブロックゴーレム(上等)")],
     "lynel": [("Lynel", "赤髪ライネル"), ("Blue-Maned Lynel", "青髪ライネル"), ("White-Maned Lynel", "白髪ライネル"), ("Silver Lynel", "白銀ライネル"), ("Golden Lynel", "金ライネル")],
     "talus": [("Stone Talus", "イワロック"), ("Stone Talus (Luminous)", "イワロック(夜光)"), ("Stone Talus (Rare)", "イワロック(希少)"), ("Igneo Talus", "マグロック"), ("Frost Talus", "ガチロック")],
     "chuchu": [("Chuchu", "チュチュ"), ("Fire Chuchu", "ファイアチュチュ"), ("Ice Chuchu", "アイスチュチュ"), ("Electric Chuchu", "エレキチュチュ")],
@@ -1979,7 +2122,7 @@ def gen_data():
     d = os.path.join(RES, "data", MOD, "forge", "biome_modifier")
     os.makedirs(d, exist_ok=True)
     for f in os.listdir(d): os.remove(os.path.join(d, f))  # bosses (gleeok, phantom ganon, captain construct) are spawn-egg/command only
-    spawns = {"stalhorse": (6, 1, 2), "bokoblin": (40, 2, 4), "moblin": (20, 1, 2), "lizalfos": (25, 1, 3), "keese": (30, 2, 4), "hinox": (4, 1, 1), "talus": (8, 1, 1), "gibdo": (14, 1, 3), "horriblin": (14, 2, 3), "octorok": (12, 1, 2), "wizzrobe": (6, 1, 1), "blizzrobe": (3, 1, 1), "thunder_wizzrobe": (3, 1, 1), "lynel": (3, 1, 1), "chuchu": (30, 2, 4), "guardian": (3, 1, 1), "decayed_guardian": (4, 1, 1), "stalkoblin": (10, 2, 3), "stalmoblin": (5, 1, 2), "stalizalfos": (6, 1, 2), "yiga_footsoldier": (6, 1, 3), "yiga_blademaster": (2, 1, 1), "soldier_construct": (4, 1, 2), "frox": (2, 1, 1), "stalfos": (6, 1, 2), "dark_lizalfos": (3, 1, 2), "molduga": (1, 1, 1), "like_like": (3, 1, 1), "gloom_hands": (2, 1, 1), "flux_construct": (1, 1, 1), "bulblin": (8, 2, 4), "stalhound": (5, 1, 3), "redead": (4, 1, 2), "poe": (4, 1, 2), "tektite": (6, 1, 3), "peahat": (4, 1, 2), "bubble_fire": (3, 1, 2), "bubble_ice": (3, 1, 2), "bubble_dark": (3, 1, 2), "dodongo": (2, 1, 1), "helmasaur": (3, 1, 1), "dark_nut": (1, 1, 1), "aeralfos": (2, 1, 1), "dinolfos": (3, 1, 2), "kargarok": (3, 1, 2), "shadow_beast": (2, 1, 1), "techno_bokoblin": (3, 1, 2), "quadro_baba": (3, 1, 2), "keese_dark": (4, 1, 3), "wall_skulltula": (6, 2, 4), "petit_moldorm": (6, 3, 6), "shakomite": (3, 1, 2), "frog_magma": (3, 1, 1), "frog_elec": (3, 1, 1), "frog_dark": (3, 1, 1), "frog_water": (3, 1, 1), "armos": (2, 1, 1), "skulltula": (8, 1, 3), "deku_baba": (6, 1, 2), "cursed_bokoblin": (4, 1, 2), "lizalfos_fire": (4, 1, 2), "lizalfos_ice": (4, 1, 2), "lizalfos_elec": (4, 1, 2), "keese_fire": (6, 2, 3), "keese_ice": (6, 2, 3), "keese_elec": (6, 2, 3)}
+    spawns = {"pebblit": (8, 1, 3), "evermean": (5, 1, 2), "aerocuda": (6, 1, 2), "gibdo_moth": (5, 1, 2), "stalhorse": (6, 1, 2), "bokoblin": (40, 2, 4), "moblin": (20, 1, 2), "lizalfos": (25, 1, 3), "keese": (30, 2, 4), "hinox": (4, 1, 1), "talus": (8, 1, 1), "gibdo": (14, 1, 3), "horriblin": (14, 2, 3), "octorok": (12, 1, 2), "wizzrobe": (6, 1, 1), "blizzrobe": (3, 1, 1), "thunder_wizzrobe": (3, 1, 1), "lynel": (3, 1, 1), "chuchu": (30, 2, 4), "guardian": (3, 1, 1), "decayed_guardian": (4, 1, 1), "stalkoblin": (10, 2, 3), "stalmoblin": (5, 1, 2), "stalizalfos": (6, 1, 2), "yiga_footsoldier": (6, 1, 3), "yiga_blademaster": (2, 1, 1), "soldier_construct": (4, 1, 2), "frox": (2, 1, 1), "stalfos": (6, 1, 2), "dark_lizalfos": (3, 1, 2), "molduga": (1, 1, 1), "like_like": (3, 1, 1), "gloom_hands": (2, 1, 1), "flux_construct": (1, 1, 1), "bulblin": (8, 2, 4), "stalhound": (5, 1, 3), "redead": (4, 1, 2), "poe": (4, 1, 2), "tektite": (6, 1, 3), "peahat": (4, 1, 2), "bubble_fire": (3, 1, 2), "bubble_ice": (3, 1, 2), "bubble_dark": (3, 1, 2), "dodongo": (2, 1, 1), "helmasaur": (3, 1, 1), "dark_nut": (1, 1, 1), "aeralfos": (2, 1, 1), "dinolfos": (3, 1, 2), "kargarok": (3, 1, 2), "shadow_beast": (2, 1, 1), "techno_bokoblin": (3, 1, 2), "quadro_baba": (3, 1, 2), "keese_dark": (4, 1, 3), "wall_skulltula": (6, 2, 4), "petit_moldorm": (6, 3, 6), "shakomite": (3, 1, 2), "frog_magma": (3, 1, 1), "frog_elec": (3, 1, 1), "frog_dark": (3, 1, 1), "frog_water": (3, 1, 1), "armos": (2, 1, 1), "skulltula": (8, 1, 3), "deku_baba": (6, 1, 2), "cursed_bokoblin": (4, 1, 2), "lizalfos_fire": (4, 1, 2), "lizalfos_ice": (4, 1, 2), "lizalfos_elec": (4, 1, 2), "keese_fire": (6, 2, 3), "keese_ice": (6, 2, 3), "keese_elec": (6, 2, 3)}
     # themed biome tags (data/<mod>/tags/worldgen/biome/*.json); anything not listed spawns across the overworld
     TAGS = {
         "hot": ["#minecraft:is_badlands", "#forge:is_desert", "#minecraft:is_savanna"],
@@ -1992,7 +2135,7 @@ def gen_data():
     }
     td = os.path.join(RES, "data", MOD, "tags", "worldgen", "biome"); os.makedirs(td, exist_ok=True)
     for k, v in TAGS.items(): json.dump({"replace": False, "values": v}, open(f"{td}/{k}.json", "w"))
-    THEME = {"molduga": "desert", "gibdo": "desert", "redead": "desert", "dodongo": "hot", "keese_fire": "hot", "lizalfos_fire": "hot", "bubble_fire": "hot", "frog_magma": "hot",
+    THEME = {"evermean": "wild", "gibdo_moth": "desert", "molduga": "desert", "gibdo": "desert", "redead": "desert", "dodongo": "hot", "keese_fire": "hot", "lizalfos_fire": "hot", "bubble_fire": "hot", "frog_magma": "hot",
              "keese_ice": "cold", "blizzrobe": "cold", "lizalfos_ice": "cold", "bubble_ice": "cold", "stalhound": "cold",
              "keese_elec": "highland", "lizalfos_elec": "highland", "frog_elec": "highland", "thunder_wizzrobe": "highland", "talus": "highland", "hinox": "highland", "armos": "highland",
              "octorok": "wet", "frog_water": "wet", "petit_moldorm": "wet", "like_like": "wet",

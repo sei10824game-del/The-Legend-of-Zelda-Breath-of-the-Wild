@@ -113,6 +113,10 @@ public class CreatureModel extends EntityModel<HyruleBiped> implements ArmedMode
         boolean flier = e.species.flies;
         if (p.get("ribs") != null && (e.species == Species.STALFOS || e.species == Species.STALMASTER)) p.get("ribs").visible = e.getHealth() > e.getMaxHealth() * 0.5f; // ribs crumble with damage
         if (head != null) head.visible = !(e.species.isStal() && e.headless());
+        if (e.species == Species.MUCKTOROK) p.get("shedBody").visible = !e.shed();
+        if (e.species == Species.STALLORD) for (String n : new String[]{"body", "rightArm", "leftArm"}) p.get(n).visible = !e.shed();
+        if (e.species == Species.EVERMEAN && e.isClinging()) { for (String n : new String[]{"head", "rightArm", "leftArm"}) p.get(n).visible = false; return; } // just a tree
+        if (e.species == Species.EVERMEAN) for (String n : new String[]{"head", "rightArm", "leftArm"}) p.get(n).visible = true;
         float lean = hunch, twist = 0, dip = 0;
 
         if (head != null) { head.xRot += hpitch * rad - hunch * .75f; head.yRot += hyaw * rad; }
@@ -255,6 +259,7 @@ public class CreatureModel extends EntityModel<HyruleBiped> implements ArmedMode
             lean = 0; dip = 0; twist = 0;
         }
         if (e.species == Species.GLOOM_HANDS) { lean = 0; dip = 0; twist = 0; } // the puddle stays flat, only the arms strike
+        if (e.species == Species.EVERMEAN || e.species == Species.STALLORD || e.species == Species.DARK_BEAST_GANON || e.species == Species.MUCKTOROK) lean *= .35f;
         if (e.species == Species.FROX) lean *= .3f; // squat frog: rocks, never topples
         lean(Mth.clamp(lean, -.6f, 1.05f), twist, Math.min(dip, 3f));
     }
