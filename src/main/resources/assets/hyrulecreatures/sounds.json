@@ -1,0 +1,173 @@
+{
+ "toll": {
+  "subtitle": "subtitles.hyrulecreatures.toll",
+  "sounds": [
+   {
+    "name": "hyrulecreatures:boss/toll",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "slam": {
+  "subtitle": "subtitles.hyrulecreatures.slam",
+  "sounds": [
+   {
+    "name": "hyrulecreatures:boss/slam",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "step": {
+  "subtitle": "subtitles.hyrulecreatures.step",
+  "sounds": [
+   {
+    "name": "hyrulecreatures:boss/step",
+    "attenuation_distance": 28
+   }
+  ]
+ },
+ "fall": {
+  "subtitle": "subtitles.hyrulecreatures.fall",
+  "sounds": [
+   {
+    "name": "hyrulecreatures:boss/fall",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "whoosh": {
+  "subtitle": "subtitles.hyrulecreatures.whoosh",
+  "sounds": [
+   {
+    "name": "hyrulecreatures:boss/whoosh",
+    "attenuation_distance": 28
+   }
+  ]
+ },
+ "flame": {
+  "subtitle": "subtitles.hyrulecreatures.flame",
+  "sounds": [
+   {
+    "name": "hyrulecreatures:boss/flame",
+    "attenuation_distance": 28
+   }
+  ]
+ },
+ "snap": {
+  "subtitle": "subtitles.hyrulecreatures.snap",
+  "sounds": [
+   {
+    "name": "hyrulecreatures:boss/snap",
+    "attenuation_distance": 28
+   }
+  ]
+ },
+ "loom": {
+  "subtitle": "subtitles.hyrulecreatures.loom",
+  "sounds": [
+   {
+    "name": "hyrulecreatures:boss/loom",
+    "attenuation_distance": 28
+   }
+  ]
+ },
+ "thread": {
+  "subtitle": "subtitles.hyrulecreatures.thread",
+  "sounds": [
+   {
+    "name": "hyrulecreatures:boss/thread",
+    "attenuation_distance": 28
+   }
+  ]
+ },
+ "chime": {
+  "subtitle": "subtitles.hyrulecreatures.chime",
+  "sounds": [
+   {
+    "name": "hyrulecreatures:boss/chime",
+    "attenuation_distance": 28
+   }
+  ]
+ },
+ "spark": {
+  "subtitle": "subtitles.hyrulecreatures.spark",
+  "sounds": [
+   {
+    "name": "hyrulecreatures:boss/spark",
+    "attenuation_distance": 28
+   }
+  ]
+ },
+ "hum": {
+  "subtitle": "subtitles.hyrulecreatures.hum",
+  "sounds": [
+   {
+    "name": "hyrulecreatures:boss/hum",
+    "attenuation_distance": 28
+   }
+  ]
+ },
+ "paper": {
+  "subtitle": "subtitles.hyrulecreatures.paper",
+  "sounds": [
+   {
+    "name": "hyrulecreatures:boss/paper",
+    "attenuation_distance": 28
+   }
+  ]
+ },
+ "voice_bell": {
+  "subtitle": "subtitles.hyrulecreatures.voice_bell",
+  "sounds": [
+   {
+    "name": "hyrulecreatures:boss/voice_bell",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "voice_crab": {
+  "subtitle": "subtitles.hyrulecreatures.voice_crab",
+  "sounds": [
+   {
+    "name": "hyrulecreatures:boss/voice_crab",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "voice_loom": {
+  "subtitle": "subtitles.hyrulecreatures.voice_loom",
+  "sounds": [
+   {
+    "name": "hyrulecreatures:boss/voice_loom",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "voice_ray": {
+  "subtitle": "subtitles.hyrulecreatures.voice_ray",
+  "sounds": [
+   {
+    "name": "hyrulecreatures:boss/voice_ray",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "voice_orrery": {
+  "subtitle": "subtitles.hyrulecreatures.voice_orrery",
+  "sounds": [
+   {
+    "name": "hyrulecreatures:boss/voice_orrery",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "voice_paper": {
+  "subtitle": "subtitles.hyrulecreatures.voice_paper",
+  "sounds": [
+   {
+    "name": "hyrulecreatures:boss/voice_paper",
+    "attenuation_distance": 48
+   }
+  ]
+ }
+}

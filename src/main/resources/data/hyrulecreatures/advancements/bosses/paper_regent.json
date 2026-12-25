@@ -1,0 +1,31 @@
+{
+ "display": {
+  "icon": {
+   "item": "hyrulecreatures:crane_fan"
+  },
+  "title": {
+   "translate": "advancements.hyrulecreatures.paper_regent.title"
+  },
+  "description": {
+   "translate": "advancements.hyrulecreatures.paper_regent.description"
+  },
+  "frame": "goal"
+ },
+ "criteria": {
+  "kill": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "entity": [
+     {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+       "type": "hyrulecreatures:paper_regent"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "parent": "hyrulecreatures:bosses/root"
+}

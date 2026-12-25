@@ -1,0 +1,31 @@
+{
+ "display": {
+  "icon": {
+   "item": "hyrulecreatures:star_ring"
+  },
+  "title": {
+   "translate": "advancements.hyrulecreatures.storm_orrery.title"
+  },
+  "description": {
+   "translate": "advancements.hyrulecreatures.storm_orrery.description"
+  },
+  "frame": "goal"
+ },
+ "criteria": {
+  "kill": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "entity": [
+     {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+       "type": "hyrulecreatures:storm_orrery"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "parent": "hyrulecreatures:bosses/root"
+}

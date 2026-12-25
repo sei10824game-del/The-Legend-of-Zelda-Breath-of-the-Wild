@@ -1,0 +1,98 @@
+{
+ "display": {
+  "icon": {
+   "item": "hyrulecreatures:bell_warden_charm"
+  },
+  "title": {
+   "translate": "advancements.hyrulecreatures.root.title"
+  },
+  "description": {
+   "translate": "advancements.hyrulecreatures.root.description"
+  },
+  "background": "minecraft:textures/block/dark_oak_planks.png"
+ },
+ "criteria": {
+  "bell_warden": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "hyrulecreatures:bell_warden_charm"
+      ]
+     }
+    ]
+   }
+  },
+  "kiln_crab": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "hyrulecreatures:kiln_crab_charm"
+      ]
+     }
+    ]
+   }
+  },
+  "loom_shade": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "hyrulecreatures:loom_shade_charm"
+      ]
+     }
+    ]
+   }
+  },
+  "lantern_ray": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "hyrulecreatures:lantern_ray_charm"
+      ]
+     }
+    ]
+   }
+  },
+  "storm_orrery": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "hyrulecreatures:storm_orrery_charm"
+      ]
+     }
+    ]
+   }
+  },
+  "paper_regent": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "hyrulecreatures:paper_regent_charm"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "bell_warden",
+   "kiln_crab",
+   "loom_shade",
+   "lantern_ray",
+   "storm_orrery",
+   "paper_regent"
+  ]
+ ]
+}

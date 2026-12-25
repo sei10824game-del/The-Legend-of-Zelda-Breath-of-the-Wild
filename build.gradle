@@ -85,6 +85,10 @@ minecraft {
         client {
             // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
             property 'forge.enabledGameTestNamespaces', mod_id
+            if (project.hasProperty('film')) { // dev only: frames of an original boss's moves, -Pfilm=kiln_crab:snap,flame
+                args '--quickPlaySingleplayer', 'showcase'
+                property 'hc.film', project.property('film').toString()
+            }
             if (project.hasProperty('beam')) {
                 args '--quickPlaySingleplayer', 'showcase'
                 property 'hc.beam', project.property('beam').toString()

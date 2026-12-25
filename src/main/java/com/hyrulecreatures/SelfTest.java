@@ -9,6 +9,7 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
+import com.hyrulecreatures.boss.*;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.eventbus.api.*;
 import java.util.*;
@@ -18,13 +19,13 @@ public class SelfTest {
     record Aim(String name, Species s, int rank, String hand, double from, double height, boolean fire, boolean prime, boolean weak) {}
     // from: 1 = arrow comes from the front, -1 = from behind, 0 = from straight below
     static final List<Aim> AIMS = List.of(
-        new Aim("belfry clapper", Species.BELL_WARDEN, 0, null, 1, .4, false, false, true),
+        new Aim("belfry clapper", Species.BELL_WARDEN, 0, null, 1, .32, false, false, true),
         new Aim("belfry roof", Species.BELL_WARDEN, 0, null, 1, .85, false, false, false),
         new Aim("kiln door from behind", Species.KILN_CRAB, 0, null, -1, .55, false, false, true),
         new Aim("kiln crab front", Species.KILN_CRAB, 0, null, 1, .55, false, false, false),
         new Aim("loom, burning arrow", Species.LOOM_SHADE, 0, null, 1, .5, true, false, true),
         new Aim("loom, plain arrow", Species.LOOM_SHADE, 0, null, 1, .5, false, false, false),
-        new Aim("ray lantern", Species.LANTERN_RAY, 0, null, 1, .7, false, false, true),
+        new Aim("ray lantern", Species.LANTERN_RAY, 0, null, 1, .8, false, false, true),
         new Aim("ray from behind", Species.LANTERN_RAY, 0, null, -1, .7, false, false, false),
         new Aim("orrery behind its rings", Species.STORM_ORRERY, 0, null, 1, .5, false, false, false),
         new Aim("paper, burning arrow", Species.PAPER_REGENT, 0, null, 1, .5, true, false, true),
@@ -102,11 +103,12 @@ public class SelfTest {
         if (tick == 60) {
             lv.setChunkForced(0, 0, true); lv.setChunkForced(-1, 0, true); lv.setChunkForced(0, -1, true); lv.setChunkForced(-1, -1, true);
             lv.getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING).set(false, e.getServer());
-            recipes(lv); return;
+            recipes(lv); clips(); return;
         }
         if (tick < 100) return;
         if (tick == 100) clear(lv); // leftovers of an aborted run would catch the arrows
         if (pl == null && tick <= 125) { rally(lv, o); return; }
+        if (pl == null && tick <= 126 + 26 * 7) { relics(lv, o); return; }
         if (pl == null && idx < AIMS.size()) { aims(lv, o); return; }
         if (pl == null || sp >= Species.values().length) { System.out.println("SELFTEST DONE pass " + passes + " fail " + fails); done = true; if (e.getServer().isDedicatedServer()) e.getServer().halt(false); return; }
         fight(lv, pl);
@@ -122,6 +124,31 @@ public class SelfTest {
             check(this, !bolt.hurt(lv.damageSources().playerAttack(fp), 1), "own bolt cannot be batted twice");
         }
         if (tick == 125) { check(this, mob.isDown() && mob.getHealth() < max, "batted bolt stuns the orrery: down=" + mob.isDown() + " hp " + max + "->" + mob.getHealth()); mob.discard(); mob = null; }
+    }
+
+    /** every move and state of the original bosses has a clip, and it is exactly as long as the server thinks */
+    private void clips() {
+        for (Species s : Species.values()) if (s.original()) try (var in = new java.io.InputStreamReader(SelfTest.class.getResourceAsStream("/assets/hyrulecreatures/bosses/" + s.id + ".json"))) {
+            var c = com.google.gson.JsonParser.parseReader(in).getAsJsonObject().getAsJsonObject("clips"); Map<String, Integer> want = new HashMap<>(Map.of("idle", 0, "idle2", 0, "intro", -BossMob.INTRO_TIME, "phase", BossMob.PHASE_TIME, "down", HyruleMob.DOWN_TIME, "death", BossMob.DEATH_TIME));
+            for (Move m : Move.values()) if (m.species == s) want.put(m.clip(), m.total);
+            want.forEach((n, l) -> { int len = c.has(n) ? c.getAsJsonObject(n).get("len").getAsInt() : -999; check(this, c.has(n) && (l == 0 || (l < 0 ? len <= -l : len == l)), "clip " + s.id + "/" + n + " is " + len + " ticks, server says " + l); });
+        } catch (java.io.IOException x) { throw new java.io.UncheckedIOException(x); }
+    }
+
+    /** each summoning charm calls its boss, and each relic's ability hurts a zombie standing in front of the player */
+    private net.minecraft.world.entity.monster.Zombie dummy;
+    private void relics(ServerLevel lv, BlockPos o) {
+        int i = (tick - 126) / 26, k = (tick - 126) % 26; List<Species> six = Arrays.stream(Species.values()).filter(Species::original).toList(); if (i >= 6) { if (dummy != null) { dummy.discard(); dummy = null; for (BlockPos b : BlockPos.betweenClosed(o.offset(-8, -1, -8), o.offset(8, -1, 8))) lv.setBlockAndUpdate(b, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState()); } return; } Species s = six.get(i);
+        var fp = net.minecraftforge.common.util.FakePlayerFactory.getMinecraft(lv); Item relic = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(HyruleCreatures.ID, RelicItem.id(s))), charm = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(HyruleCreatures.ID, s.id + "_charm"));
+        if (k == 0) {
+            for (BlockPos b : BlockPos.betweenClosed(o.offset(-8, -1, -8), o.offset(8, -1, 8))) lv.setBlockAndUpdate(b, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+            fp.setPos(o.getX() + .5, o.getY(), o.getZ() + .5); fp.setYRot(0); fp.setXRot(0); ItemStack st = new ItemStack(charm, 2); fp.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, st);
+            var res = st.useOn(new net.minecraft.world.item.context.UseOnContext(fp, net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(o.below()), net.minecraft.core.Direction.UP, o.below(), false)));
+            var found = lv.getEntitiesOfClass(BossMob.class, new net.minecraft.world.phys.AABB(o).inflate(4)); check(this, res.consumesAction() && st.getCount() == 1 && found.size() == 1 && found.get(0).species == s && found.get(0).code() == BossMob.INTRO, "charm of " + s.id + " calls it: " + res + " " + found.size()); found.forEach(Entity::discard);
+            if (dummy != null) dummy.discard(); dummy = EntityType.ZOMBIE.create(lv); dummy.setPos(o.getX() + .5, o.getY(), o.getZ() + 3.5); dummy.setNoAi(true); lv.addFreshEntity(dummy);
+        }
+        if (k == 1) ((RelicItem) relic).cast(lv, fp);
+        if (k == 25) check(this, dummy.getHealth() < dummy.getMaxHealth() - 3, "relic " + RelicItem.id(s) + " hurts: " + dummy.getHealth());
     }
 
     private void aims(ServerLevel lv, BlockPos o) {

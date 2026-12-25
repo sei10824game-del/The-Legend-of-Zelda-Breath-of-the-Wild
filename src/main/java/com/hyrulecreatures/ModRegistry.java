@@ -21,8 +21,8 @@ public final class ModRegistry {
     static {
         for (Species s : Species.values()) {
             TYPES.put(s, ENTITIES.register(s.id, () -> EntityType.Builder.<HyruleBiped>of(
-                    (t, l) -> s.flies ? new Keese(t, l, s) : new HyruleBiped(t, l, s), MobCategory.MONSTER)
-                    .sized(s.w, s.h).clientTrackingRange(10).build(s.id)));
+                    (t, l) -> s.original() ? new com.hyrulecreatures.boss.BossMob(t, l, s) : s.flies ? new Keese(t, l, s) : new HyruleBiped(t, l, s), MobCategory.MONSTER)
+                    .sized(s.w, s.h).clientTrackingRange(s.original() ? 12 : 10).build(s.id)));
             int[] c = switch (s) { case BOKOBLIN -> new int[]{0xc8452f, 0xe8dcb8}; case MOBLIN -> new int[]{0xa4552f, 0x3a2418};
                 case LIZALFOS -> new int[]{0x5a9a3a, 0xe0d08a}; case HINOX -> new int[]{0x7a5a8a, 0xffe14a}; case TALUS -> new int[]{0x8a8478, 0xe0902a};
                 case OCTOROK -> new int[]{0xc8452f, 0xffffff}; case WIZZROBE -> new int[]{0x9a2a1e, 0xe8dcb8};
@@ -57,8 +57,11 @@ public final class ModRegistry {
             .sized(0.6f, 0.6f).clientTrackingRange(8).build("stal_head"));
     public static final RegistryObject<EntityType<Shot>> SHOT = ENTITIES.register("shot", () -> EntityType.Builder.<Shot>of(Shot::new, MobCategory.MISC)
             .sized(0.3f, 0.3f).clientTrackingRange(6).updateInterval(2).build("shot"));
+    public static final RegistryObject<EntityType<com.hyrulecreatures.boss.Hazard>> HAZARD = ENTITIES.register("hazard", () -> EntityType.Builder.<com.hyrulecreatures.boss.Hazard>of(com.hyrulecreatures.boss.Hazard::new, MobCategory.MISC)
+            .sized(0.5f, 0.5f).clientTrackingRange(8).updateInterval(20).fireImmune().noSummon().build("hazard"));
     private static final String[] SHOT_IDS = {"shot_rock", "shot_fire", "shot_ice", "shot_elec"};
     private static final List<RegistryObject<Item>> SHOT_ITEMS = new ArrayList<>();
+    static { for (Species s : Species.values()) if (s.original()) { ITEMS.register(s.id + "_charm", () -> new com.hyrulecreatures.boss.CharmItem(s)); ITEMS.register(com.hyrulecreatures.boss.RelicItem.id(s), () -> new com.hyrulecreatures.boss.RelicItem(s)); } }
     static { for (String id : SHOT_IDS) SHOT_ITEMS.add(ITEMS.register(id, () -> new Item(new Item.Properties()))); }
     /** type 0 rock, 1 fire, 2 ice, 3 elec */
     public static Item shotItem(int type) { return SHOT_ITEMS.get(Math.max(0, Math.min(3, type))).get(); }

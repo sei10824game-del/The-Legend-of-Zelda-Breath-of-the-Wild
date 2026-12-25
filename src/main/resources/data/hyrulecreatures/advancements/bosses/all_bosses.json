@@ -1,0 +1,101 @@
+{
+ "display": {
+  "icon": {
+   "item": "hyrulecreatures:star_ring"
+  },
+  "title": {
+   "translate": "advancements.hyrulecreatures.all_bosses.title"
+  },
+  "description": {
+   "translate": "advancements.hyrulecreatures.all_bosses.description"
+  },
+  "frame": "challenge"
+ },
+ "criteria": {
+  "bell_warden": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "entity": [
+     {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+       "type": "hyrulecreatures:bell_warden"
+      }
+     }
+    ]
+   }
+  },
+  "kiln_crab": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "entity": [
+     {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+       "type": "hyrulecreatures:kiln_crab"
+      }
+     }
+    ]
+   }
+  },
+  "loom_shade": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "entity": [
+     {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+       "type": "hyrulecreatures:loom_shade"
+      }
+     }
+    ]
+   }
+  },
+  "lantern_ray": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "entity": [
+     {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+       "type": "hyrulecreatures:lantern_ray"
+      }
+     }
+    ]
+   }
+  },
+  "storm_orrery": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "entity": [
+     {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+       "type": "hyrulecreatures:storm_orrery"
+      }
+     }
+    ]
+   }
+  },
+  "paper_regent": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "entity": [
+     {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+       "type": "hyrulecreatures:paper_regent"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "parent": "hyrulecreatures:bosses/root"
+}

@@ -110,13 +110,14 @@ public abstract class HyruleMob extends Monster {
         if (r && !down && s.getEntity() != null && isAlive()) {
             if (tickCount - lastHit > 30) streak = 0;
             streak++; lastHit = tickCount; stagger += a;
-            if (stagger >= getMaxHealth() * 0.35f || streak >= 4) knockDown(s.getEntity());
+            if (stagger >= getMaxHealth() * 0.35f || streak >= 4 && staggers()) knockDown(s.getEntity());
         }
         return r;
     }
 
     protected void slump(int ticks) { entityData.set(DOWN, ticks); entityData.set(ATK, -1); getNavigation().stop(); } // exhausted: open for a while
     protected boolean weakPoint(DamageSource s) { return false; }
+    protected boolean staggers() { return true; } // four quick hits floor it
 
     private void knockDown(Entity src) {
         entityData.set(DOWN, DOWN_TIME); entityData.set(ATK, -1);

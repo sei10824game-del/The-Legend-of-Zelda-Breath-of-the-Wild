@@ -1,0 +1,31 @@
+{
+ "display": {
+  "icon": {
+   "item": "hyrulecreatures:fire_tongs"
+  },
+  "title": {
+   "translate": "advancements.hyrulecreatures.kiln_crab.title"
+  },
+  "description": {
+   "translate": "advancements.hyrulecreatures.kiln_crab.description"
+  },
+  "frame": "goal"
+ },
+ "criteria": {
+  "kill": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "entity": [
+     {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+       "type": "hyrulecreatures:kiln_crab"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "parent": "hyrulecreatures:bosses/root"
+}

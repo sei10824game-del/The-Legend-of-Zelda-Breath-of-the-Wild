@@ -26,12 +26,13 @@ public class ClientSetup {
 
     @SubscribeEvent
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions e) {
-        for (Species s : Species.values()) e.registerLayerDefinition(HyruleRenderer.layer(s), () -> Spec.get(s.id).layer());
+        for (Species s : Species.values()) if (!s.original()) e.registerLayerDefinition(HyruleRenderer.layer(s), () -> Spec.get(s.id).layer());
     }
     @SubscribeEvent
     public static void renderers(EntityRenderersEvent.RegisterRenderers e) {
         e.registerEntityRenderer(ModRegistry.STAL_HEAD.get(), StalHeadRenderer::new);
-        e.registerEntityRenderer(ModRegistry.SHOT.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
-        ModRegistry.TYPES.forEach((s, t) -> e.registerEntityRenderer(t.get(), ctx -> new HyruleRenderer(ctx, s)));
+        e.registerEntityRenderer(ModRegistry.SHOT.get(), com.hyrulecreatures.client.boss.ShotRenderer::new);
+        e.registerEntityRenderer(ModRegistry.HAZARD.get(), com.hyrulecreatures.client.boss.HazardRenderer::new);
+        ModRegistry.TYPES.forEach((s, t) -> e.registerEntityRenderer(t.get(), ctx -> s.original() ? new com.hyrulecreatures.client.boss.BossRenderer(ctx, s) : new HyruleRenderer(ctx, s)));
     }
 }

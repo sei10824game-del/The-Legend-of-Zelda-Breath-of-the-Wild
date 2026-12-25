@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": [" A ", "BMB", " P "], "key": {"A": {"item": "minecraft:feather"}, "B": {"item": "minecraft:paper"}, "M": {"item": "minecraft:gold_ingot"}, "P": {"item": "minecraft:paper"}}, "result": {"item": "hyrulecreatures:paper_regent_charm"}}

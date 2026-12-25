@@ -20,6 +20,7 @@ public class Shot extends ThrowableItemProjectile {
         entityData.set(TYPE, type); this.damage = damage; setItem(stack);
     }
     @Override protected void defineSynchedData() { super.defineSynchedData(); entityData.define(TYPE, 0); }
+    public int type() { return entityData.get(TYPE); }
     @Override protected Item getDefaultItem() { return ModRegistry.shotItem(0); }
     @Override protected float getGravity() { return entityData.get(TYPE) == 0 ? 0.03f : 0f; }
 

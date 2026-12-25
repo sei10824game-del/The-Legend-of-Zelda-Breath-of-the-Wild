@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": [" A ", "BMB", " P "], "key": {"A": {"item": "minecraft:bell"}, "B": {"item": "minecraft:mossy_cobblestone"}, "M": {"item": "minecraft:soul_lantern"}, "P": {"item": "minecraft:paper"}}, "result": {"item": "hyrulecreatures:bell_warden_charm"}}

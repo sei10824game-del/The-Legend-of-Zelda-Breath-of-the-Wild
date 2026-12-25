@@ -18,6 +18,7 @@ public class HyruleCreatures {
         ModRegistry.ENTITIES.register(bus);
         ModRegistry.ITEMS.register(bus);
         ModRegistry.TABS.register(bus);
+        com.hyrulecreatures.boss.BossSounds.ALL.register(bus);
         bus.addListener((EntityAttributeCreationEvent e) ->
                 ModRegistry.TYPES.forEach((s, t) -> e.put(t.get(), HyruleBiped.attributes(s).build())));
         bus.addListener((EntityAttributeCreationEvent e) -> e.put(ModRegistry.STAL_HEAD.get(),

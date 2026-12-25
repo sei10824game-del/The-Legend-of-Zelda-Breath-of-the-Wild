@@ -1118,52 +1118,6 @@ def _ring(n, count, r, size, y, tilt, c, parent=None, off=0.0):  # hoop of block
     return out
 
 
-SPECIES["bell_warden"] = dict(hunch=0.0, parts=[  # a walking belfry: four stone legs, a bronze bell under a tiled roof
-    P("body", None, (-9, -8, -9, 18, 4, 18), (0, 2, 0), c="skin"), P("bellTop", "body", (-5, -4, -5, 10, 4, 10), (0, 0, 0), c="belly"), P("bellMid", "body", (-6.5, 0, -6.5, 13, 7, 13), (0, 0, 0), c="belly", f=["stripes"]), P("bellRim", "body", (-8, 7, -8, 16, 3, 16), (0, 0, 0), c="horn"),
-    P("clapper", "body", (-1, 4, -1, 2, 9, 2), (0, 0, 0), c="skin2"), P("clapBall", "clapper", (-2.5, 12, -2.5, 5, 5, 5), (0, 0, 0), c="wing"),
-    P("roofA", "body", (-12, -11, -12, 24, 3, 24), (0, 0, 0), c="cloth"), P("roofB", "body", (-9, -14, -9, 18, 3, 18), (0, 0, 0), c="cloth"), P("roofC", "body", (-5, -17, -5, 10, 3, 10), (0, 0, 0), c="cloth"), P("finial", "body", (-1, -23, -1, 2, 6, 2), (0, 0, 0), c="horn"),
-    P("mossA", "body", (-12.4, -10.5, 3, 7, 5, 8), (0, 0, 0), c="hair"), P("mossB", "body", (5, -14.4, -9.4, 5, 5, 6), (0, 0, 0), c="hair"),
-    P("head", None, (-4, -3, -2, 8, 7, 3), (0, -4, -10), c="skin2", f=["eyes"]), P("brow", "head", (-5, -5, -3, 10, 2, 4), (0, 0, 0), c="skin"), P("beardStone", "head", (-2.5, 4, -1.8, 5, 4, 2), (0, 0, 0), c="skin"),
-    *[q for nm, sx, sz in (("frontRightLeg", -1, -1), ("frontLeftLeg", 1, -1), ("backRightLeg", -1, 1), ("backLeftLeg", 1, 1)) for q in (P(nm, None, (-2.5, 0, -2.5, 5, 20, 5), (sx * 8.5, -1, sz * 8.5), c="skin"), P(nm + "Foot", nm, (-3.5, 20, -3.5, 7, 5, 7), (0, 0, 0), c="skin2"), P(nm + "Band", nm, (-3, 8, -3, 6, 2, 6), (0, 0, 0), c="horn"))]])
-PAL["bell_warden"] = ranks5(pal("#8a8478", "#6c675e", "#a87a3a", "#3a5a66", "#d8a848", hair="#5f7a3c", wing="#e8d090", eye="#7ff0d0"))
-SPECIES["kiln_crab"] = dict(hunch=0.0, parts=[  # a crab that wears a pottery kiln for a shell
-    P("body", None, (-10, -4, -8, 20, 7, 16), (0, 14, 0), c="skin"), P("kilnA", "body", (-8, -11, -6, 16, 8, 15), (0, 0, 0), c="skin2", f=["stripes"]), P("kilnB", "body", (-6, -16, -4, 12, 6, 11), (0, 0, 0), c="skin2", f=["stripes"]), P("chimney", "body", (-2.5, -25, 1, 5, 10, 5), (0, 0, 0), c="belly"), P("chimneyLip", "body", (-3.5, -26, 0, 7, 2, 7), (0, 0, 0), c="skin2"),
-    P("kilnDoor", "body", (-4, -10, 8.4, 8, 7, 1.5), (0, 0, 0), c="horn"), P("potA", "body", (4, -15, -5, 5, 5, 5), (0, 0, 0), c="cloth"), P("potB", "body", (-9, -14, 2, 4, 4, 4), (0, 0, 0), c="cloth"),
-    P("head", None, (-5, -3, -4, 10, 6, 5), (0, 14, -7), c="skin"), P("stalkL", "head", (2, -9, -3, 1.6, 7, 1.6), (0, 0, 0), (0, 0, 0.15), c="skin2"), P("stalkR", "head", (-3.6, -9, -3, 1.6, 7, 1.6), (0, 0, 0), (0, 0, -0.15), c="skin2"), P("eyeKL", "stalkL", (1, -12, -4, 4, 4, 4), (0, 0, 0), c="eye"), P("eyeKR", "stalkR", (-5, -12, -4, 4, 4, 4), (0, 0, 0), c="eye"),
-    P("jaw", "head", (-3, 2, -4.5, 6, 2, 3), (0, 0, 0), c="belly"),
-    P("rightArm", None, (-3, -2, -10, 5, 5, 12), (-11, 13, -6), (0, 0.3, 0), c="skin"), P("clawRA", "rightArm", (-7, -6, -21, 11, 10, 12), (0, 0, 0), c="skin"), P("clawRB", "rightArm", (-6, -5, -30, 4, 8, 10), (0, 0, 0), (0, 0.12, 0), c="belly"), P("clawRC", "rightArm", (0, -4, -28, 3, 6, 8), (0, 0, 0), (0, -0.12, 0), c="belly"),
-    P("leftArm", None, (-2, -2, -9, 4, 4, 11), (11, 13, -6), (0, -0.3, 0), c="skin"), P("clawLA", "leftArm", (-2, -3, -16, 6, 6, 8), (0, 0, 0), c="skin"), P("clawLB", "leftArm", (-2, -2, -22, 2, 4, 7), (0, 0, 0), c="belly"), P("clawLC", "leftArm", (2, -2, -21, 2, 4, 6), (0, 0, 0), c="belly")] + spider_legs(6, 15, 8, 0.75, 7, 6, math.pi / 6))
-PAL["kiln_crab"] = ranks5(pal("#4a6472", "#a8663e", "#d8c8a8", "#3f7f78", "#ff9a30", eye="#ffe27a"))
-SPECIES["loom_shade"] = dict(hunch=0.0, parts=[  # a floating loom; the weaver is only the cloth it wove
-    P("body", None, (-4, 0, -2, 8, 14, 4), (0, -2, 0), c="cloth", f=["stripes"]), P("robe", "body", (-6, 13, -3.5, 12, 11, 7), (0, 0, 0), c="cloth", f=["stripes"]), P("hemL", "body", (1, 23, -2.5, 5, 6, 5), (0, 0, 0), c="wing"), P("hemR", "body", (-6, 23, -2.5, 5, 4, 5), (0, 0, 0), c="wing"),
-    P("beamT", "body", (-17, -16, 4, 34, 3, 3), (0, 0, 0), c="skin"), P("postL", "body", (14, -13, 4, 3, 30, 3), (0, 0, 0), c="skin"), P("postR", "body", (-17, -13, 4, 3, 30, 3), (0, 0, 0), c="skin"), P("beamB", "body", (-17, 14, 4, 34, 3, 3), (0, 0, 0), c="skin"), P("knobL", "body", (17, -16, 3.5, 3, 4, 4), (0, 0, 0), c="horn"), P("knobR", "body", (-20, -16, 3.5, 3, 4, 4), (0, 0, 0), c="horn"),
-    *[P(f"warp{i}", "body", (-12.6 + i * 3.6, -13, 5, 1, 27, 1), (0, 0, 0), c="belly" if i % 2 else "wing") for i in range(8)], P("weave", "body", (-13, 3, 4.6, 26, 11, 1.8), (0, 0, 0), c="wing", f=["stripes"]),
-    P("head", None, (-3.5, -8, -3.5, 7, 8, 7), (0, -2, 0), c="belly", f=["eyes"]), P("veil", "head", (-4.5, -9, -4, 9, 3, 9), (0, 0, 0), c="wing"), P("veilB", "head", (-4.5, -7, 3.4, 9, 13, 1.2), (0, 0, 0), c="wing"), P("needleA", "head", (-9, -10.5, 0, 18, 1.2, 1.2), (0, 0, 0), (0, 0, 0.3), c="horn"),
-    P("rightArm", None, (-3, -1, -1.5, 3, 15, 3), (-4, 0, 0), c="cloth"), P("leftArm", None, (0, -1, -1.5, 3, 15, 3), (4, 0, 0), c="cloth"), P("shuttleR", "rightArm", (-2.8, 13, -13, 2.4, 2.4, 22), (0, 0, 0), c="horn"), P("shuttleL", "leftArm", (0.4, 13, -13, 2.4, 2.4, 22), (0, 0, 0), c="horn"),
-    P("armR2", "body", (-2.5, 0, -1.2, 2.5, 13, 2.5), (-4, 6, 0), (-0.7, 0, 0.7), c="wing"), P("armL2", "body", (0, 0, -1.2, 2.5, 13, 2.5), (4, 6, 0), (-0.7, 0, -0.7), c="wing")])
-PAL["loom_shade"] = ranks5(pal("#6a4630", "#4c3222", "#e8dcc4", "#2c3560", "#e0b050", wing="#b8405a", eye="#60e0c0"))
-SPECIES["lantern_ray"] = dict(hunch=0.0, parts=[  # a sky ray that carries a paper lantern on a long lure
-    P("body", None, (-7, -3, -10, 14, 6, 22), (0, 12, 0), c="skin"), P("backRidge", "body", (-3, -5, -6, 6, 3, 16), (0, 0, 0), c="skin2"), P("bellyR", "body", (-6, 2.5, -8, 12, 1.5, 18), (0, 0, 0), c="belly"),
-    P("wingL", "body", (0, -1.5, -7, 14, 3, 16), (6, 0, 0), c="skin"), P("wingL2", "wingL", (13, -1, -4, 11, 2, 10), (0, 0, 0), c="wing"), P("wingR", "body", (-14, -1.5, -7, 14, 3, 16), (-6, 0, 0), c="skin"), P("wingR2", "wingR", (-24, -1, -4, 11, 2, 10), (0, 0, 0), c="wing"),
-    P("head", None, (-6, -3, -6, 12, 6, 7), (0, 12, -9), c="skin2", f=["eyes"]), P("lobeL", "head", (4, -1, -12, 3, 3, 8), (0, 0, 0), (0, 0.2, 0), c="wing"), P("lobeR", "head", (-7, -1, -12, 3, 3, 8), (0, 0, 0), (0, -0.2, 0), c="wing"), P("jaw", "head", (-4, 2, -6, 8, 2, 6), (0, 0, 0), c="belly"),
-    P("lure", "head", (-0.8, -15, -1, 1.6, 14, 1.6), (0, 0, 0), (0.35, 0, 0), c="skin2"), P("lureArm", "lure", (-0.8, -15, -14, 1.6, 1.6, 14), (0, 0, 0), c="skin2"), P("lantCap", "lure", (-3, -13, -17, 6, 1.5, 6), (0, 0, 0), c="cloth"), P("lantern", "lure", (-3.5, -11.5, -17.5, 7, 8, 7), (0, 0, 0), c="horn"), P("lantTail", "lure", (-1, -3.5, -15, 2, 4, 2), (0, 0, 0), c="cloth"),
-    P("tail1", "body", (-2, -1.5, 0, 4, 3, 13), (0, 0, 11), c="skin2"), P("tail2", "tail1", (-1.2, -1, 0, 2.4, 2, 13), (0, 0, 12), c="skin2"), P("tail3", "tail2", (-3, -0.6, 0, 6, 1.2, 9), (0, 0, 12), c="wing")])
-PAL["lantern_ray"] = ranks5(pal("#34506e", "#24384e", "#c8dce0", "#8a3040", "#ffe6a0", wing="#6ab0c8", eye="#e8fbff"))
-SPECIES["storm_orrery"] = dict(hunch=0.0, parts=[  # a brass star-chart machine; the rings guard the storm in its core
-    P("body", None, (-6.5, -6.5, -6.5, 13, 13, 13), (0, 2, 0), c="wing"), P("coreA", "body", (-10, -2, -2, 20, 4, 4), (0, 0, 0), c="horn"), P("coreB", "body", (-2, -10, -2, 4, 20, 4), (0, 0, 0), c="horn"), P("coreC", "body", (-2, -2, -8, 4, 4, 18), (0, 0, 0), c="horn"),
-    P("head", None, (-4, -4, -1.5, 8, 8, 2), (0, 2, -7.5), c="belly", f=["bigeye"])] +
-    _ring("ringA", 12, 21, 2.6, 2, (0.25, 0, 0.2), "skin") + _ring("ringB", 10, 16, 2.4, 2, (1.4, 0, 0.3), "skin2") + _ring("ringC", 8, 11, 2.2, 2, (0.8, 0, -1.0), "skin") + [
-    P("moonA", "ringA", (17, -3, -3, 6, 6, 6), (0, 0, 0), c="belly"), P("moonB", "ringB", (-18.5, -2.5, -2.5, 5, 5, 5), (0, 0, 0), c="cloth"), P("moonC", "ringC", (-2, -2, 9, 4, 4, 4), (0, 0, 0), c="hair")])
-PAL["storm_orrery"] = ranks5(pal("#a88a4a", "#7c6534", "#e8e4d0", "#7a4a8a", "#ffe860", hair="#4a8a7a", wing="#4a5ab8", eye="#40c8ff"))
-SPECIES["paper_regent"] = dict(hunch=0.0, parts=[  # folded courtier first, refolds itself into a crane at half health
-    P("body", None, (-5, 0, -3, 10, 12, 6), (0, 0, 0), c="skin"), P("foldA", "body", (-7, 0, -3.6, 9, 13, 1), (0, 0, 0), (0, 0, -0.25), c="cloth"), P("foldB", "body", (-2, 0, -4, 9, 13, 1), (0, 0, 0), (0, 0, 0.25), c="belly"), P("sash", "body", (-5.5, 9, -4.4, 11, 3, 8), (0, 0, 0), c="horn"),
-    P("head", None, (-3.5, -8, -3.5, 7, 8, 7), (0, 0, 0), c="belly", f=["eyes"]), P("capA", "head", (-5, -10, -4.5, 10, 2, 9), (0, 0, 0), c="cloth"), P("capB", "head", (-1.5, -19, -1, 3, 10, 4), (0, 0, 0), (-0.25, 0, 0), c="cloth"), P("beak", "head", (-1.2, -4, -11, 2.4, 2.4, 8), (0, 0, 0), c="horn"),
-    P("shedRobe", None, (-8, 0, -5, 16, 13, 10), (0, 11, 0), c="skin", f=["stripes"]), P("shedRobeB", "shedRobe", (-10, 8, -6, 20, 5, 13), (0, 0, 0), c="cloth"),
-    P("rightArm", None, (-3, -1, -1.5, 3, 12, 3), (-5, 2, 0), c="skin"), P("leftArm", None, (0, -1, -1.5, 3, 12, 3), (5, 2, 0), c="skin"), P("sleeveR", "rightArm", (-5, 4, -4, 6, 9, 8), (0, 0, 0), c="cloth"), P("sleeveL", "leftArm", (-1, 4, -4, 6, 9, 8), (0, 0, 0), c="cloth"),
-    *[P(f"fan{i}", "rightArm", (-1.2, 0, -16, 1, 3, 16), (-1.5, 12, 0), ((i - 2) * 0.28, 0, 0), c="horn" if i % 2 else "belly") for i in range(5)],
-    P("craneWL", None, (0, -0.6, -6, 26, 1.2, 14), (4, 3, 2), (0, -0.2, -0.45), c="skin"), P("craneWL2", "craneWL", (24, -0.5, -3, 14, 1, 8), (0, 0, 0), c="cloth"), P("craneWR", None, (-26, -0.6, -6, 26, 1.2, 14), (-4, 3, 2), (0, 0.2, 0.45), c="skin"), P("craneWR2", "craneWR", (-38, -0.5, -3, 14, 1, 8), (0, 0, 0), c="cloth"),
-    P("craneTail", None, (-3, -1, 0, 6, 2, 20), (0, 9, 2), (0.45, 0, 0), c="cloth"), P("craneTailB", "craneTail", (-5, -0.6, 18, 10, 1.2, 9), (0, 0, 0), c="horn")])
-PAL["paper_regent"] = ranks5(pal("#e6dcc8", "#c8bca4", "#f6f0e2", "#2f5d50", "#c84a34", eye="#202020"))
 ORIGINALS = {"bell_warden": ("Kanemori, the Walking Belfry", "鳴鐘の番人 カネモリ"), "kiln_crab": ("Higama, the Kiln-Backed Crab", "窯背の大蟹 ヒガマ"), "loom_shade": ("Oribe, the Loom Shade", "影織り オリベ"),
     "lantern_ray": ("Miotsukushi, the Lantern Ray", "灯籠エイ ミオツクシ"), "storm_orrery": ("Tenkyu, the Storm Orrery", "雷環儀 テンキュウ"), "paper_regent": ("Shikigami, the Paper Regent", "折紙の摂政 シキガミ")}
 
@@ -1270,10 +1224,9 @@ for _s in ("wizzrobe", "blizzrobe", "thunder_wizzrobe", "ghirahim", "zant", "poe
 for _s in ("evermean", "gibdo_moth", "dark_beast_ganon"): STYLE[_s] = "fur"
 for _s in ("aerocuda", "demon_dragon", "morpheel"): STYLE[_s] = "scale"
 for _s in ("malice_bokoblin", "malice_moblin", "malice_lizalfos", "stallord"): STYLE[_s] = "bone"
-STYLE.update(bell_warden="stone", kiln_crab="scale", loom_shade="cloth", lantern_ray="scale", storm_orrery="metal", paper_regent="cloth")
 STYLE["pebblit"] = "stone"; STYLE["demon_king_ganondorf"] = "cloth"
 ALPHA = {"chuchu": 175, "poe": 205, "bubble_fire": 225, "bubble_ice": 225, "bubble_dark": 225}
-GLOW_HORN = set("kiln_crab lantern_ray storm_orrery colgera gloom_hands guardian decayed_guardian guardian_turret guardian_skywatcher calamity_ganon guardian_scout_1 guardian_scout_2 guardian_scout_3 guardian_scout_4 beamos armos koloktos "
+GLOW_HORN = set("colgera gloom_hands guardian decayed_guardian guardian_turret guardian_skywatcher calamity_ganon guardian_scout_1 guardian_scout_2 guardian_scout_3 guardian_scout_4 beamos armos koloktos "
                 "scaldera gumarm talus frox demise bubble_fire bubble_ice bubble_dark poe fireblight_ganon waterblight_ganon windblight_ganon thunderblight_ganon fyrus ghirahim "
                 "chuchu soldier_construct captain_construct shadow_beast cursed_bokoblin techno_bokoblin zant armogohma malice_bokoblin malice_moblin malice_lizalfos pebblit dark_beast_ganon demon_king_ganondorf demon_dragon morpheel blizzeta stallord".split())
 RANK_EXTRA = set("bokoblin moblin lizalfos stalkoblin stalmoblin stalizalfos gibdo yiga_footsoldier yiga_blademaster soldier_construct armos bulblin dark_lizalfos techno_bokoblin "
@@ -1643,7 +1596,7 @@ def paint2x(img, glow, parts, sid, palette, seed):
 RANKED = dict(bokoblin=4, moblin=4, lizalfos=4, lynel=4, talus=4, octorok=4, soldier_construct=3, captain_construct=3, chuchu=3, gleeok=3, hinox=2, wizzrobe=2, frox=2, like_like=4, horriblin=3, boss_bokoblin=2, flux_construct=2, pebblit=2)
 
 
-BIG_SHEET = {"colgera", "frox", "hinox", "evermean", "dark_beast_ganon", "demon_king_ganondorf", "demon_dragon", "mucktorok", "morpheel", "stallord", "blizzeta", "gibdo_moth", "aerocuda", "like_like"} | set(ORIGINALS)  # too many boxes for a 128px sheet
+BIG_SHEET = {"colgera", "frox", "hinox", "evermean", "dark_beast_ganon", "demon_king_ganondorf", "demon_dragon", "mucktorok", "morpheel", "stallord", "blizzeta", "gibdo_moth", "aerocuda", "like_like"}  # too many boxes for a 128px sheet
 
 
 def gen_species():
@@ -2042,6 +1995,13 @@ def gen_lang():
                 L[f"item.{MOD}.{sid}_{rn}_spawn_egg"] = full + (" Spawn Egg", "のスポーンエッグ")[idx]
         for w in W:
             L[f"item.{MOD}.{w[0]}"] = w[1 + idx]
+        for sid, o in BOSS_ITEMS.items():
+            for suf, n in zip(("horn", "fang", "guts"), o["parts"]): L[f"item.{MOD}.{sid}_{suf}"] = n[idx]
+            rid, en, ja, den, dja = o["relic"]; L[f"item.{MOD}.{rid}"] = (en, ja)[idx]; L[f"item.{MOD}.{rid}.desc"] = (den, dja)[idx]
+            L[f"item.{MOD}.{sid}_charm"] = (f"Summoning Charm: {NAMES[sid][0].split(',')[0]}", f"召喚札「{NAMES[sid][1].split(' ')[1]}」")[idx]
+            L[f"boss.{MOD}.{sid}.name"] = (NAMES[sid][0].split(",")[0], NAMES[sid][1].split(" ")[1])[idx]; L[f"boss.{MOD}.{sid}.epithet"] = o["epithet"][idx]
+            L[f"advancements.{MOD}.{sid}.title"] = o["title"][idx]; L[f"advancements.{MOD}.{sid}.description"] = (f"Defeat {NAMES[sid][0]}", f"{NAMES[sid][1]}を倒す")[idx]
+        L.update({k.replace("@", MOD): v[idx] for k, v in BOSS_TEXT.items()})
         json.dump(L, open(f"{A}/lang/{code}.json", "w"), ensure_ascii=False, indent=1)
 
 
@@ -2178,6 +2138,51 @@ def gen_eggs():
     J.dump({sid: [[PAL[sid][r]["skin"], PAL[sid][r]["horn"]] for r in range(5)] for sid in SPECIES}, open(f"{A}/eggs.json", "w"))
 
 
+def gen_bosses():
+    """drops, summoning charms, relics and advancements of the original bosses (their meshes and icons come from gen_bosses.py)"""
+    ld = os.path.join(RES, "data", MOD, "loot_tables", "entities"); rd = os.path.join(RES, "data", MOD, "recipes"); ad = os.path.join(RES, "data", MOD, "advancements", "bosses"); os.makedirs(ad, exist_ok=True)
+    item = lambda n, **k: dict({"type": "minecraft:item", "name": f"{MOD}:{n}"}, **k)
+    adv = lambda n, icon, parent, crit, **k: json.dump(dict({"display": dict({"icon": {"item": icon}, "title": {"translate": f"advancements.{MOD}.{n}.title"}, "description": {"translate": f"advancements.{MOD}.{n}.description"}}, **k), "criteria": crit}, **({"parent": parent} if parent else {})), open(f"{ad}/{n}.json", "w"), indent=1)
+    kill = lambda sid: {"trigger": "minecraft:player_killed_entity", "conditions": {"entity": [{"condition": "minecraft:entity_properties", "entity": "this", "predicate": {"type": f"{MOD}:{sid}"}}]}}
+    adv("root", f"{MOD}:bell_warden_charm", None, {sid: {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": [f"{MOD}:{sid}_charm"]}]}} for sid in BOSS_ITEMS}, background="minecraft:textures/block/dark_oak_planks.png")
+    f = json.load(open(f"{ad}/root.json")); f["requirements"] = [[*BOSS_ITEMS]]; json.dump(f, open(f"{ad}/root.json", "w"), indent=1)
+    adv("all_bosses", f"{MOD}:star_ring", f"{MOD}:bosses/root", {sid: kill(sid) for sid in BOSS_ITEMS}, frame="challenge")
+    for sid, o in BOSS_ITEMS.items():
+        rid = o["relic"][0]; n, c, x, y = (hexc(v) + (255,) for v in o["charm"]); adv(sid, f"{MOD}:{rid}", f"{MOD}:bosses/root", {"kill": kill(sid)}, frame="goal")
+        pools = [{"rolls": 1, "entries": [item(rid)]}] + [{"rolls": 1, "entries": [item(f"{sid}_{suf}", functions=[{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": m}}])]} for suf, m in (("horn", 1), ("fang", 3), ("guts", 2))]
+        json.dump({"type": "minecraft:entity", "pools": pools}, open(f"{ld}/{sid}.json", "w"))
+        for i in (f"{sid}_horn", f"{sid}_fang", f"{sid}_guts", f"{sid}_charm", f"{sid}_spawn_egg"): json.dump({"parent": "minecraft:item/generated", "textures": {"layer0": f"{MOD}:item/{i}"}}, open(f"{A}/models/item/{i}.json", "w"))
+        json.dump({"parent": "minecraft:item/handheld", "textures": {"layer0": f"{MOD}:item/{rid}"}, "display": {"thirdperson_righthand": {"rotation": [0, -90, 55], "translation": [0, 5, .5], "scale": [1.15, 1.15, 1.15]}, "firstperson_righthand": {"rotation": [0, -90, 25], "translation": [1.13, 3.6, 1.13], "scale": [.8, .8, .8]}}}, open(f"{A}/models/item/{rid}.json", "w"))
+        a, b, m = o["recipe"]; json.dump({"type": "minecraft:crafting_shaped", "category": "misc", "pattern": [" A ", "BMB", " P "], "key": {"A": {"item": f"minecraft:{a}"}, "B": {"item": f"minecraft:{b}"}, "M": {"item": f"minecraft:{m}"}, "P": {"item": "minecraft:paper"}}, "result": {"item": f"{MOD}:{sid}_charm"}}, open(f"{rd}/{sid}_charm.json", "w"))
+        im = Image.new("RGBA", (32, 32)); d = ImageDraw.Draw(im); d.rectangle((9, 2, 23, 30), fill=shade(n[:3], .35)); d.rectangle((10, 3, 22, 29), fill=n)  # a paper talisman with the boss's seal
+        for q in range(3, 30): d.point((10, q), shade(n[:3], 1.08)); d.point((22, q), shade(n[:3], .82))
+        d.rectangle((11, 4, 21, 5), fill=x); d.rectangle((11, 27, 21, 28), fill=x); d.ellipse((11, 8, 21, 18), fill=c); d.ellipse((13, 10, 19, 16), fill=y); d.ellipse((15, 12, 17, 14), fill=c); d.line((16, 19, 16, 25), fill=c)
+        for q, w in ((20, 3), (22, 2), (24, 3)): d.line((16 - w, q, 16 + w, q), fill=c)
+        d.line((14, 0, 18, 0), fill=x); d.line((15, 1, 17, 1), fill=x); im.save(f"{A}/textures/item/{sid}_charm.png")
+
+
+# parts: horn / fang / guts drops; charm: paper, seal, trim, seal eye; recipe: top, sides, middle
+BOSS_ITEMS = {
+    "bell_warden": dict(parts=(("Ghost-Light Lantern", "霊火の吊灯籠"), ("Striker Splinter", "撞木の欠片"), ("Bell Clapper", "鐘の舌")), relic=("tollhammer", "Mallet of Kanemori", "カネモリの撞木槌", "Right-click: a shockwave around you throws enemies into the air", "右クリック:周囲に衝撃波を起こし、敵を打ち上げる"),
+        epithet=("The Walking Belfry", "鳴鐘の番人"), title=("Silence the Bell", "鐘の音は止んだ"), charm=("#e8dcc0", "#2f7a6a", "#a8402c", "#6ff0d0"), recipe=("bell", "mossy_cobblestone", "soul_lantern")),
+    "kiln_crab": dict(parts=(("Great Crab Claw", "大蟹の鋏"), ("Kiln-Fired Pot", "窯出しの壺"), ("Ember Eye", "熾火の眼")), relic=("fire_tongs", "Higama's Fire Tongs", "ヒガマの火箸", "Right-click: breathe a cone of flame", "右クリック:前方へ炎を噴きつける"),
+        epithet=("The Kiln-Backed Crab", "窯背の大蟹"), title=("Overfired", "焼き過ぎにご用心"), charm=("#efe0c4", "#c84a1c", "#3a5a6c", "#ffc24a"), recipe=("campfire", "brick", "nautilus_shell")),
+    "loom_shade": dict(parts=(("Shadow Shuttle", "影織りの杼"), ("Crimson Spool", "緋色の糸巻"), ("Loom Gear", "織機の歯車")), relic=("loom_needle", "Oribe's Golden Needle", "オリベの金針", "Right-click: throw a fan of five needles", "右クリック:金の針を扇状に五本投げる"),
+        epithet=("The Loom Shade", "影織り"), title=("Loose Threads", "糸の切れ目"), charm=("#ece2cc", "#27305e", "#a8324a", "#e0b04a"), recipe=("loom", "string", "phantom_membrane")),
+    "lantern_ray": dict(parts=(("Great Ray Lantern", "澪の大灯籠"), ("Ray Tail Fin", "大鱏の尾鰭"), ("Drifting Lantern", "背の小灯籠")), relic=("lantern_pole", "Miotsukushi's Lantern Pole", "ミオツクシの灯竿", "Right-click: ice blossoms race ahead of you", "右クリック:前方へ氷の花を走らせる"),
+        epithet=("The Lantern Ray", "灯籠エイ"), title=("Lights Out", "灯を落とす"), charm=("#e4ecec", "#1f5a86", "#8a3040", "#ffd27a"), recipe=("lantern", "prismarine_shard", "blue_ice")),
+    "storm_orrery": dict(parts=(("Little Sun", "真鍮の小太陽"), ("Brass Planet", "真鍮の惑星"), ("Storm Core", "嵐の核")), relic=("star_ring", "Tenkyu's Star Ring", "テンキュウの天球輪", "Right-click: lightning strikes the enemies around you", "右クリック:周囲の敵に雷を落とす"),
+        epithet=("The Storm Orrery", "雷環儀"), title=("Out of Orbit", "軌道を外れて"), charm=("#e6e2d4", "#27337e", "#a87a34", "#8ea6ff"), recipe=("clock", "copper_ingot", "amethyst_shard")),
+    "paper_regent": dict(parts=(("Paper Crane", "式の折鶴"), ("Sacred Streamer", "御幣"), ("Crane Crest", "丹頂の冠")), relic=("crane_fan", "Crane-Feather Fan", "折鶴の扇", "Right-click: ride a gust forward and blow enemies away", "右クリック:風に乗って飛び出し、周囲の敵を吹き飛ばす"),
+        epithet=("The Paper Regent", "折紙の摂政"), title=("Paper Cut", "紙一重"), charm=("#fbf5e6", "#b8382e", "#2f6b5a", "#e2b64c"), recipe=("feather", "paper", "gold_ingot"))}
+BOSS_TEXT = {
+    "advancements.@.root.title": ("Uninvited Guests", "招かれざる客"), "advancements.@.root.description": ("Make a summoning charm and use it on the ground", "召喚札を作り、地面に使う"),
+    "advancements.@.all_bosses.title": ("Night Parade of Six", "六怪夜行"), "advancements.@.all_bosses.description": ("Defeat all six summoned bosses", "召喚札の六体をすべて倒す"),
+    "item.@.charm.desc": ("Use on open ground to call the boss", "広い地面に使うとボスが現れる"), "item.@.charm.cramped": ("There is not enough room here", "ここは狭すぎる"), "item.@.charm.peaceful": ("Nothing answers in Peaceful difficulty", "ピースフルでは何も応えない"), "entity.@.hazard": ("Hazard", "危険地帯"),
+    **{f"subtitles.@.{k}": v for k, v in dict(toll=("Great bell tolls", "大鐘が鳴る"), slam=("Ground shakes", "地面が揺れる"), step=("Heavy footstep", "重い足音"), fall=("Something huge collapses", "巨体が崩れる"), whoosh=("Air is cut", "風を切る"), flame=("Flames roar", "炎が唸る"), snap=("Claw snaps", "鋏が鳴る"), loom=("Loom clacks", "織機が鳴る"), thread=("Thread twangs", "糸が弾ける"), chime=("Lantern chimes", "灯籠が鳴る"), spark=("Lightning crackles", "雷が弾ける"), hum=("Rings hum", "環が唸る"), paper=("Paper rustles", "紙が鳴る"),
+        voice_bell=("Kanemori groans", "カネモリが唸る"), voice_crab=("Higama roars", "ヒガマが吠える"), voice_loom=("Oribe wails", "オリベが嘆く"), voice_ray=("Miotsukushi sings", "ミオツクシが歌う"), voice_orrery=("Tenkyu resonates", "テンキュウが共鳴する"), voice_paper=("Shikigami cries", "シキガミが鳴く")).items()}}
+
+
 def gen_data():
     d = os.path.join(RES, "data", MOD, "forge", "biome_modifier")
     os.makedirs(d, exist_ok=True)
@@ -2207,5 +2212,5 @@ def gen_data():
 
 
 if __name__ == "__main__":
-    gen_species(); gen_weapons(); gen_shots(); gen_parts(); gen_recipes(); gen_lang(); gen_eggs(); gen_data()
+    gen_species(); gen_weapons(); gen_shots(); gen_parts(); gen_recipes(); gen_lang(); gen_eggs(); gen_data(); gen_bosses()
     print("ok", len(W), "weapons")
