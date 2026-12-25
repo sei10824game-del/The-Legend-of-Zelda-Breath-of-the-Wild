@@ -26,7 +26,8 @@ public final class ShotRenderer extends EntityRenderer<Shot> {
         float h = (float) Mth.atan2(v.x, v.z), q = (float) Mth.atan2(v.y, v.horizontalDistance());
         ps.pushPose(); ps.translate(0, 0.15, 0);
         if (col != 0) {
-            VertexConsumer c = buf.getBuffer(BossFx.GLOW); Matrix4f m = ps.last().pose(); float len = Math.min(3.4f, Math.min(t, 6) * (float) v.length()); Vector3f b = new Vector3f((float) v.x, (float) v.y, (float) v.z).normalize().mul(-len);
+            VertexConsumer c = buf.getBuffer(BossFx.GLOW); Matrix4f m = ps.last().pose(); float len = Math.min(Math.min(3.4f, Math.min(t, 6) * (float) v.length()), Math.max(0.01f, (float) entityRenderDispatcher.camera.getPosition().distanceTo(s.position()) - 2)); // never back into the shooter's eyes
+            Vector3f b = new Vector3f((float) v.x, (float) v.y, (float) v.z).normalize().mul(-len);
             boolean orb = ty < 4 || ty == 7; for (int k = 0; k < 3; k++) BossFx.beam(c, m, new Vector3f(), new Vector3f(b).mul((k + 1) / 3f), (orb ? 0.30f : 0.12f) * (1 - k * 0.25f), col, 0.35f);
             if (orb) { BossFx.orb(c, m, cam, 0, 0, 0, 0.95f + 0.08f * Mth.sin(t * 1.7f), col, 0.7f); BossFx.orb(c, m, cam, 0, 0, 0, 0.42f, 0xFFFFFF, 0.95f); if (ty == 3) for (int i = 0; i < 3; i++) { java.util.Random r = new java.util.Random((int) t * 31L + i + s.getId()); BossFx.bolt(c, m, new Vector3f(), new Vector3f(r.nextFloat() - .5f, r.nextFloat() - .5f, r.nextFloat() - .5f).mul(1.7f), 0.04f, r.nextInt(), 0.3f, 0xE8ECFF, 0.9f); } }
         }

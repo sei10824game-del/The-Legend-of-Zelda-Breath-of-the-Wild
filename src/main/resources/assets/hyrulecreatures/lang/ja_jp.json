@@ -969,7 +969,7 @@
  "item.hyrulecreatures.star_ring.desc": "右クリック:周囲の敵に雷を落とす",
  "item.hyrulecreatures.storm_orrery_charm": "召喚札「テンキュウ」",
  "boss.hyrulecreatures.storm_orrery.name": "テンキュウ",
- "boss.hyrulecreatures.storm_orrery.epithet": "嵐の天球儀",
+ "boss.hyrulecreatures.storm_orrery.epithet": "雷環儀",
  "advancements.hyrulecreatures.storm_orrery.title": "軌道を外れて",
  "advancements.hyrulecreatures.storm_orrery.description": "雷環儀 テンキュウを倒す",
  "item.hyrulecreatures.crane_fan": "折鶴の扇",
@@ -1005,5 +1005,5 @@
  "subtitles.hyrulecreatures.voice_loom": "オリベが嘆く",
  "subtitles.hyrulecreatures.voice_ray": "ミオツクシが歌う",
  "subtitles.hyrulecreatures.voice_orrery": "テンキュウが共鳴する",
- "subtitles.hyrulecreatures.voice_paper": "折紙の摂政が鳴く"
+ "subtitles.hyrulecreatures.voice_paper": "シキガミが鳴く"
 }

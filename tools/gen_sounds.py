@@ -19,8 +19,8 @@ def growl(t, f0, f1, rough=28, form=((420, 1), (900, .6), (2300, .25)), breath=.
 
 def toll():
     t = T(4.2); x = modes(t, 98, [(.5, .8, 2.2), (1, 1, 1.8), (1.19, .7, 1.3), (1.5, .5, 1.0), (2, .8, .9), (2.51, .35, .6), (3.01, .3, .45), (4.2, .22, .3), (5.4, .16, .2), (6.8, .1, .14)]); x *= 1 + .12 * np.sin(pi2 * 1.7 * t); return room(x + band(noise(len(t)), 200, 2600) * env(t, .002, .03) * 2.2, .9, .2)
-def slam(): t = T(1.5); return room(np.sin(pi2 * sweep(t, 110, 30, .35)) * env(t, .003, .26) * 1.6 + band(noise(len(t)), 40, 900) * env(t, .002, .13) * 1.4 + band(noise(len(t)), 900, 5000) * env(t, .02, .22) * (rng.rand(len(t)) > .985) * 5, .7, .3)
-def step(): t = T(.5); return np.sin(pi2 * sweep(t, 95, 42, .4)) * env(t, .003, .09) * 1.4 + band(noise(len(t)), 90, 1500) * env(t, .003, .05)
+def slam(): t = T(1.5); return room(np.sin(pi2 * sweep(t, 160, 36, .35)) * env(t, .003, .22) * 1.1 + band(noise(len(t)), 40, 900) * env(t, .002, .13) * 1.6 + band(noise(len(t)), 220, 1600) * env(t, .002, .09) * 3.2 + band(noise(len(t)), 900, 5000) * env(t, .02, .22) * (rng.rand(len(t)) > .985) * 5, .7, .3)
+def step(): t = T(.5); return np.sin(pi2 * sweep(t, 130, 52, .4)) * env(t, .003, .08) + band(noise(len(t)), 90, 1500) * env(t, .003, .05) * 1.6 + band(noise(len(t)), 300, 2400) * env(t, .002, .03) * 2.4
 def fall():
     t = T(2.4); x = put(np.zeros(len(t)), slam(), 0, 1.)
     for i in range(9): u = T(.3); put(x, modes(u, 180 + rng.rand() * 340, [(1, 1, .05), (2.3, .6, .03), (3.9, .4, .02)]) + band(noise(len(u)), 300, 3000) * env(u, .002, .03) * .7, .16 + i * .1 + rng.rand() * .08, .9 - i * .08)
@@ -53,7 +53,7 @@ FAR = {"toll", "slam", "fall", "voice_bell", "voice_crab", "voice_loom", "voice_
 if __name__ == "__main__":
     os.makedirs(f"{OUT}/sounds/boss", exist_ok=True); J = {}
     for f in SOUNDS:
-        n = f.__name__; x = f(); x = band(x, 28, 15000); k = int(SR * .02); x[-k:] *= np.linspace(1, 0, k); x = np.tanh(x / np.quantile(np.abs(x), .992) * 1.1); x *= .89 / np.abs(x).max()
+        n = f.__name__; x = f(); x = band(x, 28, 15000); k = int(SR * .02); x[-k:] *= np.linspace(1, 0, k); x = np.tanh(x / np.quantile(np.abs(x), .992) * 1.1); x *= .72 / np.abs(x).max()  # vorbis overshoots, leave headroom
         assert np.isfinite(x).all() and abs(x.mean()) < .02 and np.sqrt((x ** 2).mean()) > .02, n
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-map_metadata", "-1", "-fflags", "+bitexact", "-flags:a", "+bitexact", "-c:a", "libvorbis", "-q:a", "4", f"{OUT}/sounds/boss/{n}.ogg"], input=x.astype("<f4").tobytes(), check=True)
         J[n] = dict(subtitle=f"subtitles.hyrulecreatures.{n}", sounds=[dict(name=f"hyrulecreatures:boss/{n}", attenuation_distance=48 if n in FAR else 28)]); print(f"{n}: {len(x) / SR:.2f}s rms {np.sqrt((x ** 2).mean()):.2f}")

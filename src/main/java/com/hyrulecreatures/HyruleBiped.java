@@ -532,7 +532,7 @@ public class HyruleBiped extends HyruleMob {
             if (d <= 4 && random.nextFloat() < 0.12f) return AttackKind.STOMP;
         }
         if (species.attack == AttackKind.SHOOT && !(h.getItem() instanceof HyruleBowItem) && !pureBeamer()) return d <= reach() + 0.4 ? AttackKind.SHOOT : null;
-        if (pureBeamer()) return d > 5 ? AttackKind.BEAM : isLegged() && random.nextFloat() < 0.4f ? AttackKind.STOMP : null;
+        if (pureBeamer()) return d > 5 || !isLegged() ? AttackKind.BEAM : random.nextFloat() < 0.4f ? AttackKind.STOMP : null; // turrets cannot step back, so they fire at any range
         if (longShooter() && !(h.getItem() instanceof HyruleBowItem) && d > 6 && d < 18 && random.nextFloat() < 0.06f) return AttackKind.SHOOT;
         if (species == Species.GUARDIAN_SCOUT_4 && d > 6 && random.nextFloat() < 0.02f) return AttackKind.BEAM;
         if (h.getItem() instanceof HyruleBowItem) return d <= reach() + 0.3 ? AttackKind.SLASH : AttackKind.SHOOT;
